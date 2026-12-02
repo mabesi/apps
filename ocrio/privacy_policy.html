@@ -3,28 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Política de privacidade do Ocrio e do Ocrio Pro: documentos, OCR e organização sem conta, sem nuvem e sem telemetria."
+    />
+    <meta name="theme-color" content="#f5ebdd" />
     <title>Política de privacidade — Ocrio</title>
-    <link rel="icon" type="image/png" href="img/icon.png" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
     <style>
       :root {
         color-scheme: light;
         --paper: #f5ebdd;
-        --surface: #fff9ef;
+        --surface: #fffaf1;
+        --surface-raised: #fffdf8;
         --text: #2f2a20;
         --muted: #6b604e;
         --olive: #59612b;
+        --olive-deep: #3c451f;
+        --olive-soft: #e3e6cf;
+        --terracotta: #a94b2b;
         --border: #d7c4a5;
+        --border-strong: #927b58;
+        --shadow: 0 22px 55px rgba(60, 69, 31, 0.1);
       }
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        padding: 40px 20px;
-        background: var(--paper);
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 500px at 8% -10%, #fff7e8 0%, transparent 62%),
+          radial-gradient(900px 600px at 100% 12%, #f0e3ce 0%, transparent 55%),
+          var(--paper);
         color: var(--text);
         font:
-          16px/1.6 -apple-system,
+          16px/1.65 -apple-system,
           BlinkMacSystemFont,
           "Segoe UI",
           Roboto,
@@ -32,156 +46,324 @@
           Arial,
           sans-serif;
       }
-      main {
-        max-width: 760px;
+      a {
+        color: var(--olive-deep);
+      }
+      a:focus-visible {
+        outline: 3px solid var(--terracotta);
+        outline-offset: 3px;
+        border-radius: 5px;
+      }
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -80px;
+        z-index: 10;
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: var(--olive-deep);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .skip:focus {
+        top: 16px;
+      }
+      .shell {
+        width: 100%;
+        max-width: 920px;
         margin: 0 auto;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 32px;
+        padding: 22px 24px 48px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(146, 123, 88, 0.28);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .brand img {
+        display: block;
+        width: clamp(150px, 23vw, 205px);
+        height: auto;
       }
       .back {
-        display: inline-block;
-        margin-bottom: 20px;
-        color: var(--olive);
+        color: var(--olive-deep);
         text-decoration: none;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .back:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      main {
+        margin-top: 30px;
+        padding: clamp(26px, 5vw, 48px);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 6px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: var(--surface-raised);
+        color: var(--olive-deep);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
       }
       h1 {
-        margin: 0 0 4px;
-        font-size: 28px;
-      }
-      h2 {
-        margin: 32px 0 8px;
-        font-size: 20px;
+        margin: 0;
+        font-size: clamp(2rem, 4.5vw, 2.8rem);
+        line-height: 1.06;
+        letter-spacing: -0.035em;
       }
       .meta {
+        margin: 10px 0 28px;
         color: var(--muted);
         font-size: 14px;
-        margin: 0 0 24px;
       }
-      a {
-        color: var(--olive);
+      h2 {
+        margin: 38px 0 8px;
+        font-size: 21px;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+      h2:first-of-type {
+        margin-top: 0;
+      }
+      p {
+        margin: 0 0 14px;
       }
       ul {
+        margin: 0 0 16px;
         padding-left: 22px;
       }
-      .note {
-        border-left: 3px solid var(--olive);
-        padding-left: 12px;
-        color: var(--muted);
+      li + li {
+        margin-top: 5px;
       }
-      @media (max-width: 520px) {
+      strong {
+        color: var(--olive-deep);
+      }
+      .summary {
+        margin: 0 0 30px;
+        padding: 22px;
+        border: 1px solid #c9cfae;
+        border-radius: 18px;
+        background: var(--olive-soft);
+      }
+      .summary h2 {
+        margin-top: 0;
+      }
+      .summary ul {
+        margin-bottom: 0;
+      }
+      .note {
+        margin-top: 30px;
+        padding: 14px 16px;
+        border-left: 4px solid var(--terracotta);
+        border-radius: 0 12px 12px 0;
+        background: var(--surface-raised);
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer p {
+        margin: 0;
+      }
+      footer a {
+        font-weight: 600;
+      }
+      @media (max-width: 620px) {
+        .shell {
+          padding: 18px 16px 36px;
+        }
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .brand img {
+          width: 160px;
+        }
         main {
-          padding: 22px;
+          margin-top: 22px;
+        }
+        .summary {
+          padding: 18px;
+        }
+        footer {
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
         }
       }
     </style>
   </head>
   <body>
-    <main>
-      <a class="back" href="./">← Ocrio</a>
-      <h1>Política de privacidade do Ocrio</h1>
-      <p class="meta">Versão 1.0 · 23 de novembro de 2026</p>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-      <p>
-        O Ocrio e o Ocrio Pro são aplicativos Android para digitalizar, reconhecer
-        texto e organizar documentos. Esta política descreve o que acontece com os
-        seus dados. Ela se aplica aos builds de release distribuídos pela Google
-        Play.
-      </p>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Ocrio — página inicial">
+          <img
+            src="img/logo_head_free.png"
+            alt="Ocrio"
+            width="843"
+            height="296"
+          />
+        </a>
+        <a class="back" href="./">← Voltar ao site</a>
+      </header>
 
-      <h2>Resumo</h2>
-      <ul>
-        <li>Não há conta, login, nuvem ou sincronização.</li>
-        <li>Não coletamos telemetria, analytics ou relatórios de falha remotos.</li>
-        <li>
-          Seus documentos ficam no armazenamento privado do aplicativo, no seu
-          aparelho.
-        </li>
-        <li>
-          O build de release não declara a permissão de internet e não envia dados
-          para servidores.
-        </li>
-      </ul>
+      <main id="conteudo">
+        <span class="eyebrow">Ocrio e Ocrio Pro</span>
+        <h1>Política de privacidade</h1>
+        <p class="meta">Versão 1.1 · 2 de dezembro de 2026</p>
 
-      <h2>Dados que permanecem no aparelho</h2>
-      <p>
-        Documentos, imagens, PDFs, texto reconhecido, pastas, etiquetas,
-        configurações e o estado de bloqueio ficam em arquivos e em um banco
-        SQLite privados do aplicativo. Nada disso é transmitido para o
-        desenvolvedor ou para terceiros.
-      </p>
+        <p>
+          O Ocrio e o Ocrio Pro são aplicativos Android para digitalizar,
+          reconhecer texto e organizar documentos. Esta política descreve o que
+          acontece com os seus dados. Ela se aplica aos builds de release
+          distribuídos pela Google Play e a este site.
+        </p>
 
-      <h2>Permissões</h2>
-      <ul>
-        <li>
-          <strong>Câmera:</strong> usada apenas quando você escolhe digitalizar um
-          documento.
-        </li>
-        <li>
-          <strong>Fotos:</strong> usada apenas quando você escolhe importar uma
-          imagem da galeria.
-        </li>
-        <li>
-          <strong>Biometria:</strong> opcional, para bloquear o acesso ao
-          aplicativo. A verificação é feita pelo sistema Android; o aplicativo não
-          recebe nem armazena a biometria.
-        </li>
-      </ul>
-      <p>
-        O aplicativo não solicita microfone, localização, contatos nem acesso
-        amplo a arquivos.
-      </p>
+        <div class="summary">
+          <h2>Resumo</h2>
+          <ul>
+            <li>Não há conta, login, nuvem ou sincronização.</li>
+            <li>
+              Não coletamos telemetria, analytics ou relatórios de falha
+              remotos.
+            </li>
+            <li>
+              Seus documentos ficam no armazenamento privado do aplicativo, no
+              seu aparelho.
+            </li>
+            <li>
+              O build de release não declara a permissão de internet e não envia
+              dados para servidores.
+            </li>
+          </ul>
+        </div>
 
-      <h2>Rede e serviços de terceiros</h2>
-      <p>
-        O reconhecimento de texto roda no aparelho com o ML Kit empacotado no
-        aplicativo. Não há envio de imagens para a nuvem. Links para a Google Play
-        e para esta política, quando exibidos, abrem em outro aplicativo ou
-        navegador.
-      </p>
+        <h2>Dados que permanecem no aparelho</h2>
+        <p>
+          Documentos, imagens, PDFs, texto reconhecido, pastas, etiquetas,
+          configurações e o estado de bloqueio ficam em arquivos e em um banco
+          SQLite privados do aplicativo. Nada disso é transmitido para o
+          desenvolvedor ou para terceiros.
+        </p>
 
-      <h2>Exportação, compartilhamento e backup</h2>
-      <p>
-        Exportar, compartilhar ou criar um backup só acontece por ação sua. O
-        arquivo é gravado no local que você escolher e não passa pelos servidores
-        do desenvolvedor.
-      </p>
+        <h2>Permissões</h2>
+        <ul>
+          <li>
+            <strong>Câmera:</strong> usada apenas quando você escolhe
+            digitalizar um documento.
+          </li>
+          <li>
+            <strong>Fotos:</strong> usada apenas quando você escolhe importar
+            uma imagem da galeria.
+          </li>
+          <li>
+            <strong>Biometria:</strong> opcional, para bloquear o acesso ao
+            aplicativo. A verificação é feita pelo sistema Android; o aplicativo
+            não recebe nem armazena a biometria.
+          </li>
+        </ul>
+        <p>
+          O aplicativo não solicita microfone, localização, contatos nem acesso
+          amplo a arquivos.
+        </p>
 
-      <h2>Retenção e exclusão</h2>
-      <p>
-        Os dados permanecem no aparelho enquanto o aplicativo estiver instalado.
-        Desinstalar o aplicativo remove os dados locais; por isso, exporte um
-        backup antes se quiser guardá-los. Não há prazo automático de expiração da
-        lixeira.
-      </p>
+        <h2>Rede e serviços de terceiros</h2>
+        <p>
+          O reconhecimento de texto roda no aparelho com o ML Kit empacotado no
+          aplicativo. Não há envio de imagens para a nuvem. Links para a Google
+          Play e para esta política, quando exibidos, abrem em outro aplicativo
+          ou navegador.
+        </p>
 
-      <h2>Crianças</h2>
-      <p>
-        O aplicativo não é direcionado a crianças e não coleta dados pessoais de
-        nenhum usuário.
-      </p>
+        <h2>Este site</h2>
+        <p>
+          Esta página é informativa e não possui formulários, login, cookies de
+          publicidade ou ferramentas de analytics. Links para a Google Play,
+          GitHub e Mabesi Apps abrem serviços externos sujeitos às políticas dos
+          próprios provedores.
+        </p>
 
-      <h2>Alterações</h2>
-      <p>
-        Mudanças nesta política serão publicadas nesta página com nova data e
-        versão. Mudanças relevantes também serão descritas na ficha do aplicativo
-        na Google Play.
-      </p>
+        <h2>Exportação, compartilhamento e backup</h2>
+        <p>
+          Exportar, compartilhar ou criar um backup só acontece por ação sua. O
+          arquivo é gravado no local que você escolher e não passa pelos
+          servidores do desenvolvedor.
+        </p>
 
-      <h2>Contato</h2>
-      <p>
-        Dúvidas sobre privacidade podem ser enviadas pelo perfil
-        <a href="https://github.com/mabesi">github.com/mabesi</a>.
-      </p>
+        <h2>Retenção e exclusão</h2>
+        <p>
+          Os dados permanecem no aparelho enquanto o aplicativo estiver
+          instalado. Desinstalar o aplicativo remove os dados locais; por isso,
+          exporte um backup antes se quiser guardá-los. Não há prazo automático
+          de expiração da lixeira.
+        </p>
 
-      <p class="note">
-        Builds de desenvolvimento mantêm a permissão de internet para se conectar
-        ao servidor local de desenvolvimento. Eles não são distribuídos ao
-        público e não fazem parte desta política.
-      </p>
-    </main>
+        <h2>Crianças</h2>
+        <p>
+          O aplicativo não é direcionado a crianças e não coleta dados pessoais
+          de nenhum usuário.
+        </p>
+
+        <h2>Alterações</h2>
+        <p>
+          Mudanças nesta política serão publicadas nesta página com nova data e
+          versão. Mudanças relevantes também serão descritas na ficha do
+          aplicativo na Google Play.
+        </p>
+
+        <h2>Contato</h2>
+        <p>
+          Dúvidas sobre privacidade podem ser enviadas pelo perfil
+          <a href="https://github.com/mabesi">github.com/mabesi</a>.
+        </p>
+
+        <p class="note">
+          Builds de desenvolvimento mantêm a permissão de internet para se
+          conectar ao servidor local de desenvolvimento. Eles não são
+          distribuídos ao público e não fazem parte desta política.
+        </p>
+      </main>
+
+      <footer>
+        <p>
+          Ocrio faz parte dos
+          <a href="https://apps.mabesi.dev/">Mabesi Apps</a>.
+        </p>
+        <p><a href="./">Página inicial do Ocrio</a></p>
+      </footer>
+    </div>
   </body>
 </html>

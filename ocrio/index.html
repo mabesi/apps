@@ -5,30 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Ocrio: digitalize, reconheça texto e organize documentos sem conta, sem nuvem e sem permissão de internet no release."
+      content="Ocrio: digitalize, reconheça texto e organize documentos sem conta, sem nuvem e sem permissão de internet no release. Conheça o free e o Pro."
     />
+    <meta name="theme-color" content="#f5ebdd" />
+    <meta property="og:title" content="Ocrio — documentos sem nuvem" />
+    <meta
+      property="og:description"
+      content="Digitalize, reconheça texto e organize documentos no seu aparelho. Conheça o Ocrio free e o Ocrio Pro."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="img/banner.jpeg" />
     <title>Ocrio — documentos sem nuvem</title>
-    <link rel="icon" type="image/png" href="img/icon.png" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
     <style>
       :root {
         color-scheme: light;
         --paper: #f5ebdd;
-        --surface: #fff9ef;
+        --paper-deep: #ecdfca;
+        --surface: #fffaf1;
         --surface-raised: #fffdf8;
         --text: #2f2a20;
         --muted: #6b604e;
         --olive: #59612b;
         --olive-deep: #3c451f;
+        --olive-soft: #e3e6cf;
         --terracotta: #a94b2b;
+        --terracotta-soft: #f3ddd2;
         --border: #d7c4a5;
         --border-strong: #927b58;
+        --shadow: 0 22px 55px rgba(60, 69, 31, 0.13);
+        --radius: 24px;
+        --max: 1120px;
       }
       * {
         box-sizing: border-box;
       }
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         margin: 0;
-        background: var(--paper);
+        background:
+          radial-gradient(900px 500px at 8% -10%, #fff7e8 0%, transparent 62%),
+          radial-gradient(900px 600px at 100% 12%, #f0e3ce 0%, transparent 55%),
+          var(--paper);
         color: var(--text);
         font:
           16px/1.6 -apple-system,
@@ -39,176 +59,1048 @@
           Arial,
           sans-serif;
       }
-      .wrap {
-        max-width: 880px;
-        margin: 0 auto;
-        padding: 48px 20px 64px;
+      img {
+        max-width: 100%;
       }
-      header {
+      a {
+        color: var(--olive-deep);
+      }
+      a:focus-visible {
+        outline: 3px solid var(--terracotta);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -80px;
+        z-index: 10;
+        background: var(--olive-deep);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .skip:focus {
+        top: 16px;
+      }
+      .wrap {
+        width: 100%;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 24px 56px;
+      }
+      .site-header {
         display: flex;
         align-items: center;
-        gap: 18px;
-        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 22px 0 18px;
+        border-bottom: 1px solid rgba(146, 123, 88, 0.28);
       }
-      header img {
-        width: 96px;
-        height: 96px;
-        border-radius: 22px;
-        border: 1px solid var(--border);
-        background: var(--surface);
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
       }
-      h1 {
-        margin: 0;
-        font-size: 34px;
-        letter-spacing: -0.02em;
+      .brand img {
+        display: block;
+        width: clamp(150px, 19vw, 205px);
+        height: auto;
       }
-      .tagline {
-        margin: 4px 0 0;
-        color: var(--muted);
-        max-width: 560px;
-      }
-      .pill {
-        display: inline-block;
-        margin-top: 14px;
-        padding: 6px 12px;
-        border-radius: 999px;
-        border: 1px solid var(--border-strong);
-        color: var(--olive-deep);
-        font-size: 13px;
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 14px;
         font-weight: 600;
+      }
+      .site-nav a {
+        color: var(--olive-deep);
+        text-decoration: none;
+      }
+      .site-nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
       }
       .hero {
-        margin-top: 32px;
-        padding: 28px;
+        padding: clamp(30px, 5vw, 62px) 0 0;
+      }
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 18px;
+        padding: 7px 13px;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: rgba(255, 250, 241, 0.7);
+        color: var(--olive-deep);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        margin: 0;
+        max-width: 940px;
+        font-size: clamp(2.15rem, 5.4vw, 4.35rem);
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+        font-weight: 700;
+      }
+      .hero h1 em {
+        color: var(--terracotta);
+        font-style: normal;
+      }
+      .lede {
+        margin: 20px 0 0;
+        max-width: 720px;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+        line-height: 1.55;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .store {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 58px;
+        padding: 9px 20px 9px 15px;
+        border: 1px solid #050505;
+        border-radius: 15px;
+        background: #171513;
+        color: #fff;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(23, 21, 19, 0.18);
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease;
+      }
+      .store:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(23, 21, 19, 0.24);
+      }
+      .store svg {
+        flex: none;
+        width: 28px;
+        height: 28px;
+      }
+      .store small {
+        display: block;
+        color: #d8d3c8;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .store strong {
+        display: block;
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+      .ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 58px;
+        padding: 0 22px;
+        border: 1px solid var(--border-strong);
+        border-radius: 15px;
         background: var(--surface);
+        color: var(--olive-deep);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .ghost:hover {
+        background: var(--surface-raised);
+      }
+      .micro {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .hero-media {
+        margin: 34px 0 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .hero-media img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1584 / 672;
+        object-fit: cover;
+      }
+      .section {
+        padding: clamp(46px, 7vw, 86px) 0 0;
+      }
+      .section-head {
+        display: grid;
+        gap: 8px;
+        max-width: 780px;
+        margin-bottom: 28px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(1.75rem, 3.5vw, 2.65rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+      }
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.03rem;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .feature {
+        padding: 22px;
         border: 1px solid var(--border);
         border-radius: 18px;
-      }
-      .hero h2 {
-        margin: 0 0 8px;
-        font-size: 22px;
-      }
-      .grid {
-        margin-top: 24px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 14px;
-      }
-      .card {
         background: var(--surface-raised);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 16px;
       }
-      .card strong {
-        display: block;
-        margin-bottom: 4px;
-      }
-      .card span {
-        color: var(--muted);
-        font-size: 14px;
-      }
-      .actions {
-        margin-top: 28px;
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      a.button {
-        display: inline-block;
-        padding: 12px 18px;
-        border-radius: 14px;
-        text-decoration: none;
-        font-weight: 600;
-        background: var(--olive);
-        color: #fff;
-      }
-      a.button.secondary {
-        background: transparent;
+      .feature-icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 15px;
+        border-radius: 13px;
+        background: var(--olive-soft);
         color: var(--olive-deep);
+      }
+      .feature-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+      .feature h3 {
+        margin: 0 0 5px;
+        font-size: 1.04rem;
+      }
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .versions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .version {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 28px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface-raised);
+        box-shadow: 0 8px 24px rgba(60, 69, 31, 0.06);
+      }
+      .version.free {
+        border-top: 5px solid var(--olive);
+      }
+      .version.pro {
+        border-top: 5px solid var(--terracotta);
+      }
+      .version-brand {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        min-height: 52px;
+      }
+      .version-brand img {
+        display: block;
+        width: auto;
+        max-width: 220px;
+        height: 46px;
+      }
+      .tag {
+        display: inline-block;
+        padding: 5px 10px;
         border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: var(--olive-soft);
+        color: var(--olive-deep);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .tag.pro {
+        border-color: #d2a28f;
+        background: var(--terracotta-soft);
+        color: #7f3119;
+      }
+      .version > p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+      .checklist {
+        display: grid;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.96rem;
+      }
+      .checklist li {
+        position: relative;
+        padding-left: 27px;
+      }
+      .checklist li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: -1px;
+        color: var(--olive);
+        font-weight: 900;
+      }
+      .version.pro .checklist li::before {
+        color: var(--terracotta);
+      }
+      .version .store {
+        align-self: flex-start;
+        margin-top: auto;
+      }
+      .compare {
+        margin-top: 24px;
+        padding: 8px 22px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface-raised);
+      }
+      .compare h3 {
+        margin: 0;
+        padding: 16px 0 6px;
+        font-size: 1.14rem;
+      }
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        min-width: 460px;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      th,
+      td {
+        padding: 14px 10px;
+        border-top: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      th:first-child,
+      td:first-child {
+        width: auto;
+        padding-left: 0;
+        text-align: left;
+        font-weight: 500;
+      }
+      th:not(:first-child),
+      td:not(:first-child) {
+        width: 108px;
+        text-align: center;
+      }
+      thead th {
+        border-top: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      thead img {
+        display: inline-block;
+        width: 26px;
+        height: 26px;
+        margin-right: 7px;
+        border-radius: 7px;
+        vertical-align: middle;
+      }
+      tbody th {
+        color: var(--text);
+        font-size: 0.95rem;
+      }
+      .yes,
+      .no {
+        font-size: 1.06rem;
+        font-weight: 900;
+      }
+      .yes {
+        color: var(--olive);
+      }
+      td:nth-child(3) .yes {
+        color: var(--terracotta);
+      }
+      .no {
+        color: #a39784;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .note {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .privacy {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 26px;
+        align-items: center;
+        margin-top: clamp(46px, 7vw, 86px);
+        padding: clamp(26px, 4.5vw, 46px);
+        border-radius: 30px;
+        background:
+          radial-gradient(
+            600px 260px at 100% 0%,
+            rgba(169, 75, 43, 0.28),
+            transparent 65%
+          ),
+          linear-gradient(135deg, #3c451f 0%, #2f3719 100%);
+        color: #f8f3e7;
+        box-shadow: var(--shadow);
+      }
+      .privacy h2 {
+        margin: 0 0 10px;
+        color: #fff;
+        font-size: clamp(1.65rem, 3vw, 2.35rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .privacy p {
+        margin: 0;
+        max-width: 560px;
+        color: #d9ddc1;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        justify-content: flex-start;
+      }
+      .pills li {
+        padding: 8px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #f4efdf;
+        font-size: 0.86rem;
+        font-weight: 600;
       }
       footer {
-        margin-top: 40px;
-        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 46px;
+        padding-top: 22px;
         border-top: 1px solid var(--border);
         color: var(--muted);
         font-size: 14px;
       }
-      footer a {
-        color: var(--olive);
+      footer p {
+        margin: 0;
       }
-      @media (max-width: 520px) {
+      footer a {
+        color: var(--olive-deep);
+        font-weight: 600;
+      }
+      @media (max-width: 900px) {
+        .features {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .privacy {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 760px) {
+        .site-header {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .site-nav {
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+        .versions {
+          grid-template-columns: 1fr;
+        }
+        .version-brand img {
+          height: 40px;
+        }
+      }
+      @media (max-width: 620px) {
         .wrap {
-          padding-top: 28px;
+          padding: 0 18px 44px;
         }
-        h1 {
-          font-size: 28px;
+        .features {
+          grid-template-columns: 1fr;
         }
-        .hero {
-          padding: 20px;
+        .hero-actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .store,
+        .ghost {
+          justify-content: center;
+          width: 100%;
+        }
+        .version .store {
+          width: 100%;
+        }
+        .compare {
+          padding: 4px 14px 12px;
+        }
+        table {
+          min-width: 0;
+        }
+        th,
+        td {
+          padding: 12px 6px;
+        }
+        tbody th {
+          padding-right: 8px;
+          font-size: 0.9rem;
+          line-height: 1.4;
+        }
+        th:not(:first-child),
+        td:not(:first-child) {
+          width: 46px;
+          padding-right: 2px;
+          padding-left: 2px;
+        }
+        thead th {
+          font-size: 0.72rem;
+          letter-spacing: 0;
+        }
+        .yes,
+        .no {
+          font-size: 1rem;
+        }
+        thead img {
+          display: none;
         }
       }
     </style>
   </head>
   <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
     <div class="wrap">
-      <header>
-        <img src="img/icon.png" alt="Ícone do Ocrio" />
-        <div>
-          <h1>Ocrio</h1>
-          <p class="tagline">
-            Digitalize, reconheça texto e organize documentos sem conta, sem nuvem
-            e sem permissão de internet no aplicativo.
-          </p>
-          <span class="pill">Em breve na Google Play</span>
-        </div>
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Ocrio — página inicial">
+          <img
+            src="img/logo_head_free.png"
+            alt="Ocrio"
+            width="843"
+            height="296"
+          />
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="#recursos">Recursos</a>
+          <a href="#versoes">Free x Pro</a>
+          <a href="#privacidade">Privacidade</a>
+        </nav>
       </header>
 
-      <section class="hero">
-        <h2>Seus documentos ficam no seu aparelho</h2>
-        <p>
-          O Ocrio transforma fotos de documentos em arquivos organizados e
-          pesquisáveis. O reconhecimento de texto roda no próprio celular, com o ML
-          Kit empacotado no aplicativo.
-        </p>
-        <div class="grid">
-          <div class="card">
-            <strong>Sem conta e sem nuvem</strong>
-            <span>Nada para cadastrar. Nenhum arquivo sai do aparelho.</span>
+      <main id="conteudo">
+        <section class="hero" aria-labelledby="hero-title">
+          <span class="eyebrow">Digitalização 100% offline</span>
+          <h1 id="hero-title">
+            Seus documentos no seu aparelho. <em>Sem conta, sem nuvem.</em>
+          </h1>
+          <p class="lede">
+            O Ocrio transforma fotos em PDFs pesquisáveis, organiza por pastas e
+            etiquetas e encontra qualquer palavra do texto reconhecido. Tudo
+            roda localmente, com OCR do ML Kit dentro do aplicativo.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="store"
+              href="https://play.google.com/store/apps/details?id=com.mabesi.ocrio"
+              target="_blank"
+              rel="noopener"
+              aria-label="Baixar o Ocrio free na Google Play"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#00d2ff"
+                  d="M3.6 1.8 14.7 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"
+                />
+                <path
+                  fill="#fbbc04"
+                  d="m17.3 9.4-2.6 2.6L3.6 1.8c.3-.2.7-.2 1.1 0l12.6 7.6Z"
+                />
+                <path
+                  fill="#34a853"
+                  d="m17.3 14.6-12.6 7.6c-.4.2-.8.2-1.1 0l11.1-11.2 2.6 2.6Z"
+                />
+                <path
+                  fill="#4285f4"
+                  d="m20.7 11.1-3.4-1.7-2.6 2.6 2.6 2.6 3.4-1.7c.8-.5.8-1.3 0-1.8Z"
+                />
+              </svg>
+              <span>
+                <small>Baixar na</small>
+                <strong>Google Play</strong>
+              </span>
+            </a>
+            <a class="ghost" href="#versoes">Comparar free e Pro</a>
           </div>
-          <div class="card">
-            <strong>OCR local</strong>
-            <span>Texto reconhecido no dispositivo, inclusive sem rede.</span>
-          </div>
-          <div class="card">
-            <strong>PDF com texto</strong>
-            <span>PDFs multipágina com camada de texto extraível.</span>
-          </div>
-          <div class="card">
-            <strong>Busca por conteúdo</strong>
-            <span>Encontre qualquer palavra do texto reconhecido.</span>
-          </div>
-          <div class="card">
-            <strong>Organização</strong>
-            <span>Pastas, etiquetas, favoritos e lixeira manual.</span>
-          </div>
-          <div class="card">
-            <strong>Privacidade por padrão</strong>
-            <span>Sem anúncios, rastreamento ou telemetria.</span>
-          </div>
-        </div>
-      </section>
+          <p class="micro">
+            Grátis para digitalizar · OCR local · Sem limite de páginas · Sem
+            marca d'água
+          </p>
 
-      <div class="actions">
-        <a class="button" href="privacy_policy.html">Política de privacidade</a>
-        <a class="button secondary" href="https://github.com/mabesi">GitHub</a>
-      </div>
+          <figure class="hero-media">
+            <img
+              src="img/banner.jpeg"
+              alt="Banner do Ocrio: o poder da digitalização offline, com um celular fotografando um documento e ícones de organização."
+              width="1584"
+              height="672"
+              loading="eager"
+            />
+          </figure>
+        </section>
+
+        <section class="section" id="recursos" aria-labelledby="recursos-title">
+          <div class="section-head">
+            <h2 id="recursos-title">
+              O essencial para documentos, sem depender da rede
+            </h2>
+            <p>
+              Captura, reconhecimento, busca e organização no mesmo lugar. O
+              texto nunca precisa sair do aparelho para o app funcionar.
+            </p>
+          </div>
+
+          <div class="features">
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"
+                  />
+                  <circle cx="12" cy="12" r="3.2" />
+                </svg>
+              </div>
+              <h3>Digitalizar e recortar</h3>
+              <p>
+                Detecte as bordas do papel, ajuste os cantos e salve em PDF A4
+                com camada de texto.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M5 4h14v16H5z" />
+                  <path d="M8 8h8M8 12h8M8 16h5" />
+                </svg>
+              </div>
+              <h3>OCR local</h3>
+              <p>
+                O ML Kit empacotado reconhece o texto no próprio celular, mesmo
+                no modo avião.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <circle cx="10.5" cy="10.5" r="5.5" />
+                  <path d="m15 15 4.5 4.5" />
+                </svg>
+              </div>
+              <h3>Busca por conteúdo</h3>
+              <p>
+                Encontre por nome ou por qualquer trecho do texto reconhecido,
+                inclusive partes de palavras.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M3.5 7.5h6l1.6 2H20.5v9.5h-17z" />
+                  <path d="M3.5 7.5V5h6l1.6 2" />
+                </svg>
+              </div>
+              <h3>Organização flexível</h3>
+              <p>
+                Pastas, etiquetas, favoritos, lixeira e ações em lote para
+                manter a biblioteca em ordem.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M12 3.5 5 6v5.5c0 4.2 2.8 7.4 7 9 4.2-1.6 7-4.8 7-9V6z"
+                  />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Privacidade por padrão</h3>
+              <p>
+                Release sem permissão de internet, sem conta, sem analytics e
+                sem anúncios.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M7 4.5h7l3 3v12H7z" />
+                  <path d="M14 4.5v3h3M9.5 12h5M9.5 15h5" />
+                </svg>
+              </div>
+              <h3>Exportar e compartilhar</h3>
+              <p>
+                Compartilhe o PDF, copie o texto da página ou exporte o
+                documento inteiro em .txt e .docx.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="versoes" aria-labelledby="versoes-title">
+          <div class="section-head">
+            <h2 id="versoes-title">Duas versões, a mesma base</h2>
+            <p>
+              O Ocrio free cobre o fluxo completo. O Ocrio Pro é um app
+              separado, superset do free, com ferramentas avançadas de PDF e OCR
+              em lote.
+            </p>
+          </div>
+
+          <div class="versions">
+            <article class="version free" aria-labelledby="free-title">
+              <div class="version-brand">
+                <img
+                  src="img/logo_head_free.png"
+                  alt="Ocrio"
+                  width="843"
+                  height="296"
+                />
+                <span class="tag">Grátis</span>
+              </div>
+              <p id="free-title">
+                Para digitalizar, pesquisar e organizar documentos no dia a dia.
+              </p>
+              <ul class="checklist">
+                <li>Digitalização, OCR, PDF e busca</li>
+                <li>Pastas, etiquetas, favoritos e lixeira</li>
+                <li>Backup .ocrio e bloqueio por biometria</li>
+                <li>Exportação individual em PDF, .txt e .docx</li>
+                <li>Sem limite de páginas ou marca d'água</li>
+              </ul>
+              <a
+                class="store"
+                href="https://play.google.com/store/apps/details?id=com.mabesi.ocrio"
+                target="_blank"
+                rel="noopener"
+                aria-label="Baixar o Ocrio free na Google Play"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#00d2ff"
+                    d="M3.6 1.8 14.7 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"
+                  />
+                  <path
+                    fill="#fbbc04"
+                    d="m17.3 9.4-2.6 2.6L3.6 1.8c.3-.2.7-.2 1.1 0l12.6 7.6Z"
+                  />
+                  <path
+                    fill="#34a853"
+                    d="m17.3 14.6-12.6 7.6c-.4.2-.8.2-1.1 0l11.1-11.2 2.6 2.6Z"
+                  />
+                  <path
+                    fill="#4285f4"
+                    d="m20.7 11.1-3.4-1.7-2.6 2.6 2.6 2.6 3.4-1.7c.8-.5.8-1.3 0-1.8Z"
+                  />
+                </svg>
+                <span>
+                  <small>Baixar na</small>
+                  <strong>Google Play</strong>
+                </span>
+              </a>
+            </article>
+
+            <article class="version pro" aria-labelledby="pro-title">
+              <div class="version-brand">
+                <img
+                  src="img/logo_head.png"
+                  alt="Ocrio Pro"
+                  width="843"
+                  height="296"
+                />
+                <span class="tag pro">Pro</span>
+              </div>
+              <p id="pro-title">
+                Tudo do free, mais automação e controle sobre PDFs. Compra
+                única.
+              </p>
+              <ul class="checklist">
+                <li>Tudo o que existe no Ocrio free</li>
+                <li>OCR em lote para várias páginas</li>
+                <li>Combinar e dividir PDFs</li>
+                <li>Senha em PDF</li>
+                <li>Redação de dados sensíveis</li>
+              </ul>
+              <a
+                class="store"
+                href="https://play.google.com/store/apps/details?id=com.mabesi.ocrio.pro"
+                target="_blank"
+                rel="noopener"
+                aria-label="Baixar o Ocrio Pro na Google Play"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#00d2ff"
+                    d="M3.6 1.8 14.7 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"
+                  />
+                  <path
+                    fill="#fbbc04"
+                    d="m17.3 9.4-2.6 2.6L3.6 1.8c.3-.2.7-.2 1.1 0l12.6 7.6Z"
+                  />
+                  <path
+                    fill="#34a853"
+                    d="m17.3 14.6-12.6 7.6c-.4.2-.8.2-1.1 0l11.1-11.2 2.6 2.6Z"
+                  />
+                  <path
+                    fill="#4285f4"
+                    d="m20.7 11.1-3.4-1.7-2.6 2.6 2.6 2.6 3.4-1.7c.8-.5.8-1.3 0-1.8Z"
+                  />
+                </svg>
+                <span>
+                  <small>Baixar na</small>
+                  <strong>Google Play</strong>
+                </span>
+              </a>
+            </article>
+          </div>
+
+          <div class="compare">
+            <h3>Comparativo rápido</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Recurso</th>
+                    <th scope="col">
+                      <img
+                        src="img/icon_free.png"
+                        alt=""
+                        width="1024"
+                        height="1024"
+                      />
+                      Free
+                    </th>
+                    <th scope="col">
+                      <img
+                        src="img/icon.png"
+                        alt=""
+                        width="1024"
+                        height="1024"
+                      />
+                      Pro
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      Digitalizar, OCR, PDF, busca e exportação individual
+                    </th>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      Pastas, etiquetas, favoritos, lixeira, biometria e backup
+                    </th>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      Visualizador com zoom, texto reconhecido e
+                      compartilhamento
+                    </th>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OCR em lote</th>
+                    <td>
+                      <span class="no" aria-hidden="true">—</span
+                      ><span class="sr-only">Não incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Combinar e dividir PDFs</th>
+                    <td>
+                      <span class="no" aria-hidden="true">—</span
+                      ><span class="sr-only">Não incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Senha em PDF</th>
+                    <td>
+                      <span class="no" aria-hidden="true">—</span
+                      ><span class="sr-only">Não incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Redação de dados sensíveis</th>
+                    <td>
+                      <span class="no" aria-hidden="true">—</span
+                      ><span class="sr-only">Não incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="note">
+            O Pro é superset: nenhum recurso do free fica de fora. Backups
+            <code>.ocrio</code> do free podem ser importados no Pro. As fichas
+            na Google Play entram no ar com a publicação de cada versão.
+          </p>
+        </section>
+
+        <section
+          class="privacy"
+          id="privacidade"
+          aria-labelledby="privacidade-title"
+        >
+          <div>
+            <h2 id="privacidade-title">Privacidade não é um recurso pago</h2>
+            <p>
+              Os dois apps funcionam sem conta e sem nuvem. O release não
+              declara a permissão de internet, então seus documentos, textos
+              reconhecidos e backups ficam apenas no aparelho.
+            </p>
+          </div>
+          <ul class="pills">
+            <li>Sem conta</li>
+            <li>Sem nuvem</li>
+            <li>Sem anúncios</li>
+            <li>Sem telemetria</li>
+            <li>Sem permissão de internet</li>
+          </ul>
+        </section>
+      </main>
 
       <footer>
-        Ocrio faz parte dos
-        <a href="https://apps.mabesi.dev/">Mabesi Apps</a>. O Ocrio Pro será uma
-        compra única com OCR em lote, PDFs combinados, senha e redação.
+        <p>
+          Ocrio faz parte dos
+          <a href="https://apps.mabesi.dev/">Mabesi Apps</a>.
+        </p>
+        <p>
+          <a href="privacy_policy.html">Política de privacidade</a> ·
+          <a href="https://github.com/mabesi">GitHub</a>
+        </p>
       </footer>
     </div>
   </body>
