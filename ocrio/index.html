@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Ocrio: digitalize, reconheça texto e organize documentos sem conta, sem nuvem e sem permissão de internet no release. Conheça o free e o Pro."
+      content="Ocrio: digitalize, reconheça texto e organize documentos no aparelho. OCR local, sem internet no release e bloqueio por biometria. Conheça o OCR em lote do Pro."
     />
     <meta name="theme-color" content="#f5ebdd" />
     <meta property="og:title" content="Ocrio — documentos sem nuvem" />
@@ -229,6 +229,33 @@
         font-size: 13px;
         font-weight: 600;
         letter-spacing: 0.01em;
+      }
+      .trust-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .trust-row li {
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        background: var(--surface-raised);
+      }
+      .trust-row strong {
+        display: block;
+        color: var(--olive-deep);
+        font-size: 0.92rem;
+        line-height: 1.2;
+      }
+      .trust-row span {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 0.79rem;
+        line-height: 1.35;
       }
       .hero-media {
         margin: 34px 0 0;
@@ -474,8 +501,8 @@
       }
       .privacy {
         display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 26px;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 30px;
         align-items: center;
         margin-top: clamp(46px, 7vw, 86px);
         padding: clamp(26px, 4.5vw, 46px);
@@ -490,6 +517,11 @@
         color: #f8f3e7;
         box-shadow: var(--shadow);
       }
+      .privacy .eyebrow {
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f4efdf;
+      }
       .privacy h2 {
         margin: 0 0 10px;
         color: #fff;
@@ -502,23 +534,115 @@
         max-width: 560px;
         color: #d9ddc1;
       }
-      .pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
+      .privacy-link {
+        display: inline-block;
+        margin-top: 18px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .privacy-link:hover {
+        border-color: #fff;
+      }
+      .security-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
         margin: 0;
         padding: 0;
         list-style: none;
-        justify-content: flex-start;
       }
-      .pills li {
-        padding: 8px 13px;
-        border: 1px solid rgba(255, 255, 255, 0.26);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.08);
-        color: #f4efdf;
-        font-size: 0.86rem;
-        font-weight: 600;
+      .security-list li {
+        padding: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .security-list strong {
+        display: block;
+        color: #fff;
+        font-size: 0.93rem;
+        line-height: 1.25;
+      }
+      .security-list span {
+        display: block;
+        margin-top: 4px;
+        color: #d9ddc1;
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+      .pro-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .pro-card {
+        padding: 28px;
+        border: 1px solid var(--border);
+        border-top: 5px solid var(--terracotta);
+        border-radius: var(--radius);
+        background: var(--surface-raised);
+        box-shadow: 0 8px 24px rgba(60, 69, 31, 0.06);
+      }
+      .pro-card h3 {
+        margin: 16px 0 8px;
+        font-size: 1.35rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .pro-card > p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+      .steps {
+        display: grid;
+        gap: 11px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .steps li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .steps li > span {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--terracotta-soft);
+        color: #7f3119;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+      .steps strong {
+        display: block;
+        font-size: 0.95rem;
+        line-height: 1.25;
+      }
+      .steps small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.4;
+      }
+      .pro-list li::before {
+        color: var(--terracotta);
+      }
+      .equal-note {
+        margin: 20px 0 24px;
+        padding: 16px 18px;
+        border: 1px solid #c9cfae;
+        border-radius: 14px;
+        background: var(--olive-soft);
+        color: var(--olive-deep);
+        font-size: 0.94rem;
       }
       footer {
         display: flex;
@@ -545,6 +669,9 @@
         .privacy {
           grid-template-columns: 1fr;
         }
+        .trust-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       @media (max-width: 760px) {
         .site-header {
@@ -562,12 +689,18 @@
         .version-brand img {
           height: 40px;
         }
+        .pro-grid {
+          grid-template-columns: 1fr;
+        }
       }
       @media (max-width: 620px) {
         .wrap {
           padding: 0 18px 44px;
         }
         .features {
+          grid-template-columns: 1fr;
+        }
+        .security-list {
           grid-template-columns: 1fr;
         }
         .hero-actions {
@@ -632,6 +765,7 @@
         </a>
         <nav class="site-nav" aria-label="Navegação principal">
           <a href="#recursos">Recursos</a>
+          <a href="#pro">Pro</a>
           <a href="#versoes">Free x Pro</a>
           <a href="#privacidade">Privacidade</a>
         </nav>
@@ -645,8 +779,9 @@
           </h1>
           <p class="lede">
             O Ocrio transforma fotos em PDFs pesquisáveis, organiza por pastas e
-            etiquetas e encontra qualquer palavra do texto reconhecido. Tudo
-            roda localmente, com OCR do ML Kit dentro do aplicativo.
+            etiquetas e encontra qualquer palavra do texto reconhecido. O OCR
+            roda no aparelho, o release não declara permissão de internet e seus
+            documentos ficam no armazenamento privado do app.
           </p>
           <div class="hero-actions">
             <a
@@ -682,9 +817,28 @@
             <a class="ghost" href="#versoes">Comparar free e Pro</a>
           </div>
           <p class="micro">
-            Grátis para digitalizar · OCR local · Sem limite de páginas · Sem
-            marca d'água
+            Grátis para digitalizar · OCR ilimitado · Sem limite de páginas ·
+            Sem marca d'água
           </p>
+
+          <ul class="trust-row" aria-label="Privacidade e segurança do Ocrio">
+            <li>
+              <strong>Sem internet</strong>
+              <span>no build de release</span>
+            </li>
+            <li>
+              <strong>OCR local</strong>
+              <span>imagens não saem do aparelho</span>
+            </li>
+            <li>
+              <strong>Biometria</strong>
+              <span>bloqueio opcional do app</span>
+            </li>
+            <li>
+              <strong>Sem nuvem</strong>
+              <span>sem conta e sem telemetria</span>
+            </li>
+          </ul>
 
           <figure class="hero-media">
             <img
@@ -829,13 +983,118 @@
           </div>
         </section>
 
+        <section
+          class="privacy"
+          id="privacidade"
+          aria-labelledby="privacidade-title"
+        >
+          <div>
+            <span class="eyebrow">Privacidade e segurança</span>
+            <h2 id="privacidade-title">Privacidade não é um recurso pago</h2>
+            <p>
+              Os dois apps funcionam sem conta e sem nuvem. O OCR roda no
+              aparelho, o release não declara permissão de internet e os
+              documentos ficam no armazenamento privado do aplicativo, com
+              bloqueio por biometria opcional.
+            </p>
+            <a class="privacy-link" href="privacy_policy.html"
+              >Ler a política de privacidade →</a
+            >
+          </div>
+          <ul class="security-list" aria-label="Proteções dos aplicativos">
+            <li>
+              <strong>Sem internet no release</strong>
+              <span
+                >O manifest não declara INTERNET e não há upload
+                automático.</span
+              >
+            </li>
+            <li>
+              <strong>OCR no aparelho</strong>
+              <span
+                >O ML Kit é empacotado no app; imagens não saem do
+                celular.</span
+              >
+            </li>
+            <li>
+              <strong>Bloqueio e capturas</strong>
+              <span
+                >Biometria ou PIN opcional e proteção contra capturas de
+                tela.</span
+              >
+            </li>
+            <li>
+              <strong>Backup sob seu controle</strong>
+              <span>O arquivo .ocrio é salvo no local que você escolher.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" id="pro" aria-labelledby="pro-diff-title">
+          <div class="section-head">
+            <h2 id="pro-diff-title">O que muda no Pro</h2>
+            <p>
+              O free resolve o dia a dia. O Pro é para volume: reconhece vários
+              documentos em lote e reúne ferramentas de PDF e proteção para
+              compartilhar.
+            </p>
+          </div>
+          <div class="pro-grid">
+            <article class="pro-card">
+              <span class="tag pro">OCR em lote</span>
+              <h3>Uma pilha de documentos. Uma fila de reconhecimento.</h3>
+              <p>
+                Em vez de repetir o fluxo página por página, selecione vários
+                documentos e acompanhe o OCR em lote no aparelho.
+              </p>
+              <ol class="steps">
+                <li>
+                  <span>1</span>
+                  <div>
+                    <strong>Selecione</strong>
+                    <small>Documentos ou páginas da biblioteca</small>
+                  </div>
+                </li>
+                <li>
+                  <span>2</span>
+                  <div>
+                    <strong>Reconheça</strong>
+                    <small>OCR em lote processado localmente</small>
+                  </div>
+                </li>
+                <li>
+                  <span>3</span>
+                  <div>
+                    <strong>Revise</strong>
+                    <small>Abra os textos e ajuste o que precisar</small>
+                  </div>
+                </li>
+              </ol>
+            </article>
+            <article class="pro-card">
+              <span class="tag pro">PDF e segurança</span>
+              <h3>Do arquivo solto ao documento pronto para enviar.</h3>
+              <p>
+                Junte PDFs, separe um arquivo grande, proteja com senha e oculte
+                dados sensíveis antes de compartilhar.
+              </p>
+              <ul class="checklist pro-list">
+                <li>Combinar e dividir PDFs</li>
+                <li>Senha para abrir o PDF</li>
+                <li>Redação de CPF, cartão e dados bancários</li>
+                <li>Tudo com processamento local</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
         <section class="section" id="versoes" aria-labelledby="versoes-title">
           <div class="section-head">
             <h2 id="versoes-title">Duas versões, a mesma base</h2>
             <p>
-              O Ocrio free cobre o fluxo completo. O Ocrio Pro é um app
-              separado, superset do free, com ferramentas avançadas de PDF e OCR
-              em lote.
+              O free entrega o fluxo completo sem limite de páginas. O Pro é um
+              app separado, superset do free, com OCR em lote, ferramentas de
+              PDF e redação. A privacidade é igual nas duas versões.
             </p>
           </div>
 
@@ -946,6 +1205,12 @@
             </article>
           </div>
 
+          <p class="equal-note">
+            <strong>Privacidade é igual nas duas versões.</strong> O Pro não
+            esconde recursos de segurança do free; ele adiciona produtividade,
+            ferramentas de PDF e controle sobre dados sensíveis.
+          </p>
+
           <div class="compare">
             <h3>Comparativo rápido</h3>
             <div class="table-wrap">
@@ -976,7 +1241,7 @@
                 <tbody>
                   <tr>
                     <th scope="row">
-                      Digitalizar, OCR, PDF, busca e exportação individual
+                      Digitalizar, OCR, PDF e busca por conteúdo
                     </th>
                     <td>
                       <span class="yes" aria-hidden="true">✓</span
@@ -988,9 +1253,31 @@
                     </td>
                   </tr>
                   <tr>
+                    <th scope="row">Pastas, etiquetas, favoritos e lixeira</th>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                  <tr>
                     <th scope="row">
-                      Pastas, etiquetas, favoritos, lixeira, biometria e backup
+                      Bloqueio por biometria e proteção contra capturas
                     </th>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                    <td>
+                      <span class="yes" aria-hidden="true">✓</span
+                      ><span class="sr-only">Incluído</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Backup local .ocrio e restauração</th>
                     <td>
                       <span class="yes" aria-hidden="true">✓</span
                       ><span class="sr-only">Incluído</span>
@@ -1067,28 +1354,6 @@
             <code>.ocrio</code> do free podem ser importados no Pro. As fichas
             na Google Play entram no ar com a publicação de cada versão.
           </p>
-        </section>
-
-        <section
-          class="privacy"
-          id="privacidade"
-          aria-labelledby="privacidade-title"
-        >
-          <div>
-            <h2 id="privacidade-title">Privacidade não é um recurso pago</h2>
-            <p>
-              Os dois apps funcionam sem conta e sem nuvem. O release não
-              declara a permissão de internet, então seus documentos, textos
-              reconhecidos e backups ficam apenas no aparelho.
-            </p>
-          </div>
-          <ul class="pills">
-            <li>Sem conta</li>
-            <li>Sem nuvem</li>
-            <li>Sem anúncios</li>
-            <li>Sem telemetria</li>
-            <li>Sem permissão de internet</li>
-          </ul>
         </section>
       </main>
 
