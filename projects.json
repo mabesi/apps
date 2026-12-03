@@ -13,7 +13,10 @@
         "en": "Finance",
         "es": "Finanzas"
       },
-      "icon": "💰"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" opacity=\".2\"/><path d=\"M12 6.5v11M14.4 9.3c-.5-.8-1.4-1.3-2.4-1.3-1.4 0-2.5.8-2.5 2s1.1 1.8 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.5-2.4-1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>",
+      "surface": "#3B3324",
+      "accent": "#FBBF24",
+      "accentDeep": "#F97316"
     },
     "utilities": {
       "name": {
@@ -21,7 +24,10 @@
         "en": "Utilities",
         "es": "Utilidades"
       },
-      "icon": "🎖️"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M9 3v5M15 3v5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M6.5 8h11v2.6a5.5 5.5 0 0 1-11 0V8z\" fill=\"currentColor\"/><path d=\"M12 16.2V21\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+      "surface": "#24344B",
+      "accent": "#60A5FA",
+      "accentDeep": "#1D4ED8"
     },
     "productivity": {
       "name": {
@@ -29,7 +35,10 @@
         "en": "Productivity",
         "es": "Productividad"
       },
-      "icon": "🚀"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M4 16.5 9.5 11l3.5 3.5L20 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 7.5h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+      "surface": "#1E3B3B",
+      "accent": "#2DD4BF",
+      "accentDeep": "#047857"
     },
     "education": {
       "name": {
@@ -37,7 +46,10 @@
         "en": "Education",
         "es": "Educación"
       },
-      "icon": "📚"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M4 5.4c1.8-1 4-1.1 8 .1v13c-4-1.2-6.2-1.1-8-.1V5.4z\" fill=\"currentColor\"/><path d=\"M20 5.4c-1.8-1-4-1.1-8 .1v13c4-1.2 6.2-1.1 8-.1V5.4z\" fill=\"currentColor\" opacity=\".6\"/></svg>",
+      "surface": "#332D4A",
+      "accent": "#C084FC",
+      "accentDeep": "#7E22CE"
     },
     "tools": {
       "name": {
@@ -45,7 +57,10 @@
         "en": "Tools",
         "es": "Herramientas"
       },
-      "icon": "🔧"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M4 7h10M18.5 7H20M4 12h4M12 12h8M4 17h12\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"7\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"12\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"17\" r=\"2.2\" fill=\"currentColor\"/></svg>",
+      "surface": "#273C2A",
+      "accent": "#A3E635",
+      "accentDeep": "#15803D"
     },
     "health": {
       "name": {
@@ -53,7 +68,10 @@
         "en": "Health",
         "es": "Salud"
       },
-      "icon": "💊"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M12 20.6 4.9 13.8A4.8 4.8 0 0 1 11.7 7l.3.3.3-.3a4.8 4.8 0 0 1 6.8 6.8L12 20.6z\" fill=\"currentColor\"/><path d=\"M6.4 12.4h2.9l1.1-2.2 2.1 4.2 1.2-2h3.9\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".85\"/></svg>",
+      "surface": "#3F2A35",
+      "accent": "#FB7185",
+      "accentDeep": "#BE185D"
     },
     "games": {
       "name": {
@@ -61,7 +79,10 @@
         "en": "Games",
         "es": "Juegos"
       },
-      "icon": "🎮"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect x=\"2\" y=\"8\" width=\"20\" height=\"9.5\" rx=\"4.7\" fill=\"currentColor\" opacity=\".9\"/><path d=\"M7 10.6v3.2M5.4 12.2h3.2\" stroke=\"#0F172A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"16.4\" cy=\"11.2\" r=\"1.15\" fill=\"#0F172A\"/><circle cx=\"18.4\" cy=\"13.6\" r=\"1.15\" fill=\"#0F172A\"/></svg>",
+      "surface": "#2E2B46",
+      "accent": "#A78BFA",
+      "accentDeep": "#6D28D9"
     },
     "blockchain": {
       "name": {
@@ -69,7 +90,10 @@
         "en": "Blockchain",
         "es": "Blockchain"
       },
-      "icon": "🔗"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M12 3l7.5 4.3v8.4L12 20l-7.5-4.3V7.3L12 3z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M12 3v8.4l7.5 4.3M12 11.4 4.5 15.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>",
+      "surface": "#3A2B2A",
+      "accent": "#C0846B",
+      "accentDeep": "#501B1B"
     },
     "library": {
       "name": {
@@ -77,7 +101,10 @@
         "en": "Library",
         "es": "Biblioteca"
       },
-      "icon": "📦"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"6\" width=\"3.2\" height=\"13\" rx=\"1\" fill=\"currentColor\"/><rect x=\"8.4\" y=\"4\" width=\"3.2\" height=\"15\" rx=\"1\" fill=\"currentColor\" opacity=\".8\"/><rect x=\"13.3\" y=\"7\" width=\"3.2\" height=\"12\" rx=\"1\" fill=\"currentColor\" opacity=\".6\"/><path d=\"M18.4 8.6l2.2 10.2\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".5\"/></svg>",
+      "surface": "#3A2742",
+      "accent": "#E879F9",
+      "accentDeep": "#DB2777"
     },
     "ai": {
       "name": {
@@ -85,7 +112,32 @@
         "en": "AI",
         "es": "IA"
       },
-      "icon": "🤖"
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M12 3.2l1.7 4.6 4.6 1.7-4.6 1.7L12 15.8l-1.7-4.6L5.7 9.5l4.6-1.7L12 3.2z\" fill=\"currentColor\"/><path d=\"M18.6 14.6l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z\" fill=\"currentColor\" opacity=\".75\"/></svg>",
+      "surface": "#1B333E",
+      "accent": "#22D3EE",
+      "accentDeep": "#0E7490"
+    },
+    "defense": {
+      "name": {
+        "pt": "Defesa Aérea",
+        "en": "Air Defense",
+        "es": "Defensa Aérea"
+      },
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\"/><path d=\"M4 6h.01\"/><path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\"/><path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\"/><path d=\"M12 18h.01\"/><path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"m13.41 10.59 5.66-5.66\"/></svg>",
+      "surface": "#262A1E",
+      "accent": "#7C8C4B",
+      "accentDeep": "#4A5528"
+    },
+    "contracts": {
+      "name": {
+        "pt": "Smart Contracts",
+        "en": "Smart Contracts",
+        "es": "Smart Contracts"
+      },
+      "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 12.5 8 15l2 2.5\"/><path d=\"m14 12.5 2 2.5-2 2.5\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/></svg>",
+      "surface": "#2B3240",
+      "accent": "#CBD5E1",
+      "accentDeep": "#64748B"
     }
   },
   "projects": [
@@ -225,7 +277,7 @@
     {
       "id": "azuki-nft",
       "featured": false,
-      "categoryId": "blockchain",
+      "categoryId": "contracts",
       "name": "Azuki NFT",
       "description": {
         "pt": "Implementação profissional de coleção NFT baseada no padrão ERC-721A da Azuki, focada em otimização extrema de gás para mintagem em lote e estrutura completa para lançamentos.",
@@ -282,7 +334,7 @@
     {
       "id": "crud-hardhat",
       "featured": false,
-      "categoryId": "blockchain",
+      "categoryId": "contracts",
       "name": "CRUD Hardhat",
       "description": {
         "pt": "Exemplo educacional de Sistema de Votação em Condomínio construído com Solidity e Hardhat, demonstrando operações CRUD essenciais e padrões seguros de controle de acesso na blockchain.",
@@ -339,7 +391,7 @@
     {
       "id": "geana",
       "featured": false,
-      "categoryId": "utilities",
+      "categoryId": "defense",
       "name": "GE Analyzer",
       "description": {
         "pt": "Sistema especializado em Análise de Sinais Eletrônicos, fornecendo interfaces avançadas para filtragem precisa, análise detalhada e geração automática de relatórios técnicos a partir de dados brutos de radar.",
@@ -377,7 +429,7 @@
     {
       "id": "nft-collection",
       "featured": false,
-      "categoryId": "blockchain",
+      "categoryId": "contracts",
       "name": "NFT Collection",
       "description": {
         "pt": "Contrato inteligente de NFT pronto para produção implementando o padrão ERC721 com recursos avançados, incluindo enumeração completa, armazenamento flexível de URI e mecanismo de queima de tokens.",
@@ -396,7 +448,7 @@
     {
       "id": "openzeppelin-multitoken-erc1155",
       "featured": false,
-      "categoryId": "blockchain",
+      "categoryId": "contracts",
       "name": "OpenZeppelin Multitoken",
       "description": {
         "pt": "Exemplo profissional de contrato Multitoken ERC-1155 em Solidity baseado na biblioteca OpenZeppelin, permitindo o gerenciamento eficiente de múltiplos tipos de tokens dentro de um único contrato inteligente.",
@@ -415,7 +467,7 @@
     {
       "id": "openzeppelin-upgradeable-proxy-erc1967",
       "featured": false,
-      "categoryId": "blockchain",
+      "categoryId": "contracts",
       "name": "OpenZeppelin Upgradeable Proxy",
       "description": {
         "pt": "Exemplo profissional de contrato de Proxy Atualizável padrão ERC-1967 em Solidity, baseado na biblioteca OpenZeppelin, focado na otimização de custos de implantação e eficiência no uso de gás.",
@@ -434,7 +486,7 @@
     {
       "id": "rdsim",
       "featured": false,
-      "categoryId": "tools",
+      "categoryId": "defense",
       "name": "RD Simulator",
       "description": {
         "pt": "Simulador avançado de Painel de Controle e Link de Dados, apresentando componentes visuais interativos desenvolvidos especificamente para apoiar o treinamento operacional técnico e simulação de cenários reais.",
@@ -453,7 +505,7 @@
     {
       "id": "solidity-multitoken-erc1155",
       "featured": false,
-      "categoryId": "blockchain",
+      "categoryId": "contracts",
       "name": "Solidity Multitoken",
       "description": {
         "pt": "Exemplo básico e didático de contrato Multitoken ERC-1155 em Solidity, demonstrando o gerenciamento simultâneo de tokens fungíveis e não fungíveis dentro de uma única estrutura de contrato.",
@@ -472,7 +524,7 @@
     {
       "id": "solidity-nft-erc721",
       "featured": false,
-      "categoryId": "blockchain",
+      "categoryId": "contracts",
       "name": "Solidity NFT ERC721",
       "description": {
         "pt": "Implementação educacional simples e direta de um contrato inteligente NFT seguindo o padrão ERC721 em Solidity, incluindo extensões de Metadados e Enumeráveis para aprendizado de desenvolvimento blockchain.",
@@ -529,7 +581,7 @@
     {
       "id": "project-manager-spa",
       "featured": false,
-      "categoryId": "tools",
+      "categoryId": "productivity",
       "name": "Project Manager SPA",
       "description": {
         "pt": "Um gerenciador de projetos simples construído com PHP Laravel (backend) e AngularJS (frontend).",

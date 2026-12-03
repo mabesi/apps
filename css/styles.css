@@ -46,41 +46,10 @@
     --font-ui: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --text-cream: #F4EFE6;
 
-    /* Category accents — filters, badges and card header details */
-    --finance-primary: #fbbf24;
-    --finance-secondary: #f97316;
-    --utilities-primary: #60a5fa;
-    --utilities-secondary: #1d4ed8;
-    --productivity-primary: #2dd4bf;
-    --productivity-secondary: #047857;
-    --education-primary: #c084fc;
-    --education-secondary: #7e22ce;
-    --ai-primary: #22d3ee;
-    --ai-secondary: #0e7490;
-    --tools-primary: #a3e635;
-    --tools-secondary: #15803d;
-    --health-primary: #fb7185;
-    --health-secondary: #be185d;
-    --games-primary: #a78bfa;
-    --games-secondary: #6d28d9;
-    --blockchain-primary: #c0846b;
-    --blockchain-secondary: #501b1b;
-    --library-primary: #e879f9;
-    --library-secondary: #db2777;
+    /* Category fallbacks — colors and icons come from projects.json */
     --default-primary: #94a3b8;
-    --default-secondary: #334155;
 
-    /* Category header surfaces (deep tint) */
-    --cat-finance: #3B3324;
-    --cat-utilities: #24344B;
-    --cat-productivity: #1E3B3B;
-    --cat-education: #332D4A;
-    --cat-ai: #1B333E;
-    --cat-tools: #273C2A;
-    --cat-health: #3F2A35;
-    --cat-games: #2E2B46;
-    --cat-blockchain: #3A2B2A;
-    --cat-library: #3A2742;
+    /* Default card header surface */
     --cat-default: #2C3749;
 
     /* Spacing scale */
@@ -101,7 +70,6 @@
     /* Surfaces and borders */
     --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
     --shadow-hover: 0 16px 48px rgba(251, 167, 79, 0.3);
-    --shadow-lift: 0 4px 16px rgba(251, 167, 79, 0.3);
     --border-subtle: rgba(255, 255, 255, 0.1);
     --border-brand: rgba(251, 167, 79, 0.2);
     --border-brand-strong: rgba(251, 167, 79, 0.3);
@@ -405,7 +373,7 @@ header {
 /* Desktop: wrap into a balanced 4 + 4 cluster instead of a single orphan chip */
 @media (min-width: 769px) {
     .category-filters {
-        max-width: 780px;
+        max-width: 1020px;
         margin-inline: auto;
         padding-inline: 0;
     }
@@ -436,15 +404,18 @@ header {
 }
 
 .filter-btn.active {
-    background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
-    border-color: var(--primary-orange);
-    box-shadow: var(--shadow-lift);
+    background: linear-gradient(135deg,
+        var(--cat-accent-deep, var(--secondary-orange)),
+        var(--cat-accent, var(--primary-orange)));
+    border-color: var(--cat-accent, var(--primary-orange));
+    box-shadow: 0 4px 16px color-mix(in oklab, var(--cat-accent, var(--primary-orange)) 28%, transparent);
 }
 
 .filter-icon {
     display: inline-flex;
     width: 18px;
     height: 18px;
+    color: var(--cat-accent, var(--primary-orange));
 }
 
 .filter-icon svg {
@@ -454,50 +425,6 @@ header {
 }
 
 /* Category color for the filter icon */
-.filter-btn[data-category="all"] .filter-icon {
-    color: var(--primary-orange);
-}
-
-.filter-btn[data-category="finance"] .filter-icon {
-    color: var(--finance-primary);
-}
-
-.filter-btn[data-category="utilities"] .filter-icon {
-    color: var(--utilities-primary);
-}
-
-.filter-btn[data-category="productivity"] .filter-icon {
-    color: var(--productivity-primary);
-}
-
-.filter-btn[data-category="education"] .filter-icon {
-    color: var(--education-primary);
-}
-
-.filter-btn[data-category="ai"] .filter-icon {
-    color: var(--ai-primary);
-}
-
-.filter-btn[data-category="tools"] .filter-icon {
-    color: var(--tools-primary);
-}
-
-.filter-btn[data-category="health"] .filter-icon {
-    color: var(--health-primary);
-}
-
-.filter-btn[data-category="games"] .filter-icon {
-    color: var(--games-primary);
-}
-
-.filter-btn[data-category="blockchain"] .filter-icon {
-    color: var(--blockchain-primary);
-}
-
-.filter-btn[data-category="library"] .filter-icon {
-    color: var(--library-primary);
-}
-
 .filter-btn.active .filter-icon {
     color: var(--dark-bg);
 }
@@ -523,67 +450,17 @@ header {
     color: var(--text-light);
 }
 
+/* Acentos claros: texto escuro no chip ativo */
+.filter-btn--light.active {
+    color: var(--dark-bg);
+}
+
+.filter-btn--light.active .filter-count {
+    background: rgba(15, 23, 42, 0.22);
+    color: var(--dark-bg);
+}
+
 /* Category-specific active states */
-.filter-btn[data-category="finance"].active {
-    background: linear-gradient(135deg, var(--finance-secondary), var(--finance-primary));
-    border-color: var(--finance-primary);
-    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.3);
-}
-
-.filter-btn[data-category="utilities"].active {
-    background: linear-gradient(135deg, var(--utilities-secondary), var(--utilities-primary));
-    border-color: var(--utilities-primary);
-    box-shadow: 0 4px 16px rgba(96, 165, 250, 0.3);
-}
-
-.filter-btn[data-category="productivity"].active {
-    background: linear-gradient(135deg, var(--productivity-secondary), var(--productivity-primary));
-    border-color: var(--productivity-primary);
-    box-shadow: 0 4px 16px rgba(45, 212, 191, 0.3);
-}
-
-.filter-btn[data-category="education"].active {
-    background: linear-gradient(135deg, var(--education-secondary), var(--education-primary));
-    border-color: var(--education-primary);
-    box-shadow: 0 4px 16px rgba(192, 132, 252, 0.3);
-}
-
-.filter-btn[data-category="ai"].active {
-    background: linear-gradient(135deg, var(--ai-secondary), var(--ai-primary));
-    border-color: var(--ai-primary);
-    box-shadow: 0 4px 16px rgba(34, 211, 238, 0.3);
-}
-
-.filter-btn[data-category="tools"].active {
-    background: linear-gradient(135deg, var(--tools-secondary), var(--tools-primary));
-    border-color: var(--tools-primary);
-    box-shadow: 0 4px 16px rgba(163, 230, 53, 0.26);
-}
-
-.filter-btn[data-category="health"].active {
-    background: linear-gradient(135deg, var(--health-secondary), var(--health-primary));
-    border-color: var(--health-primary);
-    box-shadow: 0 4px 16px rgba(251, 113, 133, 0.3);
-}
-
-.filter-btn[data-category="games"].active {
-    background: linear-gradient(135deg, var(--games-secondary), var(--games-primary));
-    border-color: var(--games-primary);
-    box-shadow: 0 4px 16px rgba(167, 139, 250, 0.3);
-}
-
-.filter-btn[data-category="blockchain"].active {
-    background: linear-gradient(135deg, var(--blockchain-secondary), var(--blockchain-primary));
-    border-color: var(--blockchain-primary);
-    box-shadow: 0 4px 16px rgba(192, 132, 107, 0.3);
-}
-
-.filter-btn[data-category="library"].active {
-    background: linear-gradient(135deg, var(--library-secondary), var(--library-primary));
-    border-color: var(--library-primary);
-    box-shadow: 0 4px 16px rgba(232, 121, 249, 0.3);
-}
-
 /* 7. Projects grid
    ========================================================================== */
 .projects-grid {
@@ -655,61 +532,6 @@ header {
 }
 
 /* Category surfaces */
-.project-image.finance {
-    --cat: var(--cat-finance);
-    --cat-accent: var(--finance-primary);
-}
-
-.project-image.utilities {
-    --cat: var(--cat-utilities);
-    --cat-accent: var(--utilities-primary);
-}
-
-.project-image.productivity {
-    --cat: var(--cat-productivity);
-    --cat-accent: var(--productivity-primary);
-}
-
-.project-image.education {
-    --cat: var(--cat-education);
-    --cat-accent: var(--education-primary);
-}
-
-.project-image.ai {
-    --cat: var(--cat-ai);
-    --cat-accent: var(--ai-primary);
-}
-
-.project-image.tools {
-    --cat: var(--cat-tools);
-    --cat-accent: var(--tools-primary);
-}
-
-.project-image.health {
-    --cat: var(--cat-health);
-    --cat-accent: var(--health-primary);
-}
-
-.project-image.games {
-    --cat: var(--cat-games);
-    --cat-accent: var(--games-primary);
-}
-
-.project-image.blockchain {
-    --cat: var(--cat-blockchain);
-    --cat-accent: var(--blockchain-primary);
-}
-
-.project-image.library {
-    --cat: var(--cat-library);
-    --cat-accent: var(--library-primary);
-}
-
-.project-image.default {
-    --cat: var(--cat-default);
-    --cat-accent: var(--default-primary);
-}
-
 .project-category {
     position: absolute;
     top: 0.75rem;

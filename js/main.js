@@ -21,6 +21,8 @@
             filterProductivity: 'Produtividade',
             filterEducation: 'Educação',
             filterAI: 'IA',
+            filterDefense: 'Defesa Aérea',
+            filterContracts: 'Smart Contracts',
             filterTools: 'Ferramentas',
             filterHealth: 'Saúde',
             filterGames: 'Jogos',
@@ -56,6 +58,8 @@
             filterProductivity: 'Productivity',
             filterEducation: 'Education',
             filterAI: 'AI',
+            filterDefense: 'Air Defense',
+            filterContracts: 'Smart Contracts',
             filterTools: 'Tools',
             filterHealth: 'Health',
             filterGames: 'Games',
@@ -91,6 +95,8 @@
             filterProductivity: 'Productividad',
             filterEducation: 'Educación',
             filterAI: 'IA',
+            filterDefense: 'Defensa Aérea',
+            filterContracts: 'Smart Contracts',
             filterTools: 'Herramientas',
             filterHealth: 'Salud',
             filterGames: 'Juegos',
@@ -119,19 +125,20 @@
         npm: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#CB3837" d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.332h-2.669v-.001zm12.001 0h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.331zM10.665 10H12v2.667h-1.335V10z"/></svg>'
     };
 
-    const categoryIcons = {
-        all: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/></svg>',
-        finance: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" opacity=".2"/><path d="M12 6.5v11M14.4 9.3c-.5-.8-1.4-1.3-2.4-1.3-1.4 0-2.5.8-2.5 2s1.1 1.8 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.5-2.4-1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-        utilities: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 3v5M15 3v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 8h11v2.6a5.5 5.5 0 0 1-11 0V8z" fill="currentColor"/><path d="M12 16.2V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-        productivity: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 16.5 9.5 11l3.5 3.5L20 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7.5h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        ai: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.2l1.7 4.6 4.6 1.7-4.6 1.7L12 15.8l-1.7-4.6L5.7 9.5l4.6-1.7L12 3.2z" fill="currentColor"/><path d="M18.6 14.6l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z" fill="currentColor" opacity=".75"/></svg>',
-        education: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 5.4c1.8-1 4-1.1 8 .1v13c-4-1.2-6.2-1.1-8-.1V5.4z" fill="currentColor"/><path d="M20 5.4c-1.8-1-4-1.1-8 .1v13c4-1.2 6.2-1.1 8-.1V5.4z" fill="currentColor" opacity=".6"/></svg>',
-        tools: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 7h10M18.5 7H20M4 12h4M12 12h8M4 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="currentColor"/><circle cx="10" cy="12" r="2.2" fill="currentColor"/><circle cx="18" cy="17" r="2.2" fill="currentColor"/></svg>',
-        health: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 20.6 4.9 13.8A4.8 4.8 0 0 1 11.7 7l.3.3.3-.3a4.8 4.8 0 0 1 6.8 6.8L12 20.6z" fill="currentColor"/><path d="M6.4 12.4h2.9l1.1-2.2 2.1 4.2 1.2-2h3.9" fill="none" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>',
-        games: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="8" width="20" height="9.5" rx="4.7" fill="currentColor" opacity=".9"/><path d="M7 10.6v3.2M5.4 12.2h3.2" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.4" cy="11.2" r="1.15" fill="#0F172A"/><circle cx="18.4" cy="13.6" r="1.15" fill="#0F172A"/></svg>',
-        blockchain: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3l7.5 4.3v8.4L12 20l-7.5-4.3V7.3L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3v8.4l7.5 4.3M12 11.4 4.5 15.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-        library: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.5" y="6" width="3.2" height="13" rx="1" fill="currentColor"/><rect x="8.4" y="4" width="3.2" height="15" rx="1" fill="currentColor" opacity=".8"/><rect x="13.3" y="7" width="3.2" height="12" rx="1" fill="currentColor" opacity=".6"/><path d="M18.4 8.6l2.2 10.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg>'
-    };
+    const DEFAULT_CATEGORY_ICON = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/></svg>';
+
+
+    // Contraste do chip ativo: acentos claros recebem texto escuro
+    function isLightColor(hex) {
+        const value = String(hex || '').replace('#', '');
+        if (value.length !== 6) return false;
+        const channel = function (start) {
+            const c = parseInt(value.slice(start, start + 2), 16) / 255;
+            return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        };
+        const luminance = 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
+        return luminance > 0.5;
+    }
 
     const CATEGORIES = [
         { id: 'all', key: 'filterAll' },
@@ -141,9 +148,11 @@
         { id: 'education', key: 'filterEducation' },
         { id: 'ai', key: 'filterAI' },
         { id: 'tools', key: 'filterTools' },
+        { id: 'defense', key: 'filterDefense' },
         { id: 'health', key: 'filterHealth' },
         { id: 'games', key: 'filterGames' },
         { id: 'blockchain', key: 'filterBlockchain' },
+        { id: 'contracts', key: 'filterContracts' },
         { id: 'library', key: 'filterLibrary' }
     ];
 
@@ -193,10 +202,16 @@
                     return project.categoryId === category.id;
                 }).length;
             const isActive = category.id === state.filter;
+            const data = state.categories[category.id] || {};
+            const icon = data.icon || DEFAULT_CATEGORY_ICON;
+            const accent = data.accent || '#fba74f';
+            const accentDeep = data.accentDeep || '#e09646';
 
             return '<button type="button" class="filter-btn' + (isActive ? ' active' : '') +
-                '" data-category="' + category.id + '" aria-pressed="' + isActive + '">' +
-                '<span class="filter-icon">' + (categoryIcons[category.id] || categoryIcons.all) + '</span>' +
+                (isLightColor(accent) ? ' filter-btn--light' : '') +
+                '" data-category="' + category.id + '" aria-pressed="' + isActive + '"' +
+                ' style="--cat-accent:' + accent + ';--cat-accent-deep:' + accentDeep + '">' +
+                '<span class="filter-icon">' + icon + '</span>' +
                 '<span class="filter-label">' + I18n.t(category.key) + '</span>' +
                 '<span class="filter-count">' + count + '</span>' +
                 '</button>';
@@ -228,6 +243,9 @@
         const categoryName = (category.name && (category.name[I18n.lang] || category.name.pt)) || '';
         const description = project.description[I18n.lang] || project.description.pt;
         const name = project.name;
+        const categoryIcon = category.icon || DEFAULT_CATEGORY_ICON;
+        const surface = category.surface || '#2C3749';
+        const accent = category.accent || '#94A3B8';
 
         /* Link priority: website, npm, play store, app store, github */
         const links = {
@@ -245,9 +263,9 @@
 
         return '<article class="project-card">' +
             (project.featured ? '<span class="project-badge">' + I18n.t('featured') + '</span>' : '') +
-            '<div class="project-image ' + project.categoryId + '">' +
+            '<div class="project-image ' + project.categoryId + '" style="--cat:' + surface + ';--cat-accent:' + accent + '">' +
             project.image +
-            '<div class="project-category"><span class="filter-icon">' + (categoryIcons[project.categoryId] || categoryIcons.all) + '</span>' +
+            '<div class="project-category"><span class="filter-icon">' + categoryIcon + '</span>' +
             '<span>' + categoryName + '</span></div>' +
             '</div>' +
             '<div class="project-content">' +
