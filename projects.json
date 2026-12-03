@@ -238,7 +238,7 @@
     },
     {
       "id": "react-components",
-      "featured": false,
+      "featured": true,
       "categoryId": "library",
       "name": "React Components",
       "description": {
@@ -295,7 +295,7 @@
     },
     {
       "id": "nft-marketplace",
-      "featured": false,
+      "featured": true,
       "categoryId": "blockchain",
       "name": "NFT Marketplace",
       "description": {
