@@ -57,9 +57,9 @@
     },
     "games": {
       "name": {
-        "pt": "Saúde",
-        "en": "Health",
-        "es": "Salud"
+        "pt": "Jogos",
+        "en": "Games",
+        "es": "Juegos"
       },
       "icon": "🎮"
     },
