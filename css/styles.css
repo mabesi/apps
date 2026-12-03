@@ -55,6 +55,8 @@
     --productivity-secondary: #047857;
     --education-primary: #c084fc;
     --education-secondary: #7e22ce;
+    --ai-primary: #22d3ee;
+    --ai-secondary: #0e7490;
     --tools-primary: #a3e635;
     --tools-secondary: #15803d;
     --health-primary: #fb7185;
@@ -73,6 +75,7 @@
     --cat-utilities: #24344B;
     --cat-productivity: #1E3B3B;
     --cat-education: #332D4A;
+    --cat-ai: #1B333E;
     --cat-tools: #273C2A;
     --cat-health: #3F2A35;
     --cat-games: #2E2B46;
@@ -471,6 +474,10 @@ header {
     color: var(--education-primary);
 }
 
+.filter-btn[data-category="ai"] .filter-icon {
+    color: var(--ai-primary);
+}
+
 .filter-btn[data-category="tools"] .filter-icon {
     color: var(--tools-primary);
 }
@@ -539,6 +546,12 @@ header {
     background: linear-gradient(135deg, var(--education-secondary), var(--education-primary));
     border-color: var(--education-primary);
     box-shadow: 0 4px 16px rgba(192, 132, 252, 0.3);
+}
+
+.filter-btn[data-category="ai"].active {
+    background: linear-gradient(135deg, var(--ai-secondary), var(--ai-primary));
+    border-color: var(--ai-primary);
+    box-shadow: 0 4px 16px rgba(34, 211, 238, 0.3);
 }
 
 .filter-btn[data-category="tools"].active {
@@ -660,6 +673,11 @@ header {
 .project-image.education {
     --cat: var(--cat-education);
     --cat-accent: var(--education-primary);
+}
+
+.project-image.ai {
+    --cat: var(--cat-ai);
+    --cat-accent: var(--ai-primary);
 }
 
 .project-image.tools {

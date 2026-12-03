@@ -78,6 +78,14 @@
         "es": "Biblioteca"
       },
       "icon": "📦"
+    },
+    "ai": {
+      "name": {
+        "pt": "IA",
+        "en": "AI",
+        "es": "IA"
+      },
+      "icon": "🤖"
     }
   },
   "projects": [
@@ -96,6 +104,25 @@
         "github": "cerberus",
         "npm": null,
         "website": "cerberus",
+        "playstore": null,
+        "appstore": null
+      }
+    },
+    {
+      "id": "kitskill",
+      "featured": true,
+      "categoryId": "ai",
+      "name": "Kit Skill",
+      "description": {
+        "pt": "Conjunto enxuto de skills de engenharia para agentes de código: um roteador sempre ativo, oito skills sob demanda, verificação antes de concluir e evals herméticos. Sem telemetria e sem chamadas de rede em runtime.",
+        "en": "A small, opinionated set of engineering skills that make AI coding agents think before they type: one always-on router, eight on-demand skills, evidence before done, and hermetic evals. No telemetry, no runtime network calls.",
+        "es": "Conjunto compacto de skills de ingeniería para agentes de código: un router siempre activo, ocho skills bajo demanda, verificación antes de terminar y evals herméticos. Sin telemetría ni llamadas de red en runtime."
+      },
+      "image": "KIT SKILL",
+      "links": {
+        "github": "kitskill",
+        "npm": "kitskill",
+        "website": null,
         "playstore": null,
         "appstore": null
       }
@@ -159,7 +186,7 @@
     },
     {
       "id": "react-components",
-      "featured": true,
+      "featured": false,
       "categoryId": "library",
       "name": "React Components",
       "description": {
