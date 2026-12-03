@@ -1057,24 +1057,26 @@ header {
 
 .network-warning {
     display: flex;
-    align-items: flex-start;
-    gap: var(--space-xs);
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
     width: 100%;
-    margin: var(--space-xs) 0 var(--space-sm);
-    padding: 0.75rem 1rem;
-    border-left: 3px solid var(--crypto-gold);
+    max-width: 360px;
+    margin: 0.5rem auto 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(247, 147, 26, 0.35);
     border-radius: var(--radius-sm);
     background: rgba(247, 147, 26, 0.12);
     color: #FDE3BF;
-    font-size: 0.9rem;
-    text-align: left;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    text-align: center;
 }
 
 .network-warning svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     flex: 0 0 auto;
-    margin-top: 2px;
 }
 
 /* 12. Footer
