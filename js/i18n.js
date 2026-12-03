@@ -67,6 +67,11 @@
         currentLang = lang;
         document.documentElement.lang = HTML_LANG[lang] || lang;
 
+        const title = t('docTitle');
+        if (title && title !== 'docTitle') {
+            document.title = title;
+        }
+
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
             const value = t(el.getAttribute('data-i18n'));
             if (value !== el.getAttribute('data-i18n')) {
@@ -109,13 +114,37 @@
         listeners.push(listener);
     }
 
+    /* Idioma vindo de ?lang= (usado para atravessar subdomínios) */
+    function langFromUrl() {
+        try {
+            const lang = new URLSearchParams(global.location.search).get('lang');
+            return LANGS.indexOf(lang) === -1 ? null : lang;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function clearLangParam() {
+        try {
+            const url = new URL(global.location.href);
+            if (!url.searchParams.has('lang')) return;
+            url.searchParams.delete('lang');
+            global.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        } catch (error) {
+            /* sem History API: mantém o parâmetro na URL */
+        }
+    }
+
     function init() {
         document.querySelectorAll('.lang-flag[data-lang]').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 setLang(btn.dataset.lang);
             });
         });
-        setLang(storedLang(), { persist: false });
+
+        const fromUrl = langFromUrl();
+        setLang(fromUrl || storedLang(), { persist: Boolean(fromUrl) });
+        if (fromUrl) clearLangParam();
     }
 
     global.I18n = {

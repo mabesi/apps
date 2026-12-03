@@ -4,6 +4,7 @@
 
     const translations = {
         pt: {
+            docTitle: 'Apoie Projetos Open Source — Mabesi Apps',
             tagline: 'Desenvolvendo soluções gratuitas e open source',
             heroTitle: 'Apoie o Desenvolvimento',
             heroText: 'Desenvolver e manter aplicativos gratuitos e de código aberto requer tempo, dedicação e recursos. Sua contribuição ajuda a manter esses projetos vivos, em constante evolução, e totalmente gratuitos para todos.',
@@ -40,6 +41,7 @@
             copyFailed: 'Não foi possível copiar'
         },
         en: {
+            docTitle: 'Support Open Source Projects — Mabesi Apps',
             tagline: 'Developing free and open source solutions',
             heroTitle: 'Support Development',
             heroText: 'Developing and maintaining free and open source applications requires time, dedication, and resources. Your contribution helps keep these projects alive, constantly evolving, and completely free for everyone.',
@@ -76,6 +78,7 @@
             copyFailed: 'Could not copy'
         },
         es: {
+            docTitle: 'Apoya Proyectos Open Source — Mabesi Apps',
             tagline: 'Desarrollando soluciones gratuitas y de código abierto',
             heroTitle: 'Apoya el Desarrollo',
             heroText: 'Desarrollar y mantener aplicaciones gratuitas y de código abierto requiere tiempo, dedicación y recursos. Tu contribución ayuda a mantener estos proyectos vivos, en constante evolución y completamente gratuitos para todos.',

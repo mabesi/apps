@@ -4,6 +4,7 @@
 
     const translations = {
         pt: {
+            docTitle: 'Mabesi Apps — Portfolio de Projetos Open Source',
             tagline: 'Soluções open-source e portfolio de projetos',
             heroText: 'Desenvolvendo sistemas e aplicativos open-source para colaboração com a comunidade. Aqui você também encontra trabalhos realizados para clientes como parte do nosso portfolio profissional.',
             aboutMission: 'Nossa Missão',
@@ -41,6 +42,7 @@
             linkAppStore: 'Baixar na App Store'
         },
         en: {
+            docTitle: 'Mabesi Apps — Open Source Project Portfolio',
             tagline: 'Open-source solutions and project portfolio',
             heroText: 'Developing open-source systems and applications for community collaboration. Here you will also find work done for clients as part of our professional portfolio.',
             aboutMission: 'Our Mission',
@@ -78,6 +80,7 @@
             linkAppStore: 'Download on App Store'
         },
         es: {
+            docTitle: 'Mabesi Apps — Portafolio de Proyectos Open Source',
             tagline: 'Soluciones open-source y portafolio de proyectos',
             heroText: 'Desarrollando sistemas y aplicaciones open-source para colaboración con la comunidad. Aquí también encontrará trabajos realizados para clientes como parte de nuestro portafolio profesional.',
             aboutMission: 'Nuestra Misión',
