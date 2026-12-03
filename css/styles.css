@@ -1,5 +1,6 @@
 /* ==========================================================================
    Mabesi Apps — styles
+   0. Fonts
    1. Tokens
    2. Base
    3. Header
@@ -14,6 +15,16 @@
    12. Footer
    13. Responsive
    ========================================================================== */
+
+/* 0. Fonts
+   ========================================================================== */
+@font-face {
+    font-family: 'Instrument Serif';
+    src: url('../fonts/instrument-serif-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 
 /* 1. Tokens
    ========================================================================== */
@@ -30,27 +41,44 @@
     --success-green: #10B981;
     --crypto-gold: #F7931A;
 
-    /* Category Colors */
+    /* Type */
+    --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --text-cream: #F4EFE6;
+
+    /* Category accents — filters, badges and card header details */
     --finance-primary: #fbbf24;
     --finance-secondary: #f97316;
     --utilities-primary: #60a5fa;
     --utilities-secondary: #1d4ed8;
-    --productivity-primary: #34d399;
+    --productivity-primary: #2dd4bf;
     --productivity-secondary: #047857;
     --education-primary: #c084fc;
     --education-secondary: #7e22ce;
-    --tools-primary: #22c55e;
+    --tools-primary: #a3e635;
     --tools-secondary: #15803d;
-    --health-primary: #f472b6;
+    --health-primary: #fb7185;
     --health-secondary: #be185d;
     --games-primary: #a78bfa;
     --games-secondary: #6d28d9;
-    --blockchain-primary: #9b6767;
+    --blockchain-primary: #c0846b;
     --blockchain-secondary: #501b1b;
-    --library-primary: #ec4899;
+    --library-primary: #e879f9;
     --library-secondary: #db2777;
     --default-primary: #94a3b8;
     --default-secondary: #334155;
+
+    /* Category header surfaces (deep tint) */
+    --cat-finance: #3B3324;
+    --cat-utilities: #24344B;
+    --cat-productivity: #1E3B3B;
+    --cat-education: #332D4A;
+    --cat-tools: #273C2A;
+    --cat-health: #3F2A35;
+    --cat-games: #2E2B46;
+    --cat-blockchain: #3A2B2A;
+    --cat-library: #3A2742;
+    --cat-default: #2C3749;
 
     /* Spacing scale */
     --space-xs: 0.5rem;
@@ -222,8 +250,11 @@ header {
 }
 
 .hero h1 {
-    font-size: 3rem;
-    font-weight: 800;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.08;
     margin-bottom: var(--space-md);
     background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
     -webkit-background-clip: text;
@@ -277,8 +308,11 @@ header {
 
 .section-title {
     text-align: center;
-    font-size: 2.5rem;
-    font-weight: 800;
+    font-family: var(--font-display);
+    font-size: 2.35rem;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.12;
     margin-bottom: var(--space-lg);
     background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
     -webkit-background-clip: text;
@@ -327,7 +361,11 @@ header {
 }
 
 .about-card h3 {
-    font-size: 1.3rem;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.15;
     margin-bottom: var(--space-xs);
     color: var(--primary-orange);
 }
@@ -349,7 +387,7 @@ header {
 .category-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
     justify-content: center;
     /* full-bleed row: keeps chips aligned with the project grid */
     margin-inline: calc(var(--page-gutter) * -1);
@@ -361,6 +399,15 @@ header {
     display: none;
 }
 
+/* Desktop: wrap into a balanced 4 + 4 cluster instead of a single orphan chip */
+@media (min-width: 769px) {
+    .category-filters {
+        max-width: 780px;
+        margin-inline: auto;
+        padding-inline: 0;
+    }
+}
+
 .filter-btn {
     flex: 0 0 auto;
     scroll-snap-align: start;
@@ -368,7 +415,7 @@ header {
     align-items: center;
     gap: var(--space-xs);
     min-height: 44px;
-    padding: 0.65rem 1rem;
+    padding: 0.6rem 0.9rem;
     border: 2px solid var(--border-brand-strong);
     background: var(--card-bg);
     color: var(--text-light);
@@ -437,7 +484,7 @@ header {
 }
 
 .filter-btn[data-category="blockchain"] .filter-icon {
-    color: #d08c8c;
+    color: var(--blockchain-primary);
 }
 
 .filter-btn[data-category="library"] .filter-icon {
@@ -446,6 +493,11 @@ header {
 
 .filter-btn.active .filter-icon {
     color: var(--dark-bg);
+}
+
+/* Category icon inside the project card badge */
+.project-category .filter-icon {
+    color: var(--cat-accent);
 }
 
 .filter-count {
@@ -480,7 +532,7 @@ header {
 .filter-btn[data-category="productivity"].active {
     background: linear-gradient(135deg, var(--productivity-secondary), var(--productivity-primary));
     border-color: var(--productivity-primary);
-    box-shadow: 0 4px 16px rgba(52, 211, 153, 0.3);
+    box-shadow: 0 4px 16px rgba(45, 212, 191, 0.3);
 }
 
 .filter-btn[data-category="education"].active {
@@ -492,13 +544,13 @@ header {
 .filter-btn[data-category="tools"].active {
     background: linear-gradient(135deg, var(--tools-secondary), var(--tools-primary));
     border-color: var(--tools-primary);
-    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+    box-shadow: 0 4px 16px rgba(163, 230, 53, 0.26);
 }
 
 .filter-btn[data-category="health"].active {
     background: linear-gradient(135deg, var(--health-secondary), var(--health-primary));
     border-color: var(--health-primary);
-    box-shadow: 0 4px 16px rgba(244, 114, 182, 0.3);
+    box-shadow: 0 4px 16px rgba(251, 113, 133, 0.3);
 }
 
 .filter-btn[data-category="games"].active {
@@ -510,13 +562,13 @@ header {
 .filter-btn[data-category="blockchain"].active {
     background: linear-gradient(135deg, var(--blockchain-secondary), var(--blockchain-primary));
     border-color: var(--blockchain-primary);
-    box-shadow: 0 4px 16px rgba(155, 103, 103, 0.3);
+    box-shadow: 0 4px 16px rgba(192, 132, 107, 0.3);
 }
 
 .filter-btn[data-category="library"].active {
     background: linear-gradient(135deg, var(--library-secondary), var(--library-primary));
     border-color: var(--library-primary);
-    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.3);
+    box-shadow: 0 4px 16px rgba(232, 121, 249, 0.3);
 }
 
 /* 7. Projects grid
@@ -560,57 +612,84 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
     position: relative;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
-    color: rgba(255, 255, 255, 0.95);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --cat: var(--cat-default);
+    --cat-accent: var(--default-primary);
+    background-color: var(--cat);
+    background-image: radial-gradient(115% 125% at 100% 0%,
+        color-mix(in oklab, var(--cat-accent) 16%, transparent) 0%, transparent 60%);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.1rem + 0.45vw, 1.62rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.06;
+    color: var(--text-cream);
     text-align: center;
-    padding: var(--space-sm);
+    padding: var(--space-sm) 1.25rem;
     word-wrap: break-word;
+    text-wrap: balance;
 }
 
-/* Category-based gradients */
+/* Category accent line on top of the header */
+.project-image::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cat-accent) 0%, transparent 88%);
+    opacity: 0.9;
+    z-index: 1;
+}
+
+/* Category surfaces */
 .project-image.finance {
-    background: linear-gradient(135deg, var(--finance-secondary), var(--finance-primary));
+    --cat: var(--cat-finance);
+    --cat-accent: var(--finance-primary);
 }
 
 .project-image.utilities {
-    background: linear-gradient(135deg, var(--utilities-secondary), var(--utilities-primary));
+    --cat: var(--cat-utilities);
+    --cat-accent: var(--utilities-primary);
 }
 
 .project-image.productivity {
-    background: linear-gradient(135deg, var(--productivity-secondary), var(--productivity-primary));
+    --cat: var(--cat-productivity);
+    --cat-accent: var(--productivity-primary);
 }
 
 .project-image.education {
-    background: linear-gradient(135deg, var(--education-secondary), var(--education-primary));
+    --cat: var(--cat-education);
+    --cat-accent: var(--education-primary);
 }
 
 .project-image.tools {
-    background: linear-gradient(135deg, var(--tools-secondary), var(--tools-primary));
+    --cat: var(--cat-tools);
+    --cat-accent: var(--tools-primary);
 }
 
 .project-image.health {
-    background: linear-gradient(135deg, var(--health-secondary), var(--health-primary));
+    --cat: var(--cat-health);
+    --cat-accent: var(--health-primary);
 }
 
 .project-image.games {
-    background: linear-gradient(135deg, var(--games-secondary), var(--games-primary));
+    --cat: var(--cat-games);
+    --cat-accent: var(--games-primary);
 }
 
 .project-image.blockchain {
-    background: linear-gradient(135deg, var(--blockchain-secondary), var(--blockchain-primary));
+    --cat: var(--cat-blockchain);
+    --cat-accent: var(--blockchain-primary);
 }
 
 .project-image.library {
-    background: linear-gradient(135deg, var(--library-secondary), var(--library-primary));
+    --cat: var(--cat-library);
+    --cat-accent: var(--library-primary);
 }
 
 .project-image.default {
-    background: linear-gradient(135deg, var(--default-secondary), var(--default-primary));
+    --cat: var(--cat-default);
+    --cat-accent: var(--default-primary);
 }
 
 .project-category {
@@ -657,8 +736,11 @@ header {
 }
 
 .project-title {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.2;
     margin-bottom: var(--space-xs);
     color: var(--primary-orange);
 }
@@ -690,7 +772,7 @@ header {
 .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
     justify-content: center;
     padding-top: var(--space-sm);
     border-top: 1px solid var(--border-subtle);
@@ -819,9 +901,11 @@ header {
 }
 
 .impact-value {
-    font-size: 2.5rem;
-    font-weight: 800;
-    line-height: 1.2;
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
     color: var(--primary-orange);
     margin-bottom: var(--space-xs);
 }
@@ -845,7 +929,10 @@ header {
     display: flex;
     align-items: center;
     gap: var(--space-xs);
-    font-size: 1.3rem;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: 0.005em;
     margin-bottom: var(--space-sm);
 }
 
@@ -1007,8 +1094,10 @@ header {
 }
 
 .method-title {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
     margin-bottom: var(--space-sm);
 }
 
