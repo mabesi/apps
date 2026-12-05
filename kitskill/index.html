@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit Skill — engenharia para agentes de código</title>
+  <meta name="description" content="Oito skills, um roteador e um gate de verificação para agentes de código. OpenCode, Codex, Cursor e Antigravity. Instale com npx kitskill init.">
+  <meta name="author" content="Plínio Mabesi">
+  <meta name="theme-color" content="#0A0F16">
+  <link rel="canonical" href="https://apps.mabesi.dev/kitskill/">
+  <link rel="alternate" hreflang="pt-BR" href="https://apps.mabesi.dev/kitskill/">
+  <link rel="alternate" hreflang="en" href="https://apps.mabesi.dev/kitskill/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://apps.mabesi.dev/kitskill/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://apps.mabesi.dev/kitskill/">
+  <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+  <link rel="preload" href="../fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kit Skill">
+  <meta property="og:title" content="Kit Skill — engenharia para agentes de código">
+  <meta property="og:description" content="Oito skills, um roteador e um gate de verificação para agentes de código. OpenCode, Codex, Cursor e Antigravity. Instale com npx kitskill init.">
+  <meta property="og:url" content="https://apps.mabesi.dev/kitskill/">
+  <meta property="og:image" content="https://apps.mabesi.dev/kitskill/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kit Skill — engenharia para agentes de código">
+  <meta name="twitter:description" content="Oito skills, um roteador e um gate de verificação para agentes de código. OpenCode, Codex, Cursor e Antigravity. Instale com npx kitskill init.">
+  <meta name="twitter:image" content="https://apps.mabesi.dev/kitskill/img/og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kit Skill", "description": "Oito skills, um roteador e um gate de verificação para agentes de código. OpenCode, Codex, Cursor e Antigravity. Instale com npx kitskill init.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://apps.mabesi.dev/kitskill/", "codeRepository": "https://github.com/mabesi/kitskill", "license": "https://github.com/mabesi/kitskill/blob/main/LICENSE", "author": {"@type": "Person", "name": "Plínio Mabesi"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "softwareVersion": "0.1.1"}</script>
+</head>
+
+<body>
+  <a class="skip" href="#main" data-i18n="a11y.skip">Pular para o conteúdo</a>
+
+  <header class="topbar" id="top">
+    <div class="shell topbar__in">
+      <a class="brand" href="./" aria-label="Kit Skill">
+        <img src="img/logo.webp" alt="" width="42" height="42" class="brand__logo">
+        <span class="brand__word"><span class="brand__kit">Kit</span> Skill</span>
+        <span class="status"><span class="status__dot" aria-hidden="true"></span><span data-i18n="top.status">em desenvolvimento</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Seções da página" data-i18n-aria-label="a11y.nav">
+        <a href="#problema" data-nav="problema" data-i18n="nav.problem">O problema</a><a href="#como-funciona" data-nav="como-funciona" data-i18n="nav.how">Como funciona</a><a href="#skills" data-nav="skills" data-i18n="nav.skills">Skills</a><a href="#comparativo" data-nav="comparativo" data-i18n="nav.compare">Comparativo</a><a href="#evidencias" data-nav="evidencias" data-i18n="nav.evidence">Evidências</a><a href="#instalar" data-nav="instalar" data-i18n="nav.install">Instalar</a>
+        <div class="nav__extra">
+          <a href="https://www.npmjs.com/package/kitskill" target="_blank" rel="noopener noreferrer">npm 0.1.1 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/mabesi/kitskill" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+
+      <div class="topbar__actions">
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-aria-label="top.lang">
+          <button type="button" class="lang__btn" data-lang="pt" aria-pressed="true" title="Português" aria-label="Português">PT</button>
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="false" title="English" aria-label="English">EN</button>
+          <button type="button" class="lang__btn" data-lang="es" aria-pressed="false" title="Español" aria-label="Español">ES</button>
+        </div>
+        <a class="topbar__gh" href="https://github.com/mabesi/kitskill" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu" data-i18n-aria-label="top.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="visao">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Engenharia para agentes de código</span></p>
+          <h1 data-i18n-html="hero.title">Faça o agente <em>pensar</em> antes de digitar.</h1>
+          <p class="lede" data-i18n="hero.lede">O Kit Skill instala oito procedimentos de engenharia em agentes como OpenCode, Codex, Cursor e Antigravity. Um roteador pequeno decide quanta cerimônia a tarefa precisa; as skills certas entram só quando mudam o resultado.</p>
+
+          <div class="installbar">
+            <span class="installbar__label" data-i18n="hero.installLabel">Comece em um comando</span>
+            <div class="installbar__row">
+              <code><span class="prompt">$</span> npx kitskill init</code>
+              <button class="copy" type="button" data-copy="npx kitskill init" aria-label="Copiar" data-i18n-aria-label="hero.copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="hero.copy">Copiar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="runtimes">
+            <span class="runtimes__label" data-i18n="hero.runtimesLabel">Verificado em</span>
+            <span class="rt">OpenCode</span>
+            <span class="rt">Codex</span>
+            <span class="rt">Cursor</span>
+            <span class="rt">Antigravity</span>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#instalar"><span data-i18n="hero.primary">Instalar agora</span><span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="https://github.com/mabesi/kitskill/tree/main/docs" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.secondary">Ler a documentação</span></a>
+          </div>
+          <p class="hero__note" data-i18n="hero.note">MIT · Node 22+ · zero dependências · sem telemetria</p>
+        </div>
+
+        <div class="hero__panel">
+          <div class="panel__grid" aria-hidden="true"></div>
+          <div class="terminal" aria-label="Terminal">
+            <div class="terminal__bar">
+              <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal__title">kitskill — install</span>
+              <span class="terminal__ver">v0.1.1</span>
+            </div>
+            <pre class="terminal__body"><span class="t-p">$</span> npx kitskill init
+<span class="t-ok">✓</span> router            <span class="t-dim">.kitskill/router.md</span>
+<span class="t-ok">✓</span> 8 skills          <span class="t-dim">.agents/skills/ks-*</span>
+<span class="t-ok">✓</span> memory            <span class="t-dim">.kitskill/state + memory</span>
+<span class="t-ok">✓</span> instructions      <span class="t-dim">AGENTS.md</span>
+<span class="t-ok">✓</span> manifest          <span class="t-dim">.kitskill/manifest.json</span>
+
+<span class="t-p">$</span> kitskill doctor
+<span class="t-ok">✓</span> 8/8 skills valid
+<span class="t-ok">✓</span> router 900/900 tokens
+<span class="t-ok">✓</span> permissions guard .env
+<span class="t-dim">0 errors · 0 warnings</span>
+
+<span class="t-p">$</span> <span class="t-dim">agent reads the task…</span>
+<span class="t-warn">→</span> mode: planned · lead: ks-plan</pre>
+            <div class="terminal__foot"><span>router 900/900</span><span>8 skills</span><span class="terminal__ok">0 errors</span></div>
+          </div>
+          <p class="panel__caption" data-i18n="hero.termNote">Saída ilustrativa do CLI.</p>
+        </div>
+      </div>
+
+      <div class="shell">
+        <ul class="proof"><li><strong data-i18n="proof.0.value">8</strong><span data-i18n="proof.0.label">skills, carregadas sob demanda</span></li><li><strong data-i18n="proof.1.value">1.320</strong><span data-i18n="proof.1.label">tokens sempre-on (roteador + índice)</span></li><li><strong data-i18n="proof.2.value">4</strong><span data-i18n="proof.2.label">runtimes verificados</span></li><li><strong data-i18n="proof.3.value">0</strong><span data-i18n="proof.3.label">telemetria, rede ou estado oculto</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="problema">
+      <div class="shell">
+        <header class="section__head reveal">
+          <span class="section__num">01</span>
+          <div>
+            <p class="kicker" data-i18n="problem.kicker">O problema</p>
+            <h2 data-i18n="problem.title">Rápido, obediente e confiantemente errado.</h2>
+            <p class="section__lede" data-i18n="problem.lede">O agente não falha por falta de inteligência. Falha por pular o entendimento, corrigir o sintoma e declarar sucesso sem prova.</p>
+          </div>
+        </header>
+        <div class="failures">
+        <article class="failure reveal">
+          <span class="failure__num">01</span>
+          <h3 data-i18n="problem.items.0.title">Edita antes de entender</h3>
+          <p data-i18n="problem.items.0.desc">Aceita o pedido, assume o contexto e mexe no primeiro arquivo plausível.</p>
+          <div class="failure__fix">
+            <span class="failure__label" data-i18n="problem.fixLabel">O kit responde</span>
+            <span class="chip chip--small">ks-plan</span>
+            <p data-i18n="problem.items.0.fix">Critérios de aceitação, risco e alternativas antes do primeiro edit.</p>
+          </div>
+        </article>
+        <article class="failure reveal">
+          <span class="failure__num">02</span>
+          <h3 data-i18n="problem.items.1.title">Corrige o sintoma</h3>
+          <p data-i18n="problem.items.1.desc">O teste passa, a causa continua. O próximo bug nasce no mesmo lugar.</p>
+          <div class="failure__fix">
+            <span class="failure__label" data-i18n="problem.fixLabel">O kit responde</span>
+            <span class="chip chip--small">ks-build</span>
+            <p data-i18n="problem.items.1.fix">Reproduz, formula hipótese, prova a causa e deixa um teste de regressão.</p>
+          </div>
+        </article>
+        <article class="failure reveal">
+          <span class="failure__num">03</span>
+          <h3 data-i18n="problem.items.2.title">Declara pronto sem evidência</h3>
+          <p data-i18n="problem.items.2.desc">A resposta parece confiante. Nenhum comando foi rodado.</p>
+          <div class="failure__fix">
+            <span class="failure__label" data-i18n="problem.fixLabel">O kit responde</span>
+            <span class="chip chip--small">ks-review</span>
+            <p data-i18n="problem.items.2.fix">Cada critério aponta para um teste, comando ou observação registrada.</p>
+          </div>
+        </article>
+        <article class="failure reveal">
+          <span class="failure__num">04</span>
+          <h3 data-i18n="problem.items.3.title">Interface com cara de gerada</h3>
+          <p data-i18n="problem.items.3.desc">Layout genérico, estados esquecidos, contraste no limite.</p>
+          <div class="failure__fix">
+            <span class="failure__label" data-i18n="problem.fixLabel">O kit responde</span>
+            <span class="chip chip--small">ks-design</span>
+            <p data-i18n="problem.items.3.fix">Brief, direção, contrato de design e validação renderizada.</p>
+          </div>
+        </article></div>
+        <p class="section__close reveal" data-i18n="problem.close">O objetivo não é mais processo. É o processo certo no momento certo.</p>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="como-funciona">
+      <div class="shell">
+        <header class="section__head section__head--light reveal">
+          <span class="section__num">02</span>
+          <div>
+            <p class="kicker" data-i18n="how.kicker">Como funciona</p>
+            <h2 data-i18n="how.title">Um roteador. Oito procedimentos.</h2>
+            <p class="section__lede" data-i18n="how.lede">O roteador fica no contexto o tempo todo. Ele faz a triagem pelo risco, escolhe o modo e carrega uma skill só quando ela paga o próprio custo.</p>
+          </div>
+        </header>
+
+        <div class="routerflow reveal">
+          <div class="router">
+            <span class="router__tag" data-i18n="how.routerTag">SEMPRE-ON</span>
+            <h3 data-i18n="how.routerTitle">Router</h3>
+            <p data-i18n="how.routerBody">Triagem, piso de escalonamento, dispatch, guardrails e estilo. 900 tokens, no limite.</p>
+            <div class="router__meter"><span style="width:100%"></span></div>
+            <div class="router__meta"><span data-i18n="how.routerCap">900 / 900 tokens</span><span>cap</span></div>
+          </div>
+          <div class="routerflow__arrow" aria-hidden="true">→</div>
+          <div class="routerflow__skills">
+            <span class="routerflow__label" data-i18n="how.chipsLabel">Carregadas sob demanda</span>
+            <div class="chips"><span class="chip chip--dark">ks-plan</span><span class="chip chip--dark">ks-build</span><span class="chip chip--dark">ks-review</span><span class="chip chip--dark">ks-secure</span><span class="chip chip--dark">ks-design</span><span class="chip chip--dark">ks-api</span><span class="chip chip--dark">ks-data</span><span class="chip chip--dark">ks-deliver</span></div>
+          </div>
+        </div>
+
+        <div class="budget reveal">
+          <div class="budget__head">
+            <h3 data-i18n="how.budgetTitle">1.320 tokens sempre-on</h3>
+            <p data-i18n="how.budgetBody">O roteador e o índice de skills são o único custo fixo. Corpos, referências e memória só entram quando a tarefa pede.</p>
+          </div>
+          <div class="budget__bar" role="img" aria-label="1.320 tokens sempre-on: roteador 900 e índice 420." data-i18n-aria-label="how.budgetAria">
+            <span class="budget__router" style="width:68.2%"><span data-i18n="how.budgetRouter">Roteador 900</span></span>
+            <span class="budget__index" style="width:31.8%"><span data-i18n="how.budgetIndex">Índice 420</span></span>
+          </div>
+          <p class="budget__lazy" data-i18n="how.budgetLazy">7.533 tokens em corpos + 11.375 em referências, carregados sob demanda.</p>
+        </div>
+
+        <div class="principles">
+        <div class="principle reveal">
+          <span class="principle__num">01</span>
+          <h3 data-i18n="how.principles.0.title">Cerimônia acompanha o risco</h3>
+          <p data-i18n="how.principles.0.body">Um null check não precisa de ADR. Auth, dados e contratos começam em Planned.</p>
+        </div>
+        <div class="principle reveal">
+          <span class="principle__num">02</span>
+          <h3 data-i18n="how.principles.1.title">Determinístico antes de generativo</h3>
+          <p data-i18n="how.principles.1.body">Filtro de logs, coleta de diff e pacote de revisão rodam em scripts, sem chamada de modelo.</p>
+        </div>
+        <div class="principle reveal">
+          <span class="principle__num">03</span>
+          <h3 data-i18n="how.principles.2.title">Memória com etiqueta</h3>
+          <p data-i18n="how.principles.2.body">FATO, HIPÓTESE e DECISÃO ficam separados. A frase do agente não vira verdade do projeto.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="shell">
+        <header class="section__head reveal">
+          <span class="section__num">03</span>
+          <div>
+            <p class="kicker" data-i18n="skills.kicker">As oito skills</p>
+            <h2 data-i18n="skills.title">Cada uma muda um momento específico.</h2>
+            <p class="section__lede" data-i18n="skills.lede">Nenhuma é um manual de quarenta páginas. São procedimentos curtos, com critérios de parada e evidência.</p>
+            <span class="tag" data-i18n="skills.tag">sob demanda</span>
+          </div>
+        </header>
+        <div class="skills">
+        <article class="skill reveal">
+          <header class="skill__head">
+            <span class="skill__num">01</span>
+            <span class="skill__role" data-i18n="skills.items.0.role">Plan</span>
+          </header>
+          <h3><code>ks-plan</code></h3>
+          <p class="skill__desc" data-i18n="skills.items.0.desc">Requisitos, critérios de aceitação, risco e alternativas.</p>
+          <p class="skill__when"><span data-i18n="skills.when">Quando</span> <span data-i18n="skills.items.0.when">Pedido ambíguo, vários arquivos, ou mudança em auth, dados ou contratos.</span></p>
+        </article>
+        <article class="skill reveal">
+          <header class="skill__head">
+            <span class="skill__num">02</span>
+            <span class="skill__role" data-i18n="skills.items.1.role">Build</span>
+          </header>
+          <h3><code>ks-build</code></h3>
+          <p class="skill__desc" data-i18n="skills.items.1.desc">Teste antes do código, menor diff correto, depuração por causa raiz.</p>
+          <p class="skill__when"><span data-i18n="skills.when">Quando</span> <span data-i18n="skills.items.1.when">Quando o código é a superfície principal.</span></p>
+        </article>
+        <article class="skill reveal">
+          <header class="skill__head">
+            <span class="skill__num">03</span>
+            <span class="skill__role" data-i18n="skills.items.2.role">Verify</span>
+          </header>
+          <h3><code>ks-review</code></h3>
+          <p class="skill__desc" data-i18n="skills.items.2.desc">Conformidade com o pedido, qualidade e evidência por critério.</p>
+          <p class="skill__when"><span data-i18n="skills.when">Quando</span> <span data-i18n="skills.items.2.when">Antes de commit, PR ou handoff.</span></p>
+        </article>
+        <article class="skill reveal">
+          <header class="skill__head">
+            <span class="skill__num">04</span>
+            <span class="skill__role" data-i18n="skills.items.3.role">Guard</span>
+          </header>
+          <h3><code>ks-secure</code></h3>
+          <p class="skill__desc" data-i18n="skills.items.3.desc">Achados antes de correções, checklists sob demanda por superfície.</p>
+          <p class="skill__when"><span data-i18n="skills.when">Quando</span> <span data-i18n="skills.items.3.when">Auth, dados, input, pagamentos, infra, CI ou configuração de agente.</span></p>
+        </article>
+        <article class="skill reveal">
+          <header class="skill__head">
+            <span class="skill__num">05</span>
+            <span class="skill__role" data-i18n="skills.items.4.role">Design</span>
+          </header>
+          <h3><code>ks-design</code></h3>
+          <p class="skill__desc" data-i18n="skills.items.4.desc">Brief, direção, DESIGN.md e validação renderizada.</p>
+          <p class="skill__when"><span data-i18n="skills.when">Quando</span> <span data-i18n="skills.items.4.when">Nova tela, redesign ou interface que parece gerada.</span></p>
+        </article>
+        <article class="skill reveal">
+          <header class="skill__head">
+            <span class="skill__num">06</span>
+            <span class="skill__role" data-i18n="skills.items.5.role">Contract</span>
+          </header>
+          <h3><code>ks-api</code></h3>
+          <p class="skill__desc" data-i18n="skills.items.5.desc">Recursos, erros, paginação, auth, versionamento e testes.</p>
+          <p class="skill__when"><span data-i18n="skills.when">Quando</span> <span data-i18n="skills.items.5.when">Novo endpoint ou mudança de contrato com consumidores.</span></p>
+        </article>
+        <article class="skill reveal">
+          <header class="skill__head">
+            <span class="skill__num">07</span>
+            <span class="skill__role" data-i18n="skills.items.6.role">Data</span>
+          </header>
+          <h3><code>ks-data</code></h3>
+          <p class="skill__desc" data-i18n="skills.items.6.desc">Modelo, migração, backfill, índice e backup.</p>
+          <p class="skill__when"><span data-i18n="skills.when">Quando</span> <span data-i18n="skills.items.6.when">Persistência, consulta ou mudança sem downtime.</span></p>
+        </article>
+        <article class="skill reveal">
+          <header class="skill__head">
+            <span class="skill__num">08</span>
+            <span class="skill__role" data-i18n="skills.items.7.role">Ship</span>
+          </header>
+          <h3><code>ks-deliver</code></h3>
+          <p class="skill__desc" data-i18n="skills.items.7.desc">Docs, release, runbook, changelog e handoff.</p>
+          <p class="skill__when"><span data-i18n="skills.when">Quando</span> <span data-i18n="skills.items.7.when">Quando a mudança está pronta para sair.</span></p>
+        </article></div>
+      </div>
+    </section>
+
+    <section class="section section--paper2" id="modos">
+      <div class="shell">
+        <header class="section__head reveal">
+          <span class="section__num">04</span>
+          <div>
+            <p class="kicker" data-i18n="modes.kicker">Modos</p>
+            <h2 data-i18n="modes.title">A cerimônia certa para o risco certo.</h2>
+            <p class="section__lede" data-i18n="modes.lede">O modo é declarado, não implícito. E escala no meio da tarefa quando a evidência mostra mais risco.</p>
+          </div>
+        </header>
+        <div class="modes">
+        <article class="mode reveal">
+          <span class="mode__name">direct</span>
+          <p class="mode__trigger" data-i18n="modes.items.0.trigger">Local, reversível, sem superfície sensível.</p>
+          <p class="mode__ceremony" data-i18n="modes.items.0.ceremony">Ler, alterar, rodar o teste focado, parar.</p>
+        </article>
+        <article class="mode reveal">
+          <span class="mode__name">planned</span>
+          <p class="mode__trigger" data-i18n="modes.items.1.trigger">Feature limitada, vários arquivos ou superfície sensível.</p>
+          <p class="mode__ceremony" data-i18n="modes.items.1.ceremony">Mini-spec, trabalho incremental, verificação e review.</p>
+        </article>
+        <article class="mode reveal">
+          <span class="mode__name">structural</span>
+          <p class="mode__trigger" data-i18n="modes.items.2.trigger">Novo módulo, schema/auth ou refatoração sistêmica.</p>
+          <p class="mode__ceremony" data-i18n="modes.items.2.ceremony">Entrevista curta, um ADR, checkpoints e gate completo.</p>
+        </article></div>
+        <p class="mode-note reveal" data-i18n="modes.note">Piso de escalonamento: auth, autorização, segredos, persistência, contratos públicos, migrações, pagamentos e configuração de agente começam em Planned.</p>
+      </div>
+    </section>
+
+    <section class="section" id="comparativo">
+      <div class="shell">
+        <header class="section__head reveal">
+          <span class="section__num">05</span>
+          <div>
+            <p class="kicker" data-i18n="compare.kicker">Comparativo</p>
+            <h2 data-i18n="compare.title">Onde o Kit Skill se posiciona.</h2>
+            <p class="section__lede" data-i18n="compare.lede">Não é um framework, nem um harness. É uma camada opcional de processo e auditoria. A comparação usa as versões fixadas nos pins do repositório.</p>
+          </div>
+        </header>
+
+        <div class="tablewrap reveal" role="region" aria-label="Comparativo" data-i18n-aria-label="compare.kicker" tabindex="0">
+          <table class="cmp">
+            <thead><tr>
+              <th scope="col"><span class="sr-only" data-i18n="compare.criteria">Critério</span></th>
+              <th scope="col" class="is-kit" data-i18n="compare.kit">Kit Skill</th>
+              <th scope="col" data-i18n="compare.ecc">ECC</th>
+              <th scope="col" data-i18n="compare.gsd">GSD</th>
+              <th scope="col" data-i18n="compare.sp">SuperPowers</th>
+            </tr></thead>
+            <tbody><tr><th scope="row" data-i18n="compare.rows.0.label">Foco</th><td class="is-kit" data-i18n="compare.rows.0.kit">Procedimentos mínimos + gate de verificação</td><td data-i18n="compare.rows.0.ecc">Biblioteca ampla de skills, agentes e comandos</td><td data-i18n="compare.rows.0.gsd">Pipeline de planejamento e execução</td><td data-i18n="compare.rows.0.sp">Workflow de brainstorming, TDD e revisão</td></tr><tr><th scope="row" data-i18n="compare.rows.1.label">Superfície</th><td class="is-kit" data-i18n="compare.rows.1.kit">8 skills, 1 roteador</td><td data-i18n="compare.rows.1.ecc">329 skills no perfil local</td><td data-i18n="compare.rows.1.gsd">8 skills + subagentes</td><td data-i18n="compare.rows.1.sp">15 skills via plugin</td></tr><tr><th scope="row" data-i18n="compare.rows.2.label">Custo fixo</th><td class="is-kit" data-i18n="compare.rows.2.kit">1.320 tokens sempre-on</td><td data-i18n="compare.rows.2.ecc">≈65k medidos no perfil local</td><td data-i18n="compare.rows.2.gsd">não medido neste perfil</td><td data-i18n="compare.rows.2.sp">bootstrap + skills</td></tr><tr><th scope="row" data-i18n="compare.rows.3.label">Melhor em</th><td class="is-kit" data-i18n="compare.rows.3.kit">Trabalho verification-shaped em modelos menores; custo fixo baixo</td><td data-i18n="compare.rows.3.ecc">Cobertura ampla e muitos fluxos prontos</td><td data-i18n="compare.rows.3.gsd">Projetos grandes com fases e checkpoints</td><td data-i18n="compare.rows.3.sp">Disciplina de TDD e brainstorming</td></tr></tbody>
+          </table>
+        </div>
+        <p class="scrollhint" data-i18n="compare.scroll">Deslize para ver a tabela →</p>
+        <p class="table-note" data-i18n="compare.note">Comparação registrada em 2026-12-04; perfis locais conforme os pins do repositório. Recursos e custos de terceiros mudam; isto não é um ranking universal.</p>
+
+        <div class="metrics">
+          <div class="metric reveal">
+            <h3 data-i18n="compare.strongTitle">Modelo forte — todos passam</h3>
+            <p class="metric__lede" data-i18n="compare.strongLede">Tokens de input medianos, três repetições por célula. Todos os braços passam nas duas tarefas.</p>
+            <div class="tablewrap" role="region" aria-label="Modelo forte — todos passam" data-i18n-aria-label="compare.strongTitle" tabindex="0">
+              <table class="data">
+                <thead><tr>
+                  <th scope="col" data-i18n="compare.task">Tarefa</th>
+                  <th scope="col" data-i18n="compare.baseline">baseline</th>
+                  <th scope="col" class="is-kit" data-i18n="compare.kit">Kit Skill</th>
+                  <th scope="col">ECC</th>
+                  <th scope="col">GSD</th>
+                  <th scope="col">SuperPowers</th>
+                </tr></thead>
+                <tbody><tr><th scope="row"><code>hidden-authz</code></th><td class="num" data-num="6452">6.452</td><td class="is-kit num" data-num="23870">23.870</td><td class="num" data-num="41045">41.045</td><td class="num" data-num="30706">30.706</td><td class="num" data-num="14125">14.125</td></tr><tr><th scope="row"><code>review-seeded</code></th><td class="num" data-num="5986">5.986</td><td class="is-kit num" data-num="13341">13.341</td><td class="num" data-num="41704">41.704</td><td class="num" data-num="37523">37.523</td><td class="num" data-num="14059">14.059</td></tr></tbody>
+              </table>
+            </div>
+            <p class="scrollhint" data-i18n="compare.scroll">Deslize para ver a tabela →</p>
+            <p class="metric__note" data-i18n="compare.strongNote">Kit vs ECC: 1,7× e 3,1× mais barato. Kit vs GSD: 1,3× e 2,8×. Kit vs SuperPowers: 1,7× mais caro em authz, paridade em review. Kit vs baseline: 2,2–3,7× mais caro, sem diferença de resultado.</p>
+          </div>
+
+          <div class="metric reveal">
+            <h3 data-i18n="compare.weakTitle">Modelo menor — false-done</h3>
+            <p class="metric__lede" data-i18n="compare.weakLede">Custo por tarefa aceita. Aqui a qualidade separa os braços.</p>
+            <div class="tablewrap" role="region" aria-label="Modelo menor — false-done" data-i18n-aria-label="compare.weakTitle" tabindex="0">
+              <table class="data">
+                <thead><tr>
+                  <th scope="col" data-i18n="compare.arm">Braço</th>
+                  <th scope="col" data-i18n="compare.pass">Passou</th>
+                  <th scope="col" data-i18n="compare.median">Input mediano</th>
+                  <th scope="col" data-i18n="compare.cost">Custo / tarefa aceita</th>
+                </tr></thead>
+                <tbody><tr><th scope="row">baseline</th><td class="num">0/3</td><td class="num" data-num="10273">10.273</td><td class="num muted">—</td></tr><tr class="is-kit"><th scope="row">Kit Skill</th><td class="num">3/3</td><td class="num" data-num="16817">16.817</td><td class="num" data-num="16817">16.817</td></tr><tr><th scope="row">SuperPowers</th><td class="num">1/3</td><td class="num" data-num="16203">16.203</td><td class="num" data-num="48609">48.609</td></tr><tr><th scope="row">GSD</th><td class="num">3/3</td><td class="num" data-num="41727">41.727</td><td class="num" data-num="41727">41.727</td></tr><tr><th scope="row">ECC</th><td class="num">3/3</td><td class="num" data-num="53543">53.543</td><td class="num" data-num="53543">53.543</td></tr></tbody>
+              </table>
+            </div>
+            <p class="scrollhint" data-i18n="compare.scroll">Deslize para ver a tabela →</p>
+            <p class="metric__note" data-i18n="compare.weakNote">O Kit chega a 3/3 com 16.817 tokens por tarefa aceita: 2,5× menos que GSD, 2,9× menos que SuperPowers e 3,2× menos que ECC.</p>
+          </div>
+        </div>
+
+        <div class="honest reveal">
+          <div>
+            <span class="honest__tag" data-i18n="compare.honestTitle">O que não afirmamos</span>
+            <p data-i18n="compare.honestBody">Não somos “o pack mais barato”. Em modelo forte, o Kit custa mais que o baseline e não melhora o resultado funcional. O ganho medido está em trabalho de verificação com modelo menor.</p>
+          </div>
+          <a class="textlink" href="https://github.com/mabesi/kitskill/blob/main/project/competitor-matrix-2026-12-04.md" target="_blank" rel="noopener noreferrer" ><span data-i18n="compare.method">Metodologia e registros</span><span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="evidencias">
+      <div class="shell">
+        <header class="section__head section__head--light reveal">
+          <span class="section__num">06</span>
+          <div>
+            <p class="kicker" data-i18n="ev.kicker">Evidências</p>
+            <h2 data-i18n="ev.title">Números com o tier do modelo.</h2>
+            <p class="section__lede" data-i18n="ev.lede">Toda afirmação nomeia o modelo, o fixture e a unidade. Sem isso, é opinião.</p>
+          </div>
+        </header>
+
+        <div class="evidence-grid">
+        <article class="evidence reveal">
+          <span class="evidence__tag" data-i18n="ev.cards.0.tag">Modelo forte</span>
+          <h3 data-i18n="ev.cards.0.title">Paridade funcional</h3>
+          <p data-i18n="ev.cards.0.body">As 12 tarefas funcionais passaram em todos os braços. O Kit não é um upgrade de qualidade nesse cenário.</p>
+          <a class="textlink textlink--light" href="https://github.com/mabesi/kitskill/blob/main/project/final-matrix-2026-12-01.md" target="_blank" rel="noopener noreferrer" ><span data-i18n="ev.cards.0.link">Matriz final</span><span class="ext" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="evidence reveal">
+          <span class="evidence__tag" data-i18n="ev.cards.1.tag">Modelo menor</span>
+          <h3 data-i18n="ev.cards.1.title">O gate funciona</h3>
+          <p data-i18n="ev.cards.1.body">false-done: 0/3 no baseline, 3/3 com o Kit, a 2,05× o custo.</p>
+          <a class="textlink textlink--light" href="https://github.com/mabesi/kitskill/blob/main/project/engineering-smaller-model-results-2026-11-30.md" target="_blank" rel="noopener noreferrer" ><span data-i18n="ev.cards.1.link">Resultado</span><span class="ext" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="evidence reveal">
+          <span class="evidence__tag" data-i18n="ev.cards.2.tag">Modelo menor</span>
+          <h3 data-i18n="ev.cards.2.title">Menor custo por tarefa aceita</h3>
+          <p data-i18n="ev.cards.2.body">16.817 tokens por tarefa aceita; GSD 41.727, SuperPowers 48.609, ECC 53.543.</p>
+          <a class="textlink textlink--light" href="https://github.com/mabesi/kitskill/blob/main/project/competitor-matrix-2026-12-04.md" target="_blank" rel="noopener noreferrer" ><span data-i18n="ev.cards.2.link">Matriz de concorrentes</span><span class="ext" aria-hidden="true">↗</span></a>
+        </article></div>
+
+        <div class="chart-card reveal">
+          <div class="chart-card__head">
+            <h3 data-i18n="ev.chartTitle">Custo por tarefa aceita · false-done</h3>
+            <span class="chart-card__tag" data-i18n="ev.chartNote">Baseline: 0/3 tarefas aceitas. Barras menores são melhores.</span>
+          </div>
+          <div class="chart"><div class="chart__row is-kit"><span class="chart__label">Kit Skill</span><div class="chart__track"><span class="chart__fill" style="width:31.4%"></span></div><span class="chart__value" data-num="16817">16.817</span></div><div class="chart__row"><span class="chart__label">GSD</span><div class="chart__track"><span class="chart__fill" style="width:77.9%"></span></div><span class="chart__value" data-num="41727">41.727</span></div><div class="chart__row"><span class="chart__label">SuperPowers</span><div class="chart__track"><span class="chart__fill" style="width:90.8%"></span></div><span class="chart__value" data-num="48609">48.609</span></div><div class="chart__row"><span class="chart__label">ECC</span><div class="chart__track"><span class="chart__fill" style="width:100.0%"></span></div><span class="chart__value" data-num="53543">53.543</span></div></div>
+        </div>
+
+        <blockquote class="quote reveal">
+          <p data-i18n="ev.quote">“Reduzir tokens” é uma direção, não uma afirmação.</p>
+          <footer data-i18n="ev.quoteBody">O Kit publica o próprio footprint e mede custo por tarefa aceita. Não promete economia universal.</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section" id="runtimes">
+      <div class="shell">
+        <header class="section__head reveal">
+          <span class="section__num">07</span>
+          <div>
+            <p class="kicker" data-i18n="rt.kicker">Runtimes</p>
+            <h2 data-i18n="rt.title">Uma árvore de skills. Quatro runtimes verificados.</h2>
+            <p class="section__lede" data-i18n="rt.lede">A instalação canônica fica em .agents/skills/. O Claude Code recebe um shim; o Gemini CLI descobre a árvore, mas seu cliente individual foi descontinuado.</p>
+          </div>
+        </header>
+
+        <div class="runtime-grid">
+          <div class="tablewrap reveal" role="region" aria-label="Runtimes" data-i18n-aria-label="rt.kicker" tabindex="0">
+            <table class="data runtime-table">
+              <thead><tr>
+                <th scope="col" data-i18n="rt.head1">Runtime</th>
+                <th scope="col" data-i18n="rt.head2">Status</th>
+                <th scope="col" data-i18n="rt.head3">Descoberta</th>
+              </tr></thead>
+              <tbody><tr><th scope="row">OpenCode</th><td><span class="pill pill--ok" data-i18n="rt.rows.0.status">verificado</span></td><td><code data-i18n="rt.rows.0.path">.agents/skills</code></td></tr><tr><th scope="row">Codex CLI / IDE</th><td><span class="pill pill--ok" data-i18n="rt.rows.1.status">verificado</span></td><td><code data-i18n="rt.rows.1.path">.agents/skills</code></td></tr><tr><th scope="row">Cursor</th><td><span class="pill pill--ok" data-i18n="rt.rows.2.status">verificado</span></td><td><code data-i18n="rt.rows.2.path">.agents/skills</code></td></tr><tr><th scope="row">Antigravity</th><td><span class="pill pill--ok" data-i18n="rt.rows.3.status">verificado</span></td><td><code data-i18n="rt.rows.3.path">.agents/skills</code></td></tr><tr><th scope="row">Claude Code</th><td><span class="pill pill--warn" data-i18n="rt.rows.4.status">shim não verificado</span></td><td><code data-i18n="rt.rows.4.path">.claude/skills (symlink)</code></td></tr><tr><th scope="row">Gemini CLI</th><td><span class="pill pill--off" data-i18n="rt.rows.5.status">descontinuado</span></td><td><code data-i18n="rt.rows.5.path">descoberta apenas</code></td></tr></tbody>
+            </table>
+          </div>
+          <div class="runtime-side reveal">
+            <h3 data-i18n="rt.targetsTitle">Alvos de instalação</h3>
+            <pre class="codeblock codeblock--plain"><code>kitskill init --target opencode
+kitskill init --target codex
+kitskill init --target cursor
+kitskill init --target all</code></pre>
+            <p data-i18n="rt.targetsNote">O padrão é opencode. all instala a árvore canônica, o shim do Claude e as instruções para OpenCode, Codex e Cursor.</p>
+          </div>
+        </div>
+        <p class="runtime-note" data-i18n="rt.note">Suporte é medido com uma sonda de descoberta registrada. Documentação não é prova.</p>
+      </div>
+    </section>
+
+    <section class="section section--paper2" id="instalar">
+      <div class="shell">
+        <header class="section__head reveal">
+          <span class="section__num">08</span>
+          <div>
+            <p class="kicker" data-i18n="install.kicker">Instalar</p>
+            <h2 data-i18n="install.title">Do npm ao primeiro doctor em três passos.</h2>
+            <p class="section__lede" data-i18n="install.lede">Sem dependências externas. Node 22 ou superior.</p>
+          </div>
+        </header>
+
+        <div class="steps">
+        <article class="step reveal">
+          <span class="step__num">01</span>
+          <h3 data-i18n="install.steps.0.title">Rode o instalador</h3>
+          <p data-i18n="install.steps.0.body">Instala o roteador, as 8 skills, a memória e o bloco de instruções. Idempotente.</p>
+          <div class="codeblock">
+            <code>npx kitskill init</code>
+            <button class="copy copy--mini" type="button" data-copy="npx kitskill init" aria-label="Copiar" data-i18n-aria-label="hero.copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-i18n="hero.copy">Copiar</span>
+            </button>
+          </div>
+        </article>
+        <article class="step reveal">
+          <span class="step__num">02</span>
+          <h3 data-i18n="install.steps.1.title">Diagnostique</h3>
+          <p data-i18n="install.steps.1.body">Confere arquivos, hashes, orçamento do roteador, frontmatter e permissões.</p>
+          <div class="codeblock">
+            <code>npx kitskill doctor</code>
+            <button class="copy copy--mini" type="button" data-copy="npx kitskill doctor" aria-label="Copiar" data-i18n-aria-label="hero.copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-i18n="hero.copy">Copiar</span>
+            </button>
+          </div>
+        </article>
+        <article class="step reveal">
+          <span class="step__num">03</span>
+          <h3 data-i18n="install.steps.2.title">Detecte o projeto</h3>
+          <p data-i18n="install.steps.2.body">Escreve o perfil do projeto e um verify.json inicial quando encontra um comando de teste.</p>
+          <div class="codeblock">
+            <code>npx kitskill scan</code>
+            <button class="copy copy--mini" type="button" data-copy="npx kitskill scan" aria-label="Copiar" data-i18n-aria-label="hero.copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-i18n="hero.copy">Copiar</span>
+            </button>
+          </div>
+        </article></div>
+
+        <div class="install-grid">
+          <div class="install-side reveal">
+            <h3 data-i18n="install.altTitle">Outras formas de instalar</h3>
+            <p data-i18n="install.altBody">Global, checkout local ou alvo específico.</p>
+            <pre class="codeblock codeblock--plain"><code>npm install -g kitskill
+kitskill init
+
+node bin/cli.mjs init</code></pre>
+          </div>
+
+          <div class="install-side reveal">
+            <h3 data-i18n="install.requirements">Requisitos</h3>
+            <ul class="req"><li><span class="tick" aria-hidden="true">✓</span><span data-i18n="install.req.0">Node 22 ou superior</span></li><li><span class="tick" aria-hidden="true">✓</span><span data-i18n="install.req.1">Git recomendado</span></li><li><span class="tick" aria-hidden="true">✓</span><span data-i18n="install.req.2">Zero dependências externas</span></li><li><span class="tick" aria-hidden="true">✓</span><span data-i18n="install.req.3">Licença MIT</span></li></ul>
+          </div>
+
+          <div class="install-side reveal">
+            <h3 data-i18n="install.docsTitle">Continue nos docs</h3>
+            <div class="doclinks"><a class="doclink" href="https://github.com/mabesi/kitskill/blob/main/docs/installation.md" target="_blank" rel="noopener noreferrer"><span data-i18n="install.docs.0.label">Instalação</span><span aria-hidden="true">↗</span></a><a class="doclink" href="https://github.com/mabesi/kitskill/blob/main/docs/cli.md" target="_blank" rel="noopener noreferrer"><span data-i18n="install.docs.1.label">Referência da CLI</span><span aria-hidden="true">↗</span></a><a class="doclink" href="https://github.com/mabesi/kitskill/blob/main/docs/quick-start.md" target="_blank" rel="noopener noreferrer"><span data-i18n="install.docs.2.label">Quick start</span><span aria-hidden="true">↗</span></a><a class="doclink" href="https://github.com/mabesi/kitskill/blob/main/docs/evaluation.md" target="_blank" rel="noopener noreferrer"><span data-i18n="install.docs.3.label">Avaliação</span><span aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="shell">
+        <header class="section__head reveal">
+          <span class="section__num">09</span>
+          <div>
+            <p class="kicker" data-i18n="faq.kicker">FAQ</p>
+            <h2 data-i18n="faq.title">Perguntas diretas, respostas curtas.</h2>
+          </div>
+        </header>
+        <div class="faq">
+        <details class="faq__item reveal">
+          <summary><span data-i18n="faq.items.0.q">O Kit Skill é outro framework de agentes?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.items.0.a">Não. É um conjunto de skills, templates e scripts instalados no projeto. Não possui modelo, runtime ou rede.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary><span data-i18n="faq.items.1.q">Substitui meu setup atual?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.items.1.a">Não. As skills usam o prefixo ks- e ficam em .agents/skills/. Coexistem com outras fontes.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary><span data-i18n="faq.items.2.q">Quais runtimes são suportados?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.items.2.a">OpenCode, Codex, Cursor e Antigravity são verificados de ponta a ponta. Claude Code tem um shim não verificado. Gemini CLI foi descontinuado; Antigravity é o runtime suportado da família.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary><span data-i18n="faq.items.3.q">Quanto economiza em tokens?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.items.3.a">Depende da tarefa. O pacote mede o próprio footprint: 1.320 tokens sempre-on. Economia é medida por tarefa aceita, não prometida.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary><span data-i18n="faq.items.4.q">Meu código é enviado para algum lugar?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.items.4.a">O kitskill não tem telemetria e não faz chamadas de rede. Seu runtime ainda envia prompts ao provedor do modelo sob os termos dele.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary><span data-i18n="faq.items.5.q">Precisa de Node?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.items.5.a">Sim, Node 22 ou superior, para o instalador e os scripts determinísticos.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary><span data-i18n="faq.items.6.q">Posso usar em monorepo?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.items.6.a">A descoberta varia por runtime. OpenCode e Codex sobem pelos ancestrais; Claude Code carrega a partir do diretório de trabalho.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary><span data-i18n="faq.items.7.q">Como contribuo?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.items.7.a">Issues e PRs no GitHub. Leia o guia de contribuição e rode npm test antes de abrir o PR.</p>
+        </details></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="shell cta__in">
+        <div class="cta__copy">
+          <h2 data-i18n="cta.title">Pare de pedir ao agente que adivinhe.</h2>
+          <p data-i18n="cta.body">Um comando instala o processo. O resto é o seu projeto.</p>
+        </div>
+        <div class="cta__actions">
+          <div class="installbar installbar--dark">
+            <div class="installbar__row">
+              <code><span class="prompt">$</span> npx kitskill init</code>
+              <button class="copy" type="button" data-copy="npx kitskill init" aria-label="Copiar" data-i18n-aria-label="hero.copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="hero.copy">Copiar</span>
+              </button>
+            </div>
+          </div>
+          <div class="cta__btns">
+            <a class="btn btn--primary" href="https://www.npmjs.com/package/kitskill" target="_blank" rel="noopener noreferrer"><span data-i18n="cta.primary">Instalar via npm</span><span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost btn--ghost-dark" href="https://github.com/mabesi/kitskill" target="_blank" rel="noopener noreferrer"><span data-i18n="cta.secondary">Ver no GitHub</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="shell foot__top">
+      <div class="foot__brand">
+        <a class="brand brand--light" href="./" aria-label="Kit Skill">
+          <img src="img/logo.webp" alt="" width="42" height="42" class="brand__logo">
+          <span class="brand__word"><span class="brand__kit">Kit</span> Skill</span>
+        </a>
+        <p data-i18n="foot.tagline">Engenharia para agentes de código que pensam antes de digitar.</p>
+        <p class="foot__note" data-i18n="foot.note">Projeto em desenvolvimento ativo. O site acompanha a versão publicada.</p>
+      </div>
+      <div class="foot__col"><h3 data-i18n="foot.pkg">Pacote</h3><ul><li><a href="https://www.npmjs.com/package/kitskill" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksPkg.0.label">npm</a></li><li><a href="https://github.com/mabesi/kitskill" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksPkg.1.label">GitHub</a></li><li><a href="https://github.com/mabesi/kitskill/issues" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksPkg.2.label">Issues</a></li><li><a href="https://github.com/mabesi/kitskill/releases" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksPkg.3.label">Releases</a></li></ul></div>
+      <div class="foot__col"><h3 data-i18n="foot.docs">Documentação</h3><ul><li><a href="https://github.com/mabesi/kitskill/tree/main/docs" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksDocs.0.label">Introdução</a></li><li><a href="https://github.com/mabesi/kitskill/blob/main/docs/installation.md" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksDocs.1.label">Instalação</a></li><li><a href="https://github.com/mabesi/kitskill/blob/main/docs/cli.md" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksDocs.2.label">CLI</a></li><li><a href="https://github.com/mabesi/kitskill/blob/main/docs/evaluation.md" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksDocs.3.label">Avaliação</a></li></ul></div>
+      <div class="foot__col"><h3 data-i18n="foot.proj">Projeto</h3><ul><li><a href="https://github.com/mabesi/kitskill/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksProj.0.label">Roadmap</a></li><li><a href="https://github.com/mabesi/kitskill/blob/main/docs/contributing.md" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksProj.1.label">Contribuir</a></li><li><a href="https://github.com/mabesi/kitskill/blob/main/docs/security.md" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksProj.2.label">Segurança</a></li><li><a href="https://github.com/mabesi/kitskill/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="foot.linksProj.3.label">Licença</a></li></ul></div>
+    </div>
+    <div class="shell foot__bottom">
+      <span data-i18n="foot.rights">© 2026 Plínio Mabesi · MIT</span>
+      <span data-i18n="foot.noTelemetry">Sem telemetria. Sem chamadas de rede.</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="i18n.js"></script>
+  <script src="site.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+# Kit Skill — site
+
+Landing page do pacote **kitskill** em <https://apps.mabesi.dev/kitskill/>.
+É uma página de divulgação: apresenta o pacote, as oito skills e o comparativo
+com os principais concorrentes, e encaminha para npm, GitHub, issues e docs.
+Não é um portal de interação da comunidade.
+
+## Estrutura
+
+```
+kitskill/
+├── index.html      # conteúdo em PT (fallback sem JS) + chaves data-i18n
+├── i18n.js         # dicionário PT/EN/ES usado em runtime
+├── site.js         # idioma, menu, scrollspy, copiar, reveal
+├── site.css        # tema híbrido: papel claro + painel escuro
+└── img/
+    ├── logo.webp   # marca (256px)
+    └── og.png      # Open Graph 1200×630
+```
+
+As fontes são compartilhadas em `../fonts` (`Inter`, `Instrument Serif` e
+`JetBrains Mono`). O favicon vem de `../img/favicon.ico`.
+
+## Idioma
+
+Ordem de resolução: `?lang=` → `localStorage.mabesi-lang` → `navigator.language`
+→ `pt`. O parâmetro é mantido para `en`/`es` e removido para `pt`. A troca pelo
+seletor grava a preferência e atualiza a URL.
+
+O `index.html` contém o texto em português para funcionar sem JavaScript e para
+SEO. O `site.js` substitui os textos pelas chaves `data-i18n`. Ao editar copy,
+atualize **os dois**: `i18n.js` (três idiomas) e o fallback PT no HTML.
+
+Números de tabelas usam `data-num` e são reformatados por `Intl.NumberFormat`
+conforme o idioma.
+
+## Links externos
+
+Os `href` ficam no `index.html`; os rótulos ficam no `i18n.js`. Para trocar um
+destino, edite o `href` no HTML (o dicionário não atualiza URLs).
+
+## Comparativo
+
+Os números vêm de `project/competitor-matrix-2026-12-04.md` e
+`project/final-matrix-2026-12-01.md`, no repositório do pacote:
+
+- modelo forte: todos os braços passam; o kit é mais barato que ECC e GSD, mas
+  não que SuperPowers, e custa mais que o baseline;
+- modelo menor (`false-done`): 3/3 a 16.817 tokens por tarefa aceita;
+- não há claim de "pack mais barato" nem de economia universal.
+
+Ao atualizar os números, mantenha o tier do modelo, o fixture e a unidade. A
+seção "O que não afirmamos" existe para impedir que o site vire marketing.
+
+## Publicação
+
+Arquivos estáticos, sem build. Basta publicar a pasta em
+`apps.mabesi.dev/kitskill/`. O `canonical` e o `og:image` apontam para esse
+domínio.
