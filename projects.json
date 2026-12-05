@@ -615,6 +615,25 @@
         "playstore": null,
         "appstore": null
       }
+    },
+    {
+      "id": "cakemeter",
+      "featured": false,
+      "categoryId": "productivity",
+      "name": "Cakemeter",
+      "description": {
+        "pt": "Aplicativo offline para confeiteiros e padeiros: escala receitas, converte medidas pela densidade dos ingredientes, guia a pesagem na bancada, organiza fichas técnicas e estima custos de produção e preço de venda.",
+        "en": "Offline-first app for pastry chefs and bakers: scales recipes, converts measurements by ingredient density, guides cumulative weighing at the bench, organizes technical recipe sheets, and estimates production costs and selling price.",
+        "es": "Aplicación offline para pasteleros y panaderos: escala recetas, convierte medidas según la densidad de los ingredientes, guía el pesaje en la mesa de trabajo, organiza fichas técnicas y estima costos de producción y precio de venta."
+      },
+      "image": "CAKEMETER",
+      "links": {
+        "github": "cakemeter",
+        "npm": null,
+        "website": "https://apps.mabesi.dev/cakemeter/",
+        "playstore": null,
+        "appstore": null
+      }
     }
   ]
 }

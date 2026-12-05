@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cakemeter — calculadora e produção para confeitaria</title>
+    <meta
+      name="description"
+      content="Escale receitas por forma, guie a pesagem na bancada e precifique com custos reais. Offline, sem login e com backup local."
+    />
+    <link rel="canonical" href="https://apps.mabesi.dev/cakemeter/" />
+    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mabesi Apps" />
+    <meta property="og:title" content="Cakemeter — calculadora e produção para confeitaria" />
+    <meta
+      property="og:description"
+      content="Escale receitas por forma, pese na bancada e precifique com custos reais. Offline, sem login e com backup local."
+    />
+    <meta property="og:url" content="https://apps.mabesi.dev/cakemeter/" />
+    <meta property="og:image" content="https://apps.mabesi.dev/cakemeter/img/banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/icon-192.png" />
+    <link
+      rel="preload"
+      href="fonts/plus-jakarta-sans-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/jetbrains-mono-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="Cakemeter — início">
+          <img
+            class="logo-light"
+            src="img/logo.png"
+            alt="Cakemeter"
+            width="804"
+            height="268"
+          />
+          <img
+            class="logo-dark"
+            src="img/logo-monochrome.png"
+            alt=""
+            aria-hidden="true"
+            width="804"
+            height="268"
+          />
+        </a>
+
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="#recursos">Recursos</a>
+          <a href="#offline">Offline</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="privacy_policy.html">Privacidade</a>
+        </nav>
+
+        <a class="btn btn-primary btn-small" href="https://apps.mabesi.dev/donate">
+          Apoiar
+        </a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Calculadora de confeitaria</p>
+          <h1 id="hero-title">Da receita ao preço, sem planilha e sem nuvem.</h1>
+          <p class="lead">
+            Ajuste a forma, escale ingredientes, pese na bancada e feche o orçamento —
+            tudo no aparelho, com números que fazem sentido na cozinha.
+          </p>
+
+          <div class="hero-actions">
+            <span class="btn btn-disabled" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11-7.4c.6-.4.6-1.4 0-1.8l-11-7.4c-.7-.4-1.6.1-1.6.9Z" />
+              </svg>
+              Em breve na Google Play
+            </span>
+            <a class="btn btn-secondary" href="https://apps.mabesi.dev/donate">
+              Apoiar o projeto
+            </a>
+          </div>
+          <p class="hero-note">Previsão de publicação: janeiro de 2027.</p>
+
+          <ul class="trust-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Sem login
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Dados no aparelho
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Português, inglês e espanhol
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone" aria-hidden="true">
+            <div class="phone-status"><span>9:41</span><span>▮▮▮ ▰</span></div>
+            <div class="app-head">
+              <span class="app-brand">
+                <img src="img/icon-192.png" alt="" width="22" height="22" />
+                Cakemeter
+              </span>
+              <span class="app-actions">♡ ? ⚙</span>
+            </div>
+
+            <div class="app-body">
+              <span class="app-label">Receita</span>
+              <div class="app-recipe">
+                <span>
+                  <strong>Bolo de Chocolate Úmido</strong>
+                  <small>Rendimento: 12 porções</small>
+                </span>
+                <span class="app-chevron">›</span>
+              </div>
+
+              <div class="pan-grid">
+                <div class="pan-card">
+                  <em>Forma original</em>
+                  <b>Redonda</b>
+                  <span>Ø 20 × 5 cm</span>
+                </div>
+                <div class="pan-card">
+                  <em>Minha forma</em>
+                  <b>Redonda</b>
+                  <span>Ø 24 × 6 cm</span>
+                </div>
+              </div>
+
+              <div class="factor">
+                <div class="factor-top"><span>Fator de escala</span><span>por área</span></div>
+                <div class="factor-value">1,44× <small>+44% de massa</small></div>
+                <div class="warn">
+                  🌡 Forma escura: reduza cerca de 14 °C e verifique antes.
+                </div>
+              </div>
+
+              <div class="ing-head"><span>Ingredientes</span><span>Ver todos (8)</span></div>
+              <div class="ing-row">
+                <span>Farinha de trigo<small>Original: 200 g</small></span>
+                <b>288 g</b>
+              </div>
+              <div class="ing-row">
+                <span>Açúcar refinado<small>Original: 180 g</small></span>
+                <b>259 g</b>
+              </div>
+            </div>
+
+            <div class="app-tabs">
+              <span class="active">Calculadora</span>
+              <span>Bancada</span>
+              <span>Receitas</span>
+              <span>Custos</span>
+            </div>
+          </div>
+
+          <div class="float-card" aria-hidden="true">
+            <span class="float-label">Bancada · tara cumulativa</span>
+            <strong>647 <small>g</small></strong>
+            <span class="float-sub">Etapa 4 de 8 · Ovos +127 g</span>
+          </div>
+
+          <p class="hero-caption">Prévia ilustrativa da tela Calculadora.</p>
+        </div>
+      </section>
+
+      <section class="section" id="recursos" aria-labelledby="recursos-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Quatro áreas</p>
+            <h2 id="recursos-title">Cálculo, bancada, receitas e preço no mesmo fluxo.</h2>
+            <p class="lead">
+              Cada etapa tem a sua tela e o seu momento. Você não precisa abrir uma
+              planilha para descobrir quanto rende, quanto pesa ou quanto cobrar.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="3" />
+                  <path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Calculadora</h3>
+              <p>
+                Escala por área, volume ou multiplicador. Formas redondas, quadradas,
+                retangulares e com furo, com aviso térmico e conversão de unidades.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="14" rx="4" />
+                  <path d="M8 7V5.5A4 4 0 0 1 16 5.5V7M8 14h8" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Bancada</h3>
+              <p>
+                Tara cumulativa, correção de peso, checklist e cronômetros que continuam
+                contando mesmo depois de fechar o app.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5Z" />
+                  <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Receitas</h3>
+              <p>
+                Fichas com etapas, sub-receitas sem ciclos, custo atual e planejador de
+                bolos por andares e porções.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 7.5v9M9.5 10c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1.1 1.8 2.5 1.8 2.5-.8 2.5-1.8" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Custos</h3>
+              <p>
+                Embalagem, energia, mão de obra, perdas, margem, markup e taxas.
+                Orçamento pronto para compartilhar em texto ou PDF.
+              </p>
+            </article>
+          </div>
+
+          <div class="chips" aria-label="Recursos adicionais">
+            <span class="chip">Baker’s %</span>
+            <span class="chip">Frações culinárias</span>
+            <span class="chip">Backup JSON</span>
+            <span class="chip">Tema claro e escuro</span>
+            <span class="chip">15 tópicos de ajuda</span>
+            <span class="chip">Precisão de 0,1 g</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="offline" aria-labelledby="offline-title">
+        <div class="wrap">
+          <div class="band">
+            <div>
+              <p class="eyebrow">Offline por padrão</p>
+              <h2 id="offline-title">Seus dados ficam no seu aparelho.</h2>
+              <p>
+                O Cakemeter não pede conta e não depende de servidor para calcular.
+                Receitas, custos e sessões vivem no banco local; você decide quando
+                exportar um backup.
+              </p>
+              <ul>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Sem login e sem sincronização obrigatória.
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Backup JSON para levar receitas e custos a outro aparelho.
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Anúncio premiado só quando você escolhe apoiar.
+                </li>
+              </ul>
+              <a class="link-light" href="privacy_policy.html">
+                Ler a política de privacidade →
+              </a>
+            </div>
+
+            <div class="data-card" aria-label="O que fica armazenado no aparelho">
+              <div class="data-card-head">
+                <strong>No aparelho</strong>
+                <span>SQLITE LOCAL</span>
+              </div>
+              <ul class="data-list">
+                <li>
+                  <span>Receitas e ingredientes<br /><small>fichas, etapas e sub-receitas</small></span>
+                  <span class="data-check">✓</span>
+                </li>
+                <li>
+                  <span>Formas e projetos<br /><small>planejador de bolos</small></span>
+                  <span class="data-check">✓</span>
+                </li>
+                <li>
+                  <span>Custos e orçamentos<br /><small>margem, taxas e PDF</small></span>
+                  <span class="data-check">✓</span>
+                </li>
+                <li>
+                  <span>Preferências e sessão<br /><small>tema, idioma e Bancada</small></span>
+                  <span class="data-check">✓</span>
+                </li>
+              </ul>
+              <div class="data-foot">
+                <code>backup.json</code>
+                <span>Exporte quando quiser</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="cozinha-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Feito para a cozinha</p>
+            <h2 id="cozinha-title">Toque generoso, números legíveis e três idiomas.</h2>
+            <p class="lead">
+              A interface foi desenhada para uso com as mãos ocupadas: poucos blocos por
+              tela, detalhes em sheets e números tabulares para pesar e precificar sem
+              ambiguidade.
+            </p>
+          </div>
+
+          <div class="hand-grid">
+            <article class="hand-card">
+              <span class="num">48 PX</span>
+              <h3>Alvos de toque</h3>
+              <p>
+                Botões e campos com área mínima de 48 px; ações críticas da Bancada vão
+                até 56 px.
+              </p>
+            </article>
+            <article class="hand-card">
+              <span class="num">0,1 G</span>
+              <h3>Precisão opcional</h3>
+              <p>
+                Escolha exibir 1 g ou 0,1 g, com frações culinárias ou decimais, sem
+                perder a leitura rápida.
+              </p>
+            </article>
+            <article class="hand-card">
+              <span class="num">PT · EN · ES</span>
+              <h3>No seu idioma</h3>
+              <p>
+                Português, inglês e espanhol, com tema claro, escuro ou do sistema e
+                fonte P, M ou G.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="como" aria-labelledby="como-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Como funciona</p>
+            <h2 id="como-title">Da ficha ao orçamento em três passos.</h2>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <h3>Escolha a receita</h3>
+              <p>
+                Use uma ficha existente, crie uma nova ou cole o texto da receita e revise
+                as linhas reconhecidas antes de importar.
+              </p>
+            </article>
+            <article class="step">
+              <h3>Ajuste a forma e a escala</h3>
+              <p>
+                Compare a forma original com a sua, escolha área, volume ou multiplicador
+                e confira Baker’s %, ovos e unidades.
+              </p>
+            </article>
+            <article class="step">
+              <h3>Produza e precifique</h3>
+              <p>
+                Siga a Bancada com tara e correção, registre custos indiretos e gere um
+                orçamento em texto ou PDF.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="duvidas" aria-labelledby="duvidas-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Dúvidas</p>
+            <h2 id="duvidas-title">Antes de assar, vale saber.</h2>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>O Cakemeter é gratuito?</summary>
+              <p>
+                Sim. O app é gratuito e todas as funções principais ficam disponíveis.
+                Doação e anúncio premiado são opcionais e não bloqueiam nenhum recurso.
+              </p>
+            </details>
+            <details>
+              <summary>Funciona sem internet?</summary>
+              <p>
+                Sim para calcular, pesar, consultar receitas, registrar custos e gerar
+                backup. A configuração remota e o anúncio opcional podem usar a rede
+                quando disponível.
+              </p>
+            </details>
+            <details>
+              <summary>Preciso criar conta?</summary>
+              <p>
+                Não. O Cakemeter não tem login, backend ou sincronização obrigatória. Os
+                dados ficam no aparelho e podem ser exportados em JSON.
+              </p>
+            </details>
+            <details>
+              <summary>Meus dados vão para a nuvem?</summary>
+              <p>
+                Não. Receitas, ingredientes, custos e preferências ficam no banco local.
+                O arquivo de backup só sai do aparelho quando você escolhe exportar e
+                compartilhar.
+              </p>
+            </details>
+            <details>
+              <summary>Serve para pães e receitas salgadas?</summary>
+              <p>
+                Sim. A calculadora trabalha com peso, unidades e Baker’s %, e as fichas
+                aceitam qualquer preparo — do bolo ao pão.
+              </p>
+            </details>
+            <details>
+              <summary>Quando estará na Google Play?</summary>
+              <p>
+                A previsão é janeiro de 2027. Até lá, o desenvolvimento e as notas de
+                versão ficam no GitHub do projeto.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" aria-labelledby="cta-title">
+        <div class="cta">
+          <div>
+            <h2 id="cta-title">Sua próxima fornada começa aqui.</h2>
+            <p>
+              O Cakemeter está em preparação para a Google Play. Enquanto isso, acompanhe
+              o projeto ou apoie o desenvolvimento.
+            </p>
+            <p class="cta-note">Previsão de lançamento: janeiro de 2027.</p>
+          </div>
+          <div class="cta-actions">
+            <span class="btn btn-disabled" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11-7.4c.6-.4.6-1.4 0-1.8l-11-7.4c-.7-.4-1.6.1-1.6.9Z" />
+              </svg>
+              Em breve na Google Play
+            </span>
+            <a class="btn btn-primary" href="https://apps.mabesi.dev/donate">
+              Apoiar o projeto
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="footer-brand" href="https://apps.mabesi.dev/">
+            <img src="img/icon-192.png" alt="" width="30" height="30" />
+            Cakemeter · Mabesi Apps
+          </a>
+          <nav class="footer-links" aria-label="Links do rodapé">
+            <a href="privacy_policy.html">Privacidade</a>
+            <a href="terms.html">Termos</a>
+            <a href="https://github.com/mabesi/cakemeter">GitHub</a>
+            <a href="mailto:mabesiapps@gmail.com">Contato</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Plinio Mabesi. Código sob licença MIT.</span>
+          <span>Fontes: Plus Jakarta Sans e JetBrains Mono (SIL OFL).</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

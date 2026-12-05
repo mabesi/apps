@@ -1,4 +1,9 @@
 {
+  "cakemeter": {
+    "realAds": false,
+    "launched": "2027-01-01T00:00:00",
+    "updated": "2026-12-05T00:00:00"
+  },
   "cadrimil": {
     "realAds": false,
     "launched": "2026-12-01T00:00:00",
