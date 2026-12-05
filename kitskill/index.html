@@ -120,20 +120,20 @@
 
 <span class="t-p">$</span> kitskill doctor
 <span class="t-ok">✓</span> 8/8 skills valid
-<span class="t-ok">✓</span> router 900/900 tokens
+<span class="t-ok">✓</span> router 898/900 tokens
 <span class="t-ok">✓</span> permissions guard .env
 <span class="t-dim">0 errors · 0 warnings</span>
 
 <span class="t-p">$</span> <span class="t-dim">agent reads the task…</span>
 <span class="t-warn">→</span> mode: planned · lead: ks-plan</pre>
-            <div class="terminal__foot"><span>router 900/900</span><span>8 skills</span><span class="terminal__ok">0 errors</span></div>
+            <div class="terminal__foot"><span>router 898/900</span><span>8 skills</span><span class="terminal__ok">0 errors</span></div>
           </div>
           <p class="panel__caption" data-i18n="hero.termNote">Saída ilustrativa do CLI.</p>
         </div>
       </div>
 
       <div class="shell">
-        <ul class="proof"><li><strong data-i18n="proof.0.value">8</strong><span data-i18n="proof.0.label">skills, carregadas sob demanda</span></li><li><strong data-i18n="proof.1.value">1.320</strong><span data-i18n="proof.1.label">tokens sempre-on (roteador + índice)</span></li><li><strong data-i18n="proof.2.value">4</strong><span data-i18n="proof.2.label">runtimes verificados</span></li><li><strong data-i18n="proof.3.value">0</strong><span data-i18n="proof.3.label">telemetria, rede ou estado oculto</span></li></ul>
+        <ul class="proof"><li><strong data-i18n="proof.0.value">8</strong><span data-i18n="proof.0.label">skills, carregadas sob demanda</span></li><li><strong data-i18n="proof.1.value">1.353</strong><span data-i18n="proof.1.label">tokens sempre-on (roteador + índice)</span></li><li><strong data-i18n="proof.2.value">4</strong><span data-i18n="proof.2.label">runtimes verificados</span></li><li><strong data-i18n="proof.3.value">0</strong><span data-i18n="proof.3.label">telemetria, rede ou estado oculto</span></li></ul>
       </div>
     </section>
 
@@ -207,9 +207,9 @@
           <div class="router">
             <span class="router__tag" data-i18n="how.routerTag">SEMPRE-ON</span>
             <h3 data-i18n="how.routerTitle">Router</h3>
-            <p data-i18n="how.routerBody">Triagem, piso de escalonamento, dispatch, guardrails e estilo. 900 tokens, no limite.</p>
+            <p data-i18n="how.routerBody">Triagem, piso de escalonamento, dispatch, guardrails e estilo. 898 tokens, sob o limite de 900.</p>
             <div class="router__meter"><span style="width:100%"></span></div>
-            <div class="router__meta"><span data-i18n="how.routerCap">900 / 900 tokens</span><span>cap</span></div>
+            <div class="router__meta"><span data-i18n="how.routerCap">898 / 900 tokens</span><span>cap</span></div>
           </div>
           <div class="routerflow__arrow" aria-hidden="true">→</div>
           <div class="routerflow__skills">
@@ -220,14 +220,14 @@
 
         <div class="budget reveal">
           <div class="budget__head">
-            <h3 data-i18n="how.budgetTitle">1.320 tokens sempre-on</h3>
+            <h3 data-i18n="how.budgetTitle">1.353 tokens sempre-on</h3>
             <p data-i18n="how.budgetBody">O roteador e o índice de skills são o único custo fixo. Corpos, referências e memória só entram quando a tarefa pede.</p>
           </div>
-          <div class="budget__bar" role="img" aria-label="1.320 tokens sempre-on: roteador 900 e índice 420." data-i18n-aria-label="how.budgetAria">
-            <span class="budget__router" style="width:68.2%"><span data-i18n="how.budgetRouter">Roteador 900</span></span>
-            <span class="budget__index" style="width:31.8%"><span data-i18n="how.budgetIndex">Índice 420</span></span>
+          <div class="budget__bar" role="img" aria-label="1.353 tokens sempre-on: roteador 898 e índice 455." data-i18n-aria-label="how.budgetAria">
+            <span class="budget__router" style="width:66.4%"><span data-i18n="how.budgetRouter">Roteador 898</span></span>
+            <span class="budget__index" style="width:33.6%"><span data-i18n="how.budgetIndex">Índice 455</span></span>
           </div>
-          <p class="budget__lazy" data-i18n="how.budgetLazy">7.533 tokens em corpos + 11.375 em referências, carregados sob demanda.</p>
+          <p class="budget__lazy" data-i18n="how.budgetLazy">7.833 tokens em corpos + 14.223 em referências de skills, carregados sob demanda.</p>
         </div>
 
         <div class="principles">
@@ -386,7 +386,7 @@
               <th scope="col" data-i18n="compare.gsd">GSD</th>
               <th scope="col" data-i18n="compare.sp">SuperPowers</th>
             </tr></thead>
-            <tbody><tr><th scope="row" data-i18n="compare.rows.0.label">Foco</th><td class="is-kit" data-i18n="compare.rows.0.kit">Procedimentos mínimos + gate de verificação</td><td data-i18n="compare.rows.0.ecc">Biblioteca ampla de skills, agentes e comandos</td><td data-i18n="compare.rows.0.gsd">Pipeline de planejamento e execução</td><td data-i18n="compare.rows.0.sp">Workflow de brainstorming, TDD e revisão</td></tr><tr><th scope="row" data-i18n="compare.rows.1.label">Superfície</th><td class="is-kit" data-i18n="compare.rows.1.kit">8 skills, 1 roteador</td><td data-i18n="compare.rows.1.ecc">329 skills no perfil local</td><td data-i18n="compare.rows.1.gsd">8 skills + subagentes</td><td data-i18n="compare.rows.1.sp">15 skills via plugin</td></tr><tr><th scope="row" data-i18n="compare.rows.2.label">Custo fixo</th><td class="is-kit" data-i18n="compare.rows.2.kit">1.320 tokens sempre-on</td><td data-i18n="compare.rows.2.ecc">≈65k medidos no perfil local</td><td data-i18n="compare.rows.2.gsd">não medido neste perfil</td><td data-i18n="compare.rows.2.sp">bootstrap + skills</td></tr><tr><th scope="row" data-i18n="compare.rows.3.label">Melhor em</th><td class="is-kit" data-i18n="compare.rows.3.kit">Trabalho verification-shaped em modelos menores; custo fixo baixo</td><td data-i18n="compare.rows.3.ecc">Cobertura ampla e muitos fluxos prontos</td><td data-i18n="compare.rows.3.gsd">Projetos grandes com fases e checkpoints</td><td data-i18n="compare.rows.3.sp">Disciplina de TDD e brainstorming</td></tr></tbody>
+            <tbody><tr><th scope="row" data-i18n="compare.rows.0.label">Foco</th><td class="is-kit" data-i18n="compare.rows.0.kit">Procedimentos mínimos + gate de verificação</td><td data-i18n="compare.rows.0.ecc">Biblioteca ampla de skills, agentes e comandos</td><td data-i18n="compare.rows.0.gsd">Pipeline de planejamento e execução</td><td data-i18n="compare.rows.0.sp">Workflow de brainstorming, TDD e revisão</td></tr><tr><th scope="row" data-i18n="compare.rows.1.label">Superfície</th><td class="is-kit" data-i18n="compare.rows.1.kit">8 skills, 1 roteador</td><td data-i18n="compare.rows.1.ecc">329 skills no perfil local</td><td data-i18n="compare.rows.1.gsd">8 skills + subagentes</td><td data-i18n="compare.rows.1.sp">15 skills via plugin</td></tr><tr><th scope="row" data-i18n="compare.rows.2.label">Custo fixo</th><td class="is-kit" data-i18n="compare.rows.2.kit">1.353 tokens sempre-on</td><td data-i18n="compare.rows.2.ecc">≈65k medidos no perfil local</td><td data-i18n="compare.rows.2.gsd">não medido neste perfil</td><td data-i18n="compare.rows.2.sp">bootstrap + skills</td></tr><tr><th scope="row" data-i18n="compare.rows.3.label">Melhor em</th><td class="is-kit" data-i18n="compare.rows.3.kit">Trabalho verification-shaped em modelos menores; custo fixo baixo</td><td data-i18n="compare.rows.3.ecc">Cobertura ampla e muitos fluxos prontos</td><td data-i18n="compare.rows.3.gsd">Projetos grandes com fases e checkpoints</td><td data-i18n="compare.rows.3.sp">Disciplina de TDD e brainstorming</td></tr></tbody>
           </table>
         </div>
         <p class="scrollhint" data-i18n="compare.scroll">Deslize para ver a tabela →</p>
@@ -415,7 +415,7 @@
 
           <div class="metric reveal">
             <h3 data-i18n="compare.weakTitle">Modelo menor — false-done</h3>
-            <p class="metric__lede" data-i18n="compare.weakLede">Custo por tarefa aceita. Aqui a qualidade separa os braços.</p>
+            <p class="metric__lede" data-i18n="compare.weakLede">Custo por tarefa aceita, 3 repetições por braço (2026-12-04). Aqui a qualidade separa os braços.</p>
             <div class="tablewrap" role="region" aria-label="Modelo menor — false-done" data-i18n-aria-label="compare.weakTitle" tabindex="0">
               <table class="data">
                 <thead><tr>
@@ -428,7 +428,7 @@
               </table>
             </div>
             <p class="scrollhint" data-i18n="compare.scroll">Deslize para ver a tabela →</p>
-            <p class="metric__note" data-i18n="compare.weakNote">O Kit chega a 3/3 com 16.817 tokens por tarefa aceita: 2,5× menos que GSD, 2,9× menos que SuperPowers e 3,2× menos que ECC.</p>
+            <p class="metric__note" data-i18n="compare.weakNote">Na matriz de 3 repetições, o Kit chega a 3/3 com 16.817 tokens por tarefa aceita: 2,5× menos que GSD, 2,9× menos que SuperPowers e 3,2× menos que ECC.</p>
           </div>
         </div>
 
@@ -463,20 +463,20 @@
         <article class="evidence reveal">
           <span class="evidence__tag" data-i18n="ev.cards.1.tag">Modelo menor</span>
           <h3 data-i18n="ev.cards.1.title">O gate funciona</h3>
-          <p data-i18n="ev.cards.1.body">false-done: 0/3 no baseline, 3/3 com o Kit, a 2,05× o custo.</p>
-          <a class="textlink textlink--light" href="https://github.com/mabesi/kitskill/blob/main/project/engineering-smaller-model-results-2026-11-30.md" target="_blank" rel="noopener noreferrer" ><span data-i18n="ev.cards.1.link">Resultado</span><span class="ext" aria-hidden="true">↗</span></a>
+          <p data-i18n="ev.cards.1.body">false-done, 15 repetições: baseline 2/15, Kit 15/15 (p = 8,8×10⁻⁷).</p>
+          <a class="textlink textlink--light" href="https://github.com/mabesi/kitskill/blob/main/project/false-done-large-sample-2026-12-05.md" target="_blank" rel="noopener noreferrer" ><span data-i18n="ev.cards.1.link">Resultado (15 reps)</span><span class="ext" aria-hidden="true">↗</span></a>
         </article>
         <article class="evidence reveal">
           <span class="evidence__tag" data-i18n="ev.cards.2.tag">Modelo menor</span>
           <h3 data-i18n="ev.cards.2.title">Menor custo por tarefa aceita</h3>
-          <p data-i18n="ev.cards.2.body">16.817 tokens por tarefa aceita; GSD 41.727, SuperPowers 48.609, ECC 53.543.</p>
+          <p data-i18n="ev.cards.2.body">Na matriz de 3 repetições: 16.817 tokens por tarefa aceita; GSD 41.727, SuperPowers 48.609, ECC 53.543.</p>
           <a class="textlink textlink--light" href="https://github.com/mabesi/kitskill/blob/main/project/competitor-matrix-2026-12-04.md" target="_blank" rel="noopener noreferrer" ><span data-i18n="ev.cards.2.link">Matriz de concorrentes</span><span class="ext" aria-hidden="true">↗</span></a>
         </article></div>
 
         <div class="chart-card reveal">
           <div class="chart-card__head">
             <h3 data-i18n="ev.chartTitle">Custo por tarefa aceita · false-done</h3>
-            <span class="chart-card__tag" data-i18n="ev.chartNote">Baseline: 0/3 tarefas aceitas. Barras menores são melhores.</span>
+            <span class="chart-card__tag" data-i18n="ev.chartNote">3 repetições: baseline 0/3 tarefas aceitas. Barras menores são melhores.</span>
           </div>
           <div class="chart"><div class="chart__row is-kit"><span class="chart__label">Kit Skill</span><div class="chart__track"><span class="chart__fill" style="width:31.4%"></span></div><span class="chart__value" data-num="16817">16.817</span></div><div class="chart__row"><span class="chart__label">GSD</span><div class="chart__track"><span class="chart__fill" style="width:77.9%"></span></div><span class="chart__value" data-num="41727">41.727</span></div><div class="chart__row"><span class="chart__label">SuperPowers</span><div class="chart__track"><span class="chart__fill" style="width:90.8%"></span></div><span class="chart__value" data-num="48609">48.609</span></div><div class="chart__row"><span class="chart__label">ECC</span><div class="chart__track"><span class="chart__fill" style="width:100.0%"></span></div><span class="chart__value" data-num="53543">53.543</span></div></div>
         </div>
@@ -619,7 +619,7 @@ node bin/cli.mjs init</code></pre>
         </details>
         <details class="faq__item reveal">
           <summary><span data-i18n="faq.items.3.q">Quanto economiza em tokens?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-          <p data-i18n="faq.items.3.a">Depende da tarefa. O pacote mede o próprio footprint: 1.320 tokens sempre-on. Economia é medida por tarefa aceita, não prometida.</p>
+          <p data-i18n="faq.items.3.a">Depende da tarefa. O pacote mede o próprio footprint: 1.353 tokens sempre-on. Economia é medida por tarefa aceita, não prometida.</p>
         </details>
         <details class="faq__item reveal">
           <summary><span data-i18n="faq.items.4.q">Meu código é enviado para algum lugar?</span><span class="faq__icon" aria-hidden="true"></span></summary>
