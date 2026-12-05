@@ -193,7 +193,7 @@
       "links": {
         "github": "ts-blockchain",
         "npm": null,
-        "website": null,
+        "website": "ts-blockchain",
         "playstore": null,
         "appstore": null
       }
@@ -554,7 +554,7 @@
       "links": {
         "github": "traderteam",
         "npm": null,
-        "website": null,
+        "website": "traderteam",
         "playstore": null,
         "appstore": null
       }
@@ -573,7 +573,7 @@
       "links": {
         "github": "webclass",
         "npm": null,
-        "website": "https://mabesi.github.io/webclass/",
+        "website": "webclass",
         "playstore": null,
         "appstore": null
       }
@@ -592,7 +592,7 @@
       "links": {
         "github": "project-manager-spa",
         "npm": null,
-        "website": "https://mabesi.github.io/project-manager-spa/",
+        "website": "project-manager-spa",
         "playstore": null,
         "appstore": null
       }

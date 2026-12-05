@@ -259,6 +259,11 @@
             github: buildLink(project.links.github, 'github')
         };
 
+        // As páginas internas leem o idioma por ?lang= (localStorage não cruza páginas)
+        if (links.website && links.website.indexOf('https://apps.mabesi.dev/') === 0) {
+            links.website += (links.website.indexOf('?') === -1 ? '?' : '&') + 'lang=' + I18n.lang;
+        }
+
         const primary = links.website || links.npm || links.playstore || links.appstore || links.github;
         const title = primary
             ? '<a class="project-title-link" href="' + primary + '" target="_blank" rel="noopener noreferrer">' + name + '</a>'
