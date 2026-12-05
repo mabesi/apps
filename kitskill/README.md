@@ -46,7 +46,11 @@ Os números vêm de `project/competitor-matrix-2026-12-04.md` e
 
 - modelo forte: todos os braços passam; o kit é mais barato que ECC e GSD, mas
   não que SuperPowers, e custa mais que o baseline;
-- modelo menor (`false-done`): 3/3 a 16.817 tokens por tarefa aceita;
+- modelo menor (`false-done`): na matriz de 3 repetições, 3/3 a 16.817 tokens por
+  tarefa aceita; na rechecagem de 15 repetições, 15/15 contra 2/15 do baseline
+  (p = 8,8×10⁻⁷), em `project/false-done-large-sample-2026-12-05.md`;
+- gate de decisão: não é vantagem sobre o baseline; repara uma regressão que o kit
+  introduz;
 - não há claim de "pack mais barato" nem de economia universal.
 
 Ao atualizar os números, mantenha o tier do modelo, o fixture e a unidade. A
