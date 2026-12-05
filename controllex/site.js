@@ -107,6 +107,11 @@
       if (value !== undefined) el.setAttribute("alt", value);
     });
 
+    $$("[data-i18n-href]").forEach((el) => {
+      const value = dict[el.dataset.i18nHref];
+      if (value !== undefined) el.setAttribute("href", value);
+    });
+
     $$(".lang__btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
