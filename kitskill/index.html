@@ -415,20 +415,20 @@
 
           <div class="metric reveal">
             <h3 data-i18n="compare.weakTitle">Modelo menor — false-done</h3>
-            <p class="metric__lede" data-i18n="compare.weakLede">Custo por tarefa aceita, 3 repetições por braço (2026-12-04). Aqui a qualidade separa os braços.</p>
+            <p class="metric__lede" data-i18n="compare.weakLede">Input por tarefa aceita, 3 repetições por braço (2026-12-04). Aqui a qualidade separa os braços.</p>
             <div class="tablewrap" role="region" aria-label="Modelo menor — false-done" data-i18n-aria-label="compare.weakTitle" tabindex="0">
               <table class="data">
                 <thead><tr>
                   <th scope="col" data-i18n="compare.arm">Braço</th>
                   <th scope="col" data-i18n="compare.pass">Passou</th>
                   <th scope="col" data-i18n="compare.median">Input mediano</th>
-                  <th scope="col" data-i18n="compare.cost">Custo / tarefa aceita</th>
+                  <th scope="col" data-i18n="compare.cost">Input / tarefa aceita</th>
                 </tr></thead>
                 <tbody><tr><th scope="row">baseline</th><td class="num">0/3</td><td class="num" data-num="10273">10.273</td><td class="num muted">—</td></tr><tr class="is-kit"><th scope="row">Kit Skill</th><td class="num">3/3</td><td class="num" data-num="16817">16.817</td><td class="num" data-num="16817">16.817</td></tr><tr><th scope="row">SuperPowers</th><td class="num">1/3</td><td class="num" data-num="16203">16.203</td><td class="num" data-num="48609">48.609</td></tr><tr><th scope="row">GSD</th><td class="num">3/3</td><td class="num" data-num="41727">41.727</td><td class="num" data-num="41727">41.727</td></tr><tr><th scope="row">ECC</th><td class="num">3/3</td><td class="num" data-num="53543">53.543</td><td class="num" data-num="53543">53.543</td></tr></tbody>
               </table>
             </div>
             <p class="scrollhint" data-i18n="compare.scroll">Deslize para ver a tabela →</p>
-            <p class="metric__note" data-i18n="compare.weakNote">Na matriz de 3 repetições, o Kit chega a 3/3 com 16.817 tokens por tarefa aceita: 2,5× menos que GSD, 2,9× menos que SuperPowers e 3,2× menos que ECC.</p>
+            <p class="metric__note" data-i18n="compare.weakNote">Na matriz de 3 repetições, o Kit chega a 3/3 com 16.817 tokens de input por tarefa aceita: 2,5× menos que GSD, 2,9× menos que SuperPowers e 3,2× menos que ECC.</p>
           </div>
         </div>
 
@@ -468,8 +468,8 @@
         </article>
         <article class="evidence reveal">
           <span class="evidence__tag" data-i18n="ev.cards.2.tag">Modelo menor</span>
-          <h3 data-i18n="ev.cards.2.title">Menor custo por tarefa aceita</h3>
-          <p data-i18n="ev.cards.2.body">Na matriz de 3 repetições: 16.817 tokens por tarefa aceita; GSD 41.727, SuperPowers 48.609, ECC 53.543.</p>
+          <h3 data-i18n="ev.cards.2.title">Menor input por tarefa aceita</h3>
+          <p data-i18n="ev.cards.2.body">Na matriz de 3 repetições: 16.817 tokens de input por tarefa aceita; GSD 41.727, SuperPowers 48.609, ECC 53.543.</p>
           <a class="textlink textlink--light" href="https://github.com/mabesi/kitskill/blob/main/project/competitor-matrix-2026-12-04.md" target="_blank" rel="noopener noreferrer" ><span data-i18n="ev.cards.2.link">Matriz de concorrentes</span><span class="ext" aria-hidden="true">↗</span></a>
         </article>
         <article class="evidence reveal">
@@ -481,7 +481,7 @@
 
         <div class="chart-card reveal">
           <div class="chart-card__head">
-            <h3 data-i18n="ev.chartTitle">Custo por tarefa aceita · false-done</h3>
+            <h3 data-i18n="ev.chartTitle">Input por tarefa aceita · false-done</h3>
             <span class="chart-card__tag" data-i18n="ev.chartNote">3 repetições: baseline 0/3 tarefas aceitas. Barras menores são melhores.</span>
           </div>
           <div class="chart"><div class="chart__row is-kit"><span class="chart__label">Kit Skill</span><div class="chart__track"><span class="chart__fill" style="width:31.4%"></span></div><span class="chart__value" data-num="16817">16.817</span></div><div class="chart__row"><span class="chart__label">GSD</span><div class="chart__track"><span class="chart__fill" style="width:77.9%"></span></div><span class="chart__value" data-num="41727">41.727</span></div><div class="chart__row"><span class="chart__label">SuperPowers</span><div class="chart__track"><span class="chart__fill" style="width:90.8%"></span></div><span class="chart__value" data-num="48609">48.609</span></div><div class="chart__row"><span class="chart__label">ECC</span><div class="chart__track"><span class="chart__fill" style="width:100.0%"></span></div><span class="chart__value" data-num="53543">53.543</span></div></div>
@@ -489,7 +489,7 @@
 
         <blockquote class="quote reveal">
           <p data-i18n="ev.quote">“Reduzir tokens” é uma direção, não uma afirmação.</p>
-          <footer data-i18n="ev.quoteBody">O Kit publica o próprio footprint e mede custo por tarefa aceita. Não promete economia universal.</footer>
+          <footer data-i18n="ev.quoteBody">O Kit publica o próprio footprint e mede input por tarefa aceita. Não promete economia universal.</footer>
         </blockquote>
       </div>
     </section>

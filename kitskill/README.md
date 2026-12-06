@@ -42,7 +42,9 @@ destino, edite o `href` no HTML (o dicionário não atualiza URLs).
 ## Comparativo
 
 Os números vêm de `project/competitor-matrix-2026-12-04.md` e
-`project/final-matrix-2026-12-01.md`, no repositório do pacote:
+`project/final-matrix-2026-12-01.md`, no repositório do pacote. "Input por tarefa
+aceita" é input não cacheado dividido pela taxa de aceitação; cache read e output
+ficam fora, e não há claim em dólares (`project/token-accounting-2026-12-05.md`).
 
 - modelo forte: todos os braços passam; o kit é mais barato que ECC e GSD, mas
   não que SuperPowers, e custa mais que o baseline;
@@ -51,7 +53,7 @@ Os números vêm de `project/competitor-matrix-2026-12-04.md` e
   7/15, em `project/hidden-acceptance-generalization-2026-12-05.md`;
 - segurança de release (`release-security`): baseline 3/15, kit 14/15; no
   `deepseek-v4.1-flash`, 1/15 → 11/15; kit 14/15 contra SuperPowers 6/10, ECC 5/10 e
-  GSD 5/10, com o menor custo por tarefa aceita, mas sem vantagem de pass rate
+  GSD 5/10, com o menor input por tarefa aceita, mas sem vantagem de pass rate
   estatisticamente significativa sobre o SuperPowers (p = 0,064); em
   `project/release-security-competitors-2026-12-05.md`;
 - segundo modelo (`deepseek-v4.1-flash`): `false-done` é teto (15/15 nos dois braços)
