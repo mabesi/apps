@@ -54,8 +54,9 @@ Os números vêm de `project/competitor-matrix-2026-12-04.md` e
   GSD 5/10, com o menor custo por tarefa aceita, mas sem vantagem de pass rate
   estatisticamente significativa sobre o SuperPowers (p = 0,064); em
   `project/release-security-competitors-2026-12-05.md`;
-- segundo modelo (`deepseek-v4.1-flash`): `false-done` é teto (15/15 nos dois
-  braços); o ganho de aceitação oculta é específico do `glm-5.3-flash`, em
+- segundo modelo (`deepseek-v4.1-flash`): `false-done` é teto (15/15 nos dois braços)
+  e `hidden-idempotency` é quase teto (14/15 baseline, 15/15 kit); os ganhos de
+  aceitação oculta são específicos do `glm-5.3-flash`, em
   `project/false-done-second-model-2026-12-05.md`;
 - tarefa de teto (`mini-upload`): 15/15 nos dois braços; o kit custa ~1,8× mais, em
   `project/mini-upload-ceiling-2026-12-05.md`;
