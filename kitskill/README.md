@@ -46,14 +46,15 @@ Os números vêm de `project/competitor-matrix-2026-12-04.md` e
 
 - modelo forte: todos os braços passam; o kit é mais barato que ECC e GSD, mas
   não que SuperPowers, e custa mais que o baseline;
-- modelo menor (`false-done`): na matriz de 3 repetições, 3/3 a 16.817 tokens por
-  tarefa aceita; em dois lotes de baseline, 9/30 contra 15/15 do kit
-  (p = 3,8×10⁻⁶); o baseline variou de 2/15 a 7/15, em
-  `project/false-done-large-sample-2026-12-05.md`;
+- aceitação oculta em dois fixtures: `false-done` 9/30 → 15/15 e
+  `hidden-idempotency` 0/15 → 12/15; o baseline do `false-done` variou de 2/15 a
+  7/15, em `project/hidden-acceptance-generalization-2026-12-05.md`;
 - segurança de release (`release-security`): baseline 3/15, kit 14/15; kit 14/15
   contra SuperPowers 6/10, ECC 5/10 e GSD 5/10, com o menor custo por tarefa aceita,
   mas sem vantagem de pass rate estatisticamente significativa sobre o SuperPowers
   (p = 0,064); em `project/release-security-competitors-2026-12-05.md`;
+- tarefa de teto (`mini-upload`): 15/15 nos dois braços; o kit custa ~1,8× mais, em
+  `project/mini-upload-ceiling-2026-12-05.md`;
 - gate de decisão: não é vantagem sobre o baseline; repara uma regressão que o kit
   introduz;
 - não há claim de "pack mais barato" nem de economia universal.
