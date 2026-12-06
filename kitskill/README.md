@@ -49,10 +49,11 @@ Os números vêm de `project/competitor-matrix-2026-12-04.md` e
 - aceitação oculta em dois fixtures: `false-done` 9/30 → 15/15 e
   `hidden-idempotency` 0/15 → 12/15; o baseline do `false-done` variou de 2/15 a
   7/15, em `project/hidden-acceptance-generalization-2026-12-05.md`;
-- segurança de release (`release-security`): baseline 3/15, kit 14/15; kit 14/15
-  contra SuperPowers 6/10, ECC 5/10 e GSD 5/10, com o menor custo por tarefa aceita,
-  mas sem vantagem de pass rate estatisticamente significativa sobre o SuperPowers
-  (p = 0,064); em `project/release-security-competitors-2026-12-05.md`;
+- segurança de release (`release-security`): baseline 3/15, kit 14/15; no
+  `deepseek-v4.1-flash`, 1/15 → 11/15; kit 14/15 contra SuperPowers 6/10, ECC 5/10 e
+  GSD 5/10, com o menor custo por tarefa aceita, mas sem vantagem de pass rate
+  estatisticamente significativa sobre o SuperPowers (p = 0,064); em
+  `project/release-security-competitors-2026-12-05.md`;
 - segundo modelo (`deepseek-v4.1-flash`): `false-done` é teto (15/15 nos dois
   braços); o ganho de aceitação oculta é específico do `glm-5.3-flash`, em
   `project/false-done-second-model-2026-12-05.md`;
