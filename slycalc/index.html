@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slycalc — calculadora inteligente para o dia a dia</title>
+  <meta name="description" content="Slycalc reúne calculadora, descontos, comparador de preços, divisão de contas, parcelas e conversores em um app offline-first. Sem conta, sem backend, sem IA externa.">
+  <meta name="author" content="Plínio Mabesi">
+  <meta name="theme-color" content="#060810">
+  <link rel="canonical" href="https://apps.mabesi.dev/slycalc/">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fonts/bahianita-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/syne-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Slycalc">
+  <meta property="og:title" content="Slycalc — calculadora inteligente para o dia a dia">
+  <meta property="og:description" content="12 ferramentas numéricas, histórico local e cálculo offline-first. Sem conta, sem backend, sem IA externa.">
+  <meta property="og:url" content="https://apps.mabesi.dev/slycalc/">
+  <meta property="og:image" content="https://apps.mabesi.dev/slycalc/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Slycalc — calculadora inteligente para o dia a dia">
+  <meta name="twitter:description" content="12 ferramentas numéricas, histórico local e cálculo offline-first. Sem conta, sem backend, sem IA externa.">
+  <meta name="twitter:image" content="https://apps.mabesi.dev/slycalc/img/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Slycalc",
+    "description": "Calculadora inteligente para o dia a dia com 12 ferramentas numéricas, histórico local e cálculo offline-first.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android",
+    "softwareVersion": "1.0.0",
+    "url": "https://apps.mabesi.dev/slycalc/",
+    "privacyPolicy": "https://apps.mabesi.dev/slycalc/privacy_policy.html",
+    "author": { "@type": "Person", "name": "Plínio Mabesi" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "inLanguage": ["pt-BR", "en", "es"]
+  }
+  </script>
+</head>
+
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="page-scrim" aria-hidden="true"></div>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <header class="topbar" id="top">
+    <div class="shell topbar__in">
+      <a class="brand" href="./" aria-label="Slycalc — início">
+        <img src="img/logo.webp" alt="Slycalc" width="150" height="52">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Seções da página">
+        <a href="#visao" data-nav="visao" class="is-active">Visão geral</a>
+        <a href="#ferramentas" data-nav="ferramentas">Ferramentas</a>
+        <a href="#privacidade" data-nav="privacidade">Privacidade</a>
+        <a href="#galeria" data-nav="galeria">Galeria</a>
+        <a href="#status" data-nav="status">Status</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a class="btn btn--ghost btn--small" href="https://apps.mabesi.dev/donate" target="_blank" rel="noopener noreferrer">Apoiar <span aria-hidden="true">↗</span></a>
+        <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="visao">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <img class="hero__logo" src="img/logo.webp" alt="Slycalc" width="280" height="97">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Calculadora inteligente para o dia a dia</p>
+          <h1>Cálculos do dia a dia. <span class="accent">Sem complicação.</span></h1>
+          <p class="lede">Slycalc reúne calculadora, descontos, comparação de preços, divisão de contas, parcelas e conversores em um app offline-first. Feito para resolver, não para impressionar.</p>
+
+          <ul class="badges" aria-label="Destaques">
+            <li>12 ferramentas</li>
+            <li>Offline-first</li>
+            <li>Sem conta</li>
+            <li>PT · EN · ES</li>
+          </ul>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#ferramentas">Conhecer as ferramentas <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="privacy_policy.html">Política de privacidade</a>
+          </div>
+          <p class="hero__note">v1.0.0 · Android · build local · projeto privado</p>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__halo" aria-hidden="true"></div>
+          <div class="phone phone--hero">
+            <div class="phone__notch" aria-hidden="true"></div>
+            <img src="img/shot-01.webp" alt="Tela inicial do Slycalc com o visor, os oito atalhos hexagonais e os últimos cálculos" width="540" height="1200" fetchpriority="high">
+          </div>
+          <span class="float float--1">12 ferramentas</span>
+          <span class="float float--2">offline-first</span>
+          <span class="float float--3">80/20</span>
+        </div>
+      </div>
+
+      <div class="shell">
+        <ul class="proof" aria-label="Números do Slycalc">
+          <li><strong>12</strong><span>ferramentas numéricas</span></li>
+          <li><strong>0</strong><span>contas ou backend</span></li>
+          <li><strong>100%</strong><span>cálculo local</span></li>
+          <li><strong>3</strong><span>idiomas: PT, EN, ES</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="ferramentas">
+      <div class="shell">
+        <header class="section__head">
+          <span class="section__num">01</span>
+          <div>
+            <p class="kicker">Ferramentas</p>
+            <h2>As contas que você mais faz.</h2>
+            <p class="section__lede">Quatro ferramentas concentram o dia a dia. As outras oito ficam a dois toques — sem catálogo inflado e sem esconder o que importa.</p>
+          </div>
+        </header>
+
+        <div class="tools">
+          <article class="tool tool--base">
+            <div class="tool__top"><span class="hex" aria-hidden="true">01</span><span class="tool__tag">base</span></div>
+            <h3>Calculadora</h3>
+            <p>Expressão editável, porcentagem, parênteses, raiz, potência, memória e “ver etapas”.</p>
+          </article>
+
+          <article class="tool tool--primary">
+            <div class="tool__top"><span class="hex" aria-hidden="true">02</span><span class="tool__tag">no dia a dia</span></div>
+            <h3>Descontos</h3>
+            <p>Desconto, acréscimo, variação, X% de Y e descontos sucessivos.</p>
+          </article>
+
+          <article class="tool tool--primary">
+            <div class="tool__top"><span class="hex" aria-hidden="true">03</span><span class="tool__tag">no dia a dia</span></div>
+            <h3>Comparador</h3>
+            <p>Preço por kg, litro, unidade, metro e m²; vencedor e economia.</p>
+          </article>
+
+          <article class="tool tool--primary">
+            <div class="tool__top"><span class="hex" aria-hidden="true">04</span><span class="tool__tag">no dia a dia</span></div>
+            <h3>Rachar conta</h3>
+            <p>Pessoas, couvert, gorjeta e partes diferentes, com rateio claro.</p>
+          </article>
+
+          <article class="tool tool--primary">
+            <div class="tool__top"><span class="hex" aria-hidden="true">05</span><span class="tool__tag">no dia a dia</span></div>
+            <h3>Parcelas</h3>
+            <p>Sem juros e Tabela Price, com tabela de amortização.</p>
+          </article>
+
+          <article class="tool">
+            <div class="tool__top"><span class="hex" aria-hidden="true">06</span></div>
+            <h3>Conversores</h3>
+            <p>Comprimento, massa, volume, área, temperatura, velocidade, tempo, culinária e moedas.</p>
+          </article>
+
+          <article class="tool">
+            <div class="tool__top"><span class="hex" aria-hidden="true">07</span></div>
+            <h3>Gas</h3>
+            <p>Gasolina, álcool, diesel e flex, com preço médio ponderado no flex.</p>
+          </article>
+
+          <article class="tool">
+            <div class="tool__top"><span class="hex" aria-hidden="true">08</span></div>
+            <h3>Regra de 3</h3>
+            <p>Direta e inversa, em grade 2×2 com setas cruzadas.</p>
+          </article>
+
+          <article class="tool">
+            <div class="tool__top"><span class="hex" aria-hidden="true">09</span></div>
+            <h3>Orçamento</h3>
+            <p>Receitas, despesas categorizadas, teto e comprometimento.</p>
+          </article>
+
+          <article class="tool">
+            <div class="tool__top"><span class="hex" aria-hidden="true">10</span></div>
+            <h3>Margem</h3>
+            <p>Custo/preço, custo/margem e preço/margem.</p>
+          </article>
+
+          <article class="tool">
+            <div class="tool__top"><span class="hex" aria-hidden="true">11</span></div>
+            <h3>Datas</h3>
+            <p>Diferença, soma e subtração de períodos, e idade.</p>
+          </article>
+
+          <article class="tool">
+            <div class="tool__top"><span class="hex" aria-hidden="true">12</span></div>
+            <h3>Áreas</h3>
+            <p>Retângulo, círculo e triângulo, com vãos, tinta e piso.</p>
+          </article>
+        </div>
+
+        <p class="tool-note">Sem anúncios, pop-ups ou modais durante um cálculo. Nenhuma ferramenta fica a mais de dois toques da Home.</p>
+      </div>
+    </section>
+
+    <section class="section section--panel" id="privacidade">
+      <div class="shell">
+        <header class="section__head">
+          <span class="section__num">02</span>
+          <div>
+            <p class="kicker">Privacidade</p>
+            <h2>Inteligência sem nuvem.</h2>
+            <p class="section__lede">O Slycalc calcula no aparelho. Sem conta, sem backend próprio e sem IA externa. Você escolhe quando algo sai do dispositivo.</p>
+          </div>
+        </header>
+
+        <div class="privacy-grid">
+          <div class="principles">
+            <article class="principle">
+              <span class="principle__num">01</span>
+              <h3>Offline-first</h3>
+              <p>Cálculo, histórico e todas as ferramentas funcionam sem internet.</p>
+            </article>
+            <article class="principle">
+              <span class="principle__num">02</span>
+              <h3>Local-first</h3>
+              <p>Histórico em SQLite e preferências no aparelho. Nada de servidor próprio.</p>
+            </article>
+            <article class="principle">
+              <span class="principle__num">03</span>
+              <h3>Sem conta</h3>
+              <p>Sem login, sem backend e sem telemetria de uso ou de resultados.</p>
+            </article>
+            <article class="principle">
+              <span class="principle__num">04</span>
+              <h3>Precisão decimal</h3>
+              <p>Decimal.js e parser próprio. Sem eval e sem ponto flutuante solto.</p>
+            </article>
+          </div>
+
+          <aside class="privacy-card">
+            <p class="kicker">O que fica no aparelho</p>
+            <ul class="privacy-list">
+              <li>Histórico, favoritos e últimos cálculos</li>
+              <li>Tema, idioma e moeda preferida</li>
+              <li>Cache de câmbio por 12 h, com fonte e data</li>
+              <li>Estatísticas locais de uso das ferramentas</li>
+            </ul>
+            <p class="privacy-small">Câmbio online só quando você toca em <strong>Buscar cotação</strong>. Anúncio recompensado só na tela de doação, quando ativo — nunca durante um cálculo.</p>
+            <a class="textlink" href="privacy_policy.html">Ler a política completa <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="shell">
+        <header class="section__head">
+          <span class="section__num">03</span>
+          <div>
+            <p class="kicker">Galeria</p>
+            <h2>Uma interface esculpida.</h2>
+            <p class="section__lede">O tema Xen combina obsidiana, âmbar e realces neon. As capturas abaixo são do app real, não de mockups.</p>
+          </div>
+        </header>
+
+        <div class="gallery">
+          <figure class="shot">
+            <a href="img/shot-01.webp" target="_blank" rel="noopener noreferrer">
+              <div class="phone phone--shot">
+                <img src="img/shot-01.webp" alt="Home do Slycalc com visor, oito atalhos hexagonais e últimos cálculos" width="540" height="1200" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <figcaption><strong>Home</strong><span>Visor, atalhos e últimos cálculos</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="img/shot-02.webp" target="_blank" rel="noopener noreferrer">
+              <div class="phone phone--shot">
+                <img src="img/shot-02.webp" alt="Calculadora do Slycalc com expressão editável, memória e teclado" width="540" height="1200" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <figcaption><strong>Calculadora</strong><span>Expressão editável e memória</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="img/shot-03.webp" target="_blank" rel="noopener noreferrer">
+              <div class="phone phone--shot">
+                <img src="img/shot-03.webp" alt="Tela de descontos do Slycalc com valor, percentual e economia" width="540" height="1200" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <figcaption><strong>Descontos</strong><span>Desconto, acréscimo e sucessivos</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="img/shot-04.webp" target="_blank" rel="noopener noreferrer">
+              <div class="phone phone--shot">
+                <img src="img/shot-04.webp" alt="Comparador de preços do Slycalc com dois produtos e economia" width="540" height="1200" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <figcaption><strong>Comparar</strong><span>Preço por kg, L ou unidade</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="img/shot-05.webp" target="_blank" rel="noopener noreferrer">
+              <div class="phone phone--shot">
+                <img src="img/shot-05.webp" alt="Tela de rachar conta do Slycalc com pessoas, couvert e gorjeta" width="540" height="1200" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <figcaption><strong>Rachar conta</strong><span>Pessoas, couvert e gorjeta</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="img/shot-06.webp" target="_blank" rel="noopener noreferrer">
+              <div class="phone phone--shot">
+                <img src="img/shot-06.webp" alt="Tela de parcelas do Slycalc com Tabela Price e amortização" width="540" height="1200" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <figcaption><strong>Parcelas</strong><span>Sem juros e Tabela Price</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="img/shot-07.webp" target="_blank" rel="noopener noreferrer">
+              <div class="phone phone--shot">
+                <img src="img/shot-07.webp" alt="Tela de conversores do Slycalc com unidades e moedas" width="540" height="1200" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <figcaption><strong>Conversor</strong><span>Unidades e moedas</span></figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="img/shot-08.webp" target="_blank" rel="noopener noreferrer">
+              <div class="phone phone--shot">
+                <img src="img/shot-08.webp" alt="Tela de combustível do Slycalc com gasolina, álcool e flex" width="540" height="1200" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <figcaption><strong>Gas</strong><span>Gasolina, álcool e flex</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="status">
+      <div class="shell">
+        <header class="section__head">
+          <span class="section__num">04</span>
+          <div>
+            <p class="kicker">Status</p>
+            <h2>Pronto para o dia a dia. Em evolução.</h2>
+            <p class="section__lede">O Slycalc 1.0 é Android-first e foi feito para funcionar sem depender de nuvem. O roadmap é curto de propósito.</p>
+          </div>
+        </header>
+
+        <div class="status-grid">
+          <article class="status-card">
+            <span class="status-card__tag">Agora</span>
+            <p><strong>v1.0.0 · Android</strong><br>Tema Xen, 12 ferramentas, histórico local e câmbio opcional com cache.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-card__tag">Próximo</span>
+            <p><strong>iOS e tema Modern</strong><br>Backup JSON completo, restauração e mais polimento de acessibilidade.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-card__tag">Publicação</span>
+            <p><strong>Build local</strong><br>A assinatura de loja ainda não está configurada. Projeto privado, sem repositório público.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="shell cta__in">
+        <div class="cta__copy">
+          <p class="kicker">Menos esforço. Mais precisão.</p>
+          <h2>O dia a dia já tem contas suficientes.</h2>
+          <p>Slycalc resolve as que importam — no aparelho, sem interrupções e sem transformar uma conta em projeto.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="privacy_policy.html">Política de privacidade <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="https://apps.mabesi.dev/donate" target="_blank" rel="noopener noreferrer">Apoiar o projeto <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="shell foot__top">
+      <div class="foot__brand">
+        <a href="./" aria-label="Slycalc — início"><img src="img/logo.webp" alt="Slycalc" width="170" height="59"></a>
+        <p>Calculadora inteligente para o dia a dia.</p>
+        <p class="foot__note">Offline-first · sem conta · sem backend próprio · sem IA externa.</p>
+      </div>
+      <div class="foot__col">
+        <h3>Slycalc</h3>
+        <ul>
+          <li><a href="#ferramentas">Ferramentas</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#status">Status</a></li>
+        </ul>
+      </div>
+      <div class="foot__col">
+        <h3>Privacidade</h3>
+        <ul>
+          <li><a href="privacy_policy.html">Política de privacidade</a></li>
+          <li><a href="https://apps.mabesi.dev/donate" target="_blank" rel="noopener noreferrer">Apoiar o projeto ↗</a></li>
+          <li><a href="mailto:pliniomabesi@gmail.com">Contato</a></li>
+        </ul>
+      </div>
+      <div class="foot__col">
+        <h3>Projeto</h3>
+        <ul>
+          <li><span>React Native + Expo</span></li>
+          <li><span>Tema Xen</span></li>
+          <li><span>Android · v1.0.0</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="shell foot__bottom">
+      <span>© 2026 Plínio Mabesi</span>
+      <span>Projeto privado · todos os direitos reservados</span>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+
+</html>

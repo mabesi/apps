@@ -634,6 +634,25 @@
         "playstore": null,
         "appstore": null
       }
+    },
+    {
+      "id": "slycalc",
+      "featured": false,
+      "categoryId": "utilities",
+      "name": "Slycalc",
+      "description": {
+        "pt": "Calculadora inteligente para o dia a dia com 12 ferramentas, histórico local e cálculo offline-first. Sem conta, sem backend e sem IA externa.",
+        "en": "Smart everyday calculator with 12 tools, local history, and offline-first calculations. No account, no backend, and no external AI.",
+        "es": "Calculadora inteligente para el día a día con 12 herramientas, historial local y cálculo offline-first. Sin cuenta, sin backend y sin IA externa."
+      },
+      "image": "SLYCALC",
+      "links": {
+        "github": null,
+        "npm": null,
+        "website": "slycalc",
+        "playstore": null,
+        "appstore": null
+      }
     }
   ]
 }
