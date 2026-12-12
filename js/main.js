@@ -39,7 +39,8 @@
             linkNpm: 'Pacote no NPM',
             linkWebsite: 'Visitar Site',
             linkPlayStore: 'Baixar na Play Store',
-            linkAppStore: 'Baixar na App Store'
+            linkAppStore: 'Baixar na App Store',
+            storeSoon: 'Em breve na Google Play'
         },
         en: {
             docTitle: 'Mabesi Apps — Open Source Project Portfolio',
@@ -77,7 +78,8 @@
             linkNpm: 'Package on NPM',
             linkWebsite: 'Visit Website',
             linkPlayStore: 'Download on Play Store',
-            linkAppStore: 'Download on App Store'
+            linkAppStore: 'Download on App Store',
+            storeSoon: 'Coming soon to Google Play'
         },
         es: {
             docTitle: 'Mabesi Apps — Portafolio de Proyectos Open Source',
@@ -115,7 +117,8 @@
             linkNpm: 'Paquete en NPM',
             linkWebsite: 'Visitar Sitio',
             linkPlayStore: 'Descargar en Play Store',
-            linkAppStore: 'Descargar en App Store'
+            linkAppStore: 'Descargar en App Store',
+            storeSoon: 'Próximamente en Google Play'
         }
     };
 
@@ -264,6 +267,10 @@
             links.website += (links.website.indexOf('?') === -1 ? '?' : '&') + 'lang=' + I18n.lang;
         }
 
+        const storeSoon = project.storeSoon
+            ? '<span class="project-link project-link--disabled" role="img" title="' + I18n.t('storeSoon') + '" aria-label="' + I18n.t('storeSoon') + '">' + icons.playstore + '</span>'
+            : '';
+
         const primary = links.website || links.npm || links.playstore || links.appstore || links.github;
         const title = primary
             ? '<a class="project-title-link" href="' + primary + '" target="_blank" rel="noopener noreferrer">' + name + '</a>'
@@ -279,10 +286,12 @@
             '<div class="project-content">' +
             '<h3 class="project-title">' + title + '</h3>' +
             '<p class="project-description">' + description + '</p>' +
+            (project.storeSoon ? '<p class="project-store-soon">' + I18n.t('storeSoon') + '</p>' : '') +
             '<div class="project-links">' +
             linkIcon(links.website, 'web', 'linkWebsite') +
             linkIcon(links.npm, 'npm', 'linkNpm') +
             linkIcon(links.playstore, 'playstore', 'linkPlayStore') +
+            storeSoon +
             linkIcon(links.appstore, 'appstore', 'linkAppStore') +
             linkIcon(links.github, 'github', 'linkGithub') +
             '</div>' +

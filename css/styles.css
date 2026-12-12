@@ -609,6 +609,15 @@ header {
     flex-grow: 1;
 }
 
+.project-store-soon {
+    margin: 0 0 0.55rem;
+    font: 600 0.68rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--primary-orange);
+}
+
 .project-links {
     display: flex;
     flex-wrap: wrap;
@@ -642,6 +651,16 @@ header {
 .project-link:hover {
     background: var(--primary-orange);
     transform: scale(1.1);
+}
+
+.project-link--disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+.project-link--disabled:hover {
+    background: var(--surface-tint);
+    transform: none;
 }
 
 /* Loading and error states */

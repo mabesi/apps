@@ -229,6 +229,7 @@
             align-items: center;
             gap: 0.8rem;
             padding: 1rem 2rem;
+            font-family: inherit;
             font-size: 1rem;
             font-weight: 600;
             color: white;
@@ -236,6 +237,7 @@
             border: 2px solid var(--primary-orange);
             border-radius: 12px;
             cursor: pointer;
+            text-align: left;
             text-decoration: none;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
             transition: all 0.3s ease;
@@ -247,8 +249,41 @@
             background: rgba(251, 167, 79, 0.1);
         }
 
+        .store-button--disabled,
+        .store-button--disabled:hover {
+            cursor: default;
+            opacity: 0.82;
+            transform: none;
+            box-shadow: none;
+            background: var(--card-bg);
+        }
+
         .store-icon {
-            font-size: 1.8rem;
+            display: inline-flex;
+            width: 1.8rem;
+            height: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .store-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .store-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .store-text-small {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .store-text-large {
+            font-size: 1.05rem;
+            line-height: 1.2;
         }
 
         /* Banner Section */
@@ -661,20 +696,13 @@
             </div>
 
             <div class="store-buttons">
-                <a href="#" class="store-button">
-                    <span class="store-icon">📱</span>
-                    <div>
-                        <div style="font-size: 0.8rem; opacity: 0.8;" class="store-text-small">Download on the</div>
-                        <div class="store-text-large">App Store</div>
-                    </div>
-                </a>
-                <a href="#" class="store-button">
-                    <span class="store-icon">🤖</span>
-                    <div>
-                        <div style="font-size: 0.8rem; opacity: 0.8;" class="store-text-small">Get it on</div>
-                        <div class="store-text-large">Google Play</div>
-                    </div>
-                </a>
+                <button class="store-button store-button--disabled" type="button" disabled>
+                    <span class="store-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#34A853" d="M3.609 1.814L13.792 12 3.609 22.186a1.966 1.966 0 01-.071-1.493V3.307c-.007-.522.154-1.032.428-1.493z"/><path fill="#FBBC04" d="M3.609 22.186L13.792 12l4.393 4.393-13.637 7.88a1.966 1.966 0 01-.939-.087z"/><path fill="#EA4335" d="M18.185 16.393l3.91-2.256c.538-.311.905-.885.905-1.537 0-.652-.367-1.226-.905-1.537l-3.91-2.256L13.792 12l4.393 4.393z"/><path fill="#4285F4" d="M3.609 1.814l13.637 7.88-4.454 2.306L3.609 1.814z"/></svg></span>
+                    <span class="store-copy">
+                        <span class="store-text-small">Android</span>
+                        <span class="store-text-large">Em breve na Google Play</span>
+                    </span>
+                </button>
             </div>
         </div>
 
@@ -1015,10 +1043,8 @@
     const translations = {
         pt: {
             heroSubtitle: "Divida contas com amigos. Sem conversas constrangedoras. Apenas partes justas.",
-            storeSmall1: "Baixar na",
-            storeLarge1: "App Store",
-            storeSmall2: "Disponível no",
-            storeLarge2: "Google Play",
+            storeSmall1: "Android",
+            storeLarge1: "Em breve na Google Play",
             simulationsTitle: "Simulações de Grupos de Despesas",
             howItWorksTitle: "Como Funciona",
             step1Title: "Crie um Grupo",
@@ -1093,10 +1119,8 @@
         },
         en: {
             heroSubtitle: "Split bills with friends. No awkward conversations. Just fair shares.",
-            storeSmall1: "Download on the",
-            storeLarge1: "App Store",
-            storeSmall2: "Get it on",
-            storeLarge2: "Google Play",
+            storeSmall1: "Android",
+            storeLarge1: "Coming soon to Google Play",
             simulationsTitle: "Expense Group Simulations",
             howItWorksTitle: "How It Works",
             step1Title: "Create a Group",
@@ -1171,10 +1195,8 @@
         },
         es: {
             heroSubtitle: "Divide cuentas con amigos. Sin conversaciones incómodas. Solo partes justas.",
-            storeSmall1: "Descargar en",
-            storeLarge1: "App Store",
-            storeSmall2: "Disponible en",
-            storeLarge2: "Google Play",
+            storeSmall1: "Android",
+            storeLarge1: "Próximamente en Google Play",
             simulationsTitle: "Simulaciones de Grupos de Gastos",
             howItWorksTitle: "Cómo Funciona",
             step1Title: "Crea un Grupo",
@@ -1261,8 +1283,6 @@
         document.querySelector('.hero-subtitle').textContent = t.heroSubtitle;
         document.querySelectorAll('.store-text-small')[0].textContent = t.storeSmall1;
         document.querySelectorAll('.store-text-large')[0].textContent = t.storeLarge1;
-        document.querySelectorAll('.store-text-small')[1].textContent = t.storeSmall2;
-        document.querySelectorAll('.store-text-large')[1].textContent = t.storeLarge2;
 
         // Update section titles
         const sectionTitles = document.querySelectorAll('.section-title');
