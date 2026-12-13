@@ -11,7 +11,7 @@ slycalc/
 ├── index.html              # landing em português
 ├── privacy_policy.html     # política em PT/EN/ES, com seletor de idioma
 ├── site.css                # tema Xen: obsidiana, âmbar, neon, facetas
-├── site.js                 # menu mobile e scrollspy
+├── site.js                 # menu mobile, scrollspy, temas e lightbox
 ├── fonts/                  # Bahianita, Space Grotesk, Syne Mono, Audiowide
 └── img/
     ├── logo.webp
@@ -20,7 +20,8 @@ slycalc/
     ├── fundo.webp
     ├── favicon.png
     ├── og.png
-    └── shot-01..08.webp
+    ├── shot-01..08.webp
+    └── home-<tema>-<modo>.webp
 ```
 
 ## Fundo
@@ -43,8 +44,17 @@ em runtime.
 ## Galeria
 
 As oito capturas vêm de `specs/printscreen/` do app, convertidas para WebP
-(540×1200). São exibidas em molduras de celular e abrem a imagem completa em
-outra aba.
+(540×1200). São exibidas em molduras de celular e abrem em um lightbox
+centralizado; clique na imagem, no fundo, no `×` ou pressione Escape para
+fechar. O foco volta ao botão que abriu a imagem.
+
+## Temas e modos
+
+A seção **Temas** usa as capturas `home-xen|modern|ember|orchid-escuro|claro.webp`,
+também em 540×1200, para mostrar a Home real nas oito combinações. O padrão é
+Xen no modo escuro. Os botões de tema e modo usam `aria-pressed`; a imagem
+selecionada abre no mesmo lightbox da galeria. A legenda descreve a paleta de
+cada combinação e é anunciada por leitores de tela (`aria-live`).
 
 O topbar usa o icon atualizado do app (`icon.webp`), e o favicon/apple-touch
 vêm de `assets/images/favicon.png` e `icon.png`. Os arquivos de ícone usam

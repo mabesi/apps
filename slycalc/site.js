@@ -54,6 +54,106 @@
   window.addEventListener("resize", onScroll);
   onScroll();
 
+  /* ---------- theme showcase ---------- */
+
+  const themeShot = document.getElementById("theme-shot");
+  if (themeShot) {
+    const themeCaption = document.getElementById("theme-caption");
+    const themeNote = document.getElementById("theme-note");
+    const themeOpen = document.querySelector(".themes__open");
+    const themeButtons = Array.from(document.querySelectorAll(".theme-pick"));
+    const modeButtons = Array.from(document.querySelectorAll(".mode-pick"));
+    const modeNames = { escuro: "Escuro", claro: "Claro" };
+    const themes = {
+      xen: {
+        name: "Xen",
+        notes: {
+          escuro: "Atalhos hexagonais, obsidiana e veios âmbar.",
+          claro: "Marfim mineral, âmbar escurecido e contraste alto.",
+        },
+      },
+      modern: {
+        name: "Modern",
+        notes: {
+          escuro: "Grafite profundo, verde e relevo sutil nos botões.",
+          claro: "Superfícies claras, verde contido e teclado com relevo.",
+        },
+      },
+      ember: {
+        name: "Ember",
+        notes: {
+          escuro: "Brasa, cobre e operadores quentes sobre grafite.",
+          claro: "Areia quente, terracota e contraste alto.",
+        },
+      },
+      orchid: {
+        name: "Orchid",
+        notes: {
+          escuro: "Ametista, magenta e brilho violeta sobre fundo profundo.",
+          claro: "Lilás, magenta e superfícies lavanda.",
+        },
+      },
+    };
+
+    let selectedTheme = "xen";
+    let selectedMode = "escuro";
+
+    function renderTheme() {
+      const data = themes[selectedTheme];
+      const modeName = modeNames[selectedMode];
+      const note = data.notes[selectedMode];
+
+      themeShot.src = `img/home-${selectedTheme}-${selectedMode}.webp?v=1`;
+      themeShot.alt = `Home do Slycalc no tema ${data.name}, modo ${modeName.toLowerCase()}: ${note}`;
+      themeCaption.textContent = `${data.name} · ${modeName}`;
+      themeNote.textContent = note;
+      themeOpen.setAttribute(
+        "aria-label",
+        `Ampliar a Home do tema ${data.name} no modo ${modeName.toLowerCase()}`,
+      );
+
+      themeButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.theme === selectedTheme));
+      });
+      modeButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.mode === selectedMode));
+      });
+    }
+
+    themeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedTheme = button.dataset.theme;
+        renderTheme();
+      });
+    });
+
+    modeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedMode = button.dataset.mode;
+        renderTheme();
+      });
+    });
+
+    function preloadThemes() {
+      const connection = navigator.connection;
+      if (connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || ""))) {
+        return;
+      }
+      Object.keys(themes).forEach((theme) => {
+        Object.keys(modeNames).forEach((mode) => {
+          const image = new Image();
+          image.src = `img/home-${theme}-${mode}.webp?v=1`;
+        });
+      });
+    }
+
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(preloadThemes, { timeout: 2500 });
+    } else {
+      window.addEventListener("load", preloadThemes, { once: true });
+    }
+  }
+
   /* ---------- gallery lightbox ---------- */
 
   const lightbox = document.getElementById("lightbox");

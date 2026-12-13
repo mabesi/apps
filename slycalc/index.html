@@ -14,7 +14,7 @@
   <link rel="preload" href="fonts/bahianita-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/syne-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=4">
+  <link rel="stylesheet" href="site.css?v=5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Slycalc">
   <meta property="og:title" content="Slycalc — calculadora inteligente para o dia a dia">
@@ -63,6 +63,7 @@
         <a href="#ferramentas" data-nav="ferramentas">Ferramentas</a>
         <a href="#privacidade" data-nav="privacidade">Privacidade</a>
         <a href="#galeria" data-nav="galeria">Galeria</a>
+        <a href="#temas" data-nav="temas">Temas</a>
         <a href="#status" data-nav="status">Status</a>
       </nav>
 
@@ -350,10 +351,90 @@
       </div>
     </section>
 
-    <section class="section" id="status">
+    <section class="section section--panel" id="temas">
       <div class="shell">
         <header class="section__head">
           <span class="section__num">04</span>
+          <div>
+            <p class="kicker">Temas</p>
+            <h2>Quatro personalidades. Dois modos.</h2>
+            <p class="section__lede">Xen, Modern, Ember e Orchid mudam paleta, relevo e atmosfera sem tocar na lógica. Alterne o tema e o modo para ver a Home real em cada combinação — sem mockup.</p>
+          </div>
+        </header>
+
+        <div class="themes">
+          <div class="themes__controls">
+            <div class="themes__group" role="group" aria-labelledby="themes-label">
+              <p class="themes__label" id="themes-label">Tema</p>
+              <div class="theme-picks">
+                <button class="theme-pick" type="button" data-theme="xen" aria-pressed="true">
+                  <span class="theme-pick__swatches" aria-hidden="true">
+                    <i style="background:#F59E0B"></i><i style="background:#22D3EE"></i><i style="background:#A855F7"></i>
+                  </span>
+                  <span class="theme-pick__name">Xen</span>
+                  <span class="theme-pick__desc">Obsidiana e âmbar</span>
+                </button>
+
+                <button class="theme-pick" type="button" data-theme="modern" aria-pressed="false">
+                  <span class="theme-pick__swatches" aria-hidden="true">
+                    <i style="background:#0F766E"></i><i style="background:#22C55E"></i><i style="background:#7FE7E3"></i>
+                  </span>
+                  <span class="theme-pick__name">Modern</span>
+                  <span class="theme-pick__desc">Grafite e verde</span>
+                </button>
+
+                <button class="theme-pick" type="button" data-theme="ember" aria-pressed="false">
+                  <span class="theme-pick__swatches" aria-hidden="true">
+                    <i style="background:#FF8A5B"></i><i style="background:#FFC38A"></i><i style="background:#D97757"></i>
+                  </span>
+                  <span class="theme-pick__name">Ember</span>
+                  <span class="theme-pick__desc">Brasa e cobre</span>
+                </button>
+
+                <button class="theme-pick" type="button" data-theme="orchid" aria-pressed="false">
+                  <span class="theme-pick__swatches" aria-hidden="true">
+                    <i style="background:#FF8FD8"></i><i style="background:#C9B2FF"></i><i style="background:#7C5CFF"></i>
+                  </span>
+                  <span class="theme-pick__name">Orchid</span>
+                  <span class="theme-pick__desc">Ametista e magenta</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="themes__group" role="group" aria-labelledby="modes-label">
+              <p class="themes__label" id="modes-label">Modo</p>
+              <div class="mode-picks">
+                <button class="mode-pick" type="button" data-mode="escuro" aria-pressed="true">
+                  <span aria-hidden="true">◐</span> Escuro
+                </button>
+                <button class="mode-pick" type="button" data-mode="claro" aria-pressed="false">
+                  <span aria-hidden="true">☀</span> Claro
+                </button>
+              </div>
+            </div>
+
+            <p class="themes__hint">Cada tema também segue o modo do sistema no app. Aqui, a escolha é manual para você comparar as oito combinações.</p>
+          </div>
+
+          <figure class="themes__preview">
+            <button class="shot__open themes__open" type="button" aria-label="Ampliar a Home do tema Xen no modo escuro">
+              <span class="phone phone--preview">
+                <img id="theme-shot" src="img/home-xen-escuro.webp?v=1" alt="Home do Slycalc no tema Xen, modo escuro: atalhos hexagonais, obsidiana e veios âmbar" width="540" height="1200" loading="lazy" decoding="async">
+              </span>
+            </button>
+            <figcaption class="themes__caption" aria-live="polite" aria-atomic="true">
+              <strong id="theme-caption">Xen · Escuro</strong>
+              <span id="theme-note">Atalhos hexagonais, obsidiana e veios âmbar.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="status">
+      <div class="shell">
+        <header class="section__head">
+          <span class="section__num">05</span>
           <div>
             <p class="kicker">Status</p>
             <h2>Pronto para o dia a dia. Em evolução.</h2>
@@ -405,6 +486,7 @@
         <ul>
           <li><a href="#ferramentas">Ferramentas</a></li>
           <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#temas">Temas</a></li>
           <li><a href="#status">Status</a></li>
         </ul>
       </div>
@@ -440,7 +522,7 @@
     <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fechar imagem ampliada">×</button>
   </div>
 
-  <script src="site.js?v=4"></script>
+  <script src="site.js?v=5"></script>
 </body>
 
 </html>
