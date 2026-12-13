@@ -649,7 +649,7 @@
       },
       "image": "SLYCALC",
       "links": {
-        "github": null,
+        "github": "slycalc",
         "npm": null,
         "website": "slycalc",
         "playstore": null,
