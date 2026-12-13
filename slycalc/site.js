@@ -3,20 +3,36 @@
 
   const menu = document.querySelector(".menu");
   const nav = document.getElementById("nav");
+  const I18n = window.SlycalcI18n;
+
+  function tr(key) {
+    return I18n ? I18n.t(key) : key;
+  }
+
+  function syncMenuLabel() {
+    if (!menu || !nav) return;
+    const key = nav.classList.contains("is-open") ? "menu.close" : "menu.open";
+    menu.setAttribute("aria-label", tr(key));
+  }
 
   function closeMenu() {
     if (!menu || !nav) return;
     nav.classList.remove("is-open");
     menu.setAttribute("aria-expanded", "false");
+    syncMenuLabel();
   }
 
   if (menu && nav) {
     menu.addEventListener("click", () => {
       const open = nav.classList.toggle("is-open");
       menu.setAttribute("aria-expanded", String(open));
+      syncMenuLabel();
     });
 
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    nav.querySelectorAll(".lang-option").forEach((button) => {
+      button.addEventListener("click", closeMenu);
+    });
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
@@ -30,6 +46,8 @@
       if (window.innerWidth > 1080) closeMenu();
     });
   }
+
+  syncMenuLabel();
 
   const topbar = document.querySelector(".topbar");
   const links = Array.from(document.querySelectorAll(".nav a[data-nav]"));
@@ -63,53 +81,33 @@
     const themeOpen = document.querySelector(".themes__open");
     const themeButtons = Array.from(document.querySelectorAll(".theme-pick"));
     const modeButtons = Array.from(document.querySelectorAll(".mode-pick"));
-    const modeNames = { escuro: "Escuro", claro: "Claro" };
-    const themes = {
-      xen: {
-        name: "Xen",
-        notes: {
-          escuro: "Atalhos hexagonais, obsidiana e veios âmbar.",
-          claro: "Marfim mineral, âmbar escurecido e contraste alto.",
-        },
-      },
-      modern: {
-        name: "Modern",
-        notes: {
-          escuro: "Grafite profundo, verde e relevo sutil nos botões.",
-          claro: "Superfícies claras, verde contido e teclado com relevo.",
-        },
-      },
-      ember: {
-        name: "Ember",
-        notes: {
-          escuro: "Brasa, cobre e operadores quentes sobre grafite.",
-          claro: "Areia quente, terracota e contraste alto.",
-        },
-      },
-      orchid: {
-        name: "Orchid",
-        notes: {
-          escuro: "Ametista, magenta e brilho violeta sobre fundo profundo.",
-          claro: "Lilás, magenta e superfícies lavanda.",
-        },
-      },
-    };
+    const themeNames = { xen: "Xen", modern: "Modern", ember: "Ember", orchid: "Orchid" };
+    const modes = ["escuro", "claro"];
 
     let selectedTheme = "xen";
     let selectedMode = "escuro";
 
+    function modeName(mode) {
+      return tr(mode === "escuro" ? "mode.dark" : "mode.light");
+    }
+
     function renderTheme() {
-      const data = themes[selectedTheme];
-      const modeName = modeNames[selectedMode];
-      const note = data.notes[selectedMode];
+      const name = themeNames[selectedTheme];
+      const currentMode = modeName(selectedMode);
+      const note = tr(`theme.${selectedTheme}.${selectedMode}`);
 
       themeShot.src = `img/home-${selectedTheme}-${selectedMode}.webp?v=1`;
-      themeShot.alt = `Home do Slycalc no tema ${data.name}, modo ${modeName.toLowerCase()}: ${note}`;
-      themeCaption.textContent = `${data.name} · ${modeName}`;
+      themeShot.alt = tr("theme.alt")
+        .replace("{theme}", name)
+        .replace("{mode}", currentMode.toLowerCase())
+        .replace("{note}", note);
+      themeCaption.textContent = `${name} · ${currentMode}`;
       themeNote.textContent = note;
       themeOpen.setAttribute(
         "aria-label",
-        `Ampliar a Home do tema ${data.name} no modo ${modeName.toLowerCase()}`,
+        tr("theme.openAria")
+          .replace("{theme}", name)
+          .replace("{mode}", currentMode.toLowerCase()),
       );
 
       themeButtons.forEach((button) => {
@@ -134,13 +132,22 @@
       });
     });
 
+    renderTheme();
+
+    if (I18n) {
+      I18n.onChange(() => {
+        renderTheme();
+        syncMenuLabel();
+      });
+    }
+
     function preloadThemes() {
       const connection = navigator.connection;
       if (connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || ""))) {
         return;
       }
-      Object.keys(themes).forEach((theme) => {
-        Object.keys(modeNames).forEach((mode) => {
+      Object.keys(themeNames).forEach((theme) => {
+        modes.forEach((mode) => {
           const image = new Image();
           image.src = `img/home-${theme}-${mode}.webp?v=1`;
         });

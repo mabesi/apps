@@ -14,7 +14,7 @@
   <link rel="preload" href="fonts/bahianita-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/syne-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="site.css?v=7">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Slycalc">
   <meta property="og:title" content="Slycalc — calculadora inteligente para o dia a dia">
@@ -59,6 +59,12 @@
         <img class="brand__wordmark" src="img/logo.webp" alt="" width="150" height="52">
       </a>
 
+      <div class="langs" role="group" aria-label="Idioma / Language" data-i18n-skip>
+        <button class="lang-option" type="button" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
+        <button class="lang-option" type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        <button class="lang-option" type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      </div>
+
       <nav class="nav" id="nav" aria-label="Seções da página">
         <a href="#visao" data-nav="visao" class="is-active">Visão geral</a>
         <a href="#ferramentas" data-nav="ferramentas">Ferramentas</a>
@@ -66,6 +72,11 @@
         <a href="#galeria" data-nav="galeria">Galeria</a>
         <a href="#temas" data-nav="temas">Temas</a>
         <a href="#status" data-nav="status">Status</a>
+        <div class="nav__langs" role="group" aria-label="Idioma / Language" data-i18n-skip>
+          <button class="lang-option" type="button" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
+          <button class="lang-option" type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+          <button class="lang-option" type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+        </div>
       </nav>
 
       <div class="topbar__actions">
@@ -96,7 +107,7 @@
 
           <div class="hero__actions">
             <a class="btn btn--primary" href="#ferramentas">Conhecer as ferramentas <span aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost" href="privacy_policy.html">Política de privacidade</a>
+            <a class="btn btn--ghost" href="privacy_policy.html" data-privacy-link>Política de privacidade</a>
             <a class="btn btn--ghost" href="https://github.com/mabesi/slycalc" target="_blank" rel="noopener noreferrer">Código no GitHub <span aria-hidden="true">↗</span></a>
             <button class="btn btn--store" type="button" disabled>
               <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#34A853" d="M3.609 1.814L13.792 12 3.609 22.186a1.966 1.966 0 01-.071-1.493V3.307c-.007-.522.154-1.032.428-1.493z"/><path fill="#FBBC04" d="M3.609 22.186L13.792 12l4.393 4.393-13.637 7.88a1.966 1.966 0 01-.939-.087z"/><path fill="#EA4335" d="M18.185 16.393l3.91-2.256c.538-.311.905-.885.905-1.537 0-.652-.367-1.226-.905-1.537l-3.91-2.256L13.792 12l4.393 4.393z"/><path fill="#4285F4" d="M3.609 1.814l13.637 7.88-4.454 2.306L3.609 1.814z"/></svg></span>
@@ -261,7 +272,7 @@
               <li>Estatísticas locais de uso das ferramentas</li>
             </ul>
             <p class="privacy-small">Câmbio online só quando você toca em <strong>Buscar cotação</strong>. Anúncio recompensado só na tela de doação, quando ativo — nunca durante um cálculo.</p>
-            <a class="textlink" href="privacy_policy.html">Ler a política completa <span aria-hidden="true">→</span></a>
+            <a class="textlink" href="privacy_policy.html" data-privacy-link>Ler a política completa <span aria-hidden="true">→</span></a>
           </aside>
         </div>
       </div>
@@ -425,7 +436,7 @@
                 <img id="theme-shot" src="img/home-xen-escuro.webp?v=1" alt="Home do Slycalc no tema Xen, modo escuro: atalhos hexagonais, obsidiana e veios âmbar" width="540" height="1200" loading="lazy" decoding="async">
               </span>
             </button>
-            <figcaption class="themes__caption" aria-live="polite" aria-atomic="true">
+            <figcaption class="themes__caption" aria-live="polite" aria-atomic="true" data-i18n-skip>
               <strong id="theme-caption">Xen · Escuro</strong>
               <span id="theme-note">Atalhos hexagonais, obsidiana e veios âmbar.</span>
             </figcaption>
@@ -470,7 +481,7 @@
           <p>Slycalc resolve as que importam — no aparelho, sem interrupções e sem transformar uma conta em projeto.</p>
         </div>
         <div class="cta__actions">
-          <a class="btn btn--primary" href="privacy_policy.html">Política de privacidade <span aria-hidden="true">→</span></a>
+          <a class="btn btn--primary" href="privacy_policy.html" data-privacy-link>Política de privacidade <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="https://github.com/mabesi/slycalc" target="_blank" rel="noopener noreferrer">Ver no GitHub <span aria-hidden="true">↗</span></a>
           <a class="btn btn--ghost" href="https://apps.mabesi.dev/donate" target="_blank" rel="noopener noreferrer">Apoiar o projeto <span aria-hidden="true">↗</span></a>
         </div>
@@ -497,7 +508,7 @@
       <div class="foot__col">
         <h3>Privacidade</h3>
         <ul>
-          <li><a href="privacy_policy.html">Política de privacidade</a></li>
+          <li><a href="privacy_policy.html" data-privacy-link>Política de privacidade</a></li>
           <li><a href="https://apps.mabesi.dev/donate" target="_blank" rel="noopener noreferrer">Apoiar o projeto ↗</a></li>
           <li><a href="mailto:pliniomabesi@gmail.com">Contato</a></li>
         </ul>
@@ -527,7 +538,8 @@
     <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fechar imagem ampliada">×</button>
   </div>
 
-  <script src="site.js?v=5"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="site.js?v=6"></script>
 </body>
 
 </html>
