@@ -53,4 +53,76 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
+
+  /* ---------- gallery lightbox ---------- */
+
+  const lightbox = document.getElementById("lightbox");
+  if (lightbox) {
+    const lightboxImg = lightbox.querySelector(".lightbox__img");
+    const lightboxCaption = lightbox.querySelector(".lightbox__caption");
+    const closeButton = lightbox.querySelector(".lightbox__close");
+    const triggers = Array.from(document.querySelectorAll(".shot__open"));
+    const pageRegions = Array.from(document.querySelectorAll(".topbar, main, .foot"));
+    let lastFocus = null;
+
+    function openLightbox(trigger) {
+      const source = trigger.querySelector("img");
+      if (!source || !lightboxImg) return;
+      const figure = trigger.closest("figure");
+      const caption = figure ? figure.querySelector("figcaption") : null;
+      const captionParts = caption
+        ? Array.from(caption.children)
+            .map((child) => child.textContent.trim())
+            .filter(Boolean)
+        : [];
+
+      lastFocus = trigger;
+      lightboxImg.src = source.currentSrc || source.src;
+      lightboxImg.alt = source.alt || "";
+      lightboxCaption.textContent = captionParts.length
+        ? captionParts.join(" · ")
+        : caption
+          ? caption.textContent.replace(/\s+/g, " ").trim()
+          : "";
+
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      pageRegions.forEach((region) => {
+        region.inert = true;
+      });
+      closeButton.focus();
+    }
+
+    function closeLightbox() {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+      pageRegions.forEach((region) => {
+        region.inert = false;
+      });
+      if (lastFocus) lastFocus.focus();
+    }
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => openLightbox(trigger));
+    });
+
+    lightbox.querySelectorAll("[data-lightbox-close]").forEach((element) => {
+      element.addEventListener("click", closeLightbox);
+    });
+
+    lightboxImg.addEventListener("click", closeLightbox);
+
+    document.addEventListener("keydown", (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+      }
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeButton.focus();
+      }
+    });
+  }
 })();
