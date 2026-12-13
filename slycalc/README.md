@@ -8,8 +8,9 @@ A política de privacidade fica na raiz da página, em
 
 ```
 slycalc/
-├── index.html              # landing em português
+├── index.html              # landing com i18n PT/EN/ES
 ├── privacy_policy.html     # política em PT/EN/ES, com seletor de idioma
+├── i18n.js                 # dicionário PT/EN/ES e reconhecimento de ?lang=
 ├── site.css                # tema Xen: obsidiana, âmbar, neon, facetas
 ├── site.js                 # menu mobile, scrollspy, temas e lightbox
 ├── fonts/                  # Bahianita, Space Grotesk, Syne Mono, Audiowide
@@ -41,6 +42,18 @@ Space Grotesk (corpo), Syne Mono (números e rótulos) e Audiowide (tags).
 As fontes são self-hosted (OFL) em `fonts/`; não há requisição ao Google Fonts
 em runtime.
 
+## Idiomas
+
+A landing e a política têm versões em português, inglês e espanhol. O seletor
+PT/EN/ES fica no topbar no desktop e no menu mobile; a escolha é salva em
+`localStorage` (`mabesi-lang`) e a URL recebe `?lang=pt|en|es`. Ao abrir a
+página com `?lang=en` (ou `en-US`), o idioma é aplicado no primeiro carregamento
+e os links da política passam a apontar para `privacy_policy.html#en`.
+
+A política também reconhece `?lang=` diretamente e o link de volta preserva o
+idioma. Textos, `alt`, `aria-label`, título, descrição, Open Graph, Twitter e
+JSON-LD são atualizados junto com o conteúdo.
+
 ## Galeria
 
 As oito capturas vêm de `specs/printscreen/` do app, convertidas para WebP
@@ -65,7 +78,11 @@ vêm de `assets/images/favicon.png` e `icon.png`. Os arquivos de ícone usam
 `privacy_policy.html` contém as versões em português, inglês e espanhol no
 mesmo arquivo. O seletor PT/EN/ES alterna a seção visível, atualiza
 `document.documentElement.lang`, o título e o link de volta. A URL aceita
-`#pt`, `#en` e `#es`.
+`?lang=pt`, `?lang=en`, `?lang=es` ou os hashes `#pt`, `#en` e `#es`.
+
+A versão 1.1 (13/12/2026) usa o contato **Mabesi Apps**
+(`mabesiapps@gmail.com`) e descreve o backup JSON com categorias e checksum
+SHA-256, além das exportações em CSV, TXT e PDF.
 
 O app aponta para `https://apps.mabesi.dev/slycalc/privacy_policy.html` em
 Configurações.

@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Política de Privacidade — Slycalc</title>
-  <meta name="description" content="Política de privacidade do Slycalc: cálculo e histórico locais, sem conta, sem backend próprio, câmbio e anúncios opcionais.">
-  <meta name="author" content="Plínio Mabesi">
+  <meta name="description" content="Política de privacidade do Slycalc: cálculo, histórico, backup e exportações locais; sem conta, sem backend próprio, câmbio e anúncios opcionais.">
+  <meta name="author" content="Mabesi Apps">
   <meta name="theme-color" content="#060810">
   <link rel="canonical" href="https://apps.mabesi.dev/slycalc/privacy_policy.html">
   <link rel="icon" type="image/png" href="img/favicon.png?v=2">
@@ -14,7 +14,7 @@
   <link rel="preload" href="fonts/bahianita-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/syne-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="site.css?v=7">
 </head>
 
 <body>
@@ -44,17 +44,18 @@
 
       <article class="legal-lang" data-legal-section="pt" lang="pt-BR">
         <h1>Política de Privacidade</h1>
-        <p class="legal-meta">Versão 1.0 · Vigente em 12 de dezembro de 2026</p>
+        <p class="legal-meta">Versão 1.1 · Vigente em 13 de dezembro de 2026</p>
         <p class="legal-summary"><strong>Resumo.</strong> O Slycalc calcula no aparelho. Não há conta, backend próprio, telemetria de uso nem venda de dados. Histórico e preferências ficam no dispositivo. Câmbio online e anúncio recompensado são opcionais e explícitos. Doações acontecem em página externa.</p>
 
         <h2>1. Quem somos</h2>
-        <p>O Slycalc é um aplicativo independente desenvolvido por Plínio Mabesi. Para fins da Lei Geral de Proteção de Dados (LGPD), o controlador é Plínio Mabesi, contatável em <a href="mailto:pliniomabesi@gmail.com">pliniomabesi@gmail.com</a>. Esta política cobre o aplicativo Slycalc para Android e iOS e este site.</p>
+        <p>O Slycalc é um aplicativo independente desenvolvido por Mabesi Apps. Para fins da Lei Geral de Proteção de Dados (LGPD), o controlador é Mabesi Apps, contatável em <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a>. Esta política cobre o aplicativo Slycalc para Android e iOS e este site.</p>
 
         <h2>2. Resumo</h2>
         <ul>
           <li>O cálculo, o histórico e as preferências ficam no aparelho.</li>
           <li>Não há cadastro, login, backend próprio, telemetria de uso ou venda de dados.</li>
           <li>A internet é opcional; câmbio e anúncio recompensado só funcionam sob ação explícita.</li>
+          <li>Backup JSON e exportações em CSV, TXT e PDF são gerados no aparelho e compartilhados apenas por você.</li>
           <li>Você pode apagar o histórico e desinstalar o app para remover os dados locais.</li>
         </ul>
 
@@ -65,7 +66,7 @@
           <li><strong>Preferências:</strong> tema, idioma, moeda, formato e ajustes do aplicativo.</li>
           <li><strong>Estatísticas locais:</strong> frequência de uso das ferramentas, para sugestões e ordenação.</li>
           <li><strong>Caches:</strong> última cotação de câmbio por 12 horas e configuração pública de anúncios.</li>
-          <li><strong>Exportações temporárias:</strong> arquivo CSV gerado no cache quando você compartilha o histórico.</li>
+          <li><strong>Exportações e backups temporários:</strong> arquivos CSV, TXT, PDF ou JSON gerados no cache quando você compartilha o histórico ou cria um backup.</li>
         </ul>
         <p>Esses dados ficam em SQLite e AsyncStorage no dispositivo. Eles não são enviados a um servidor do Slycalc.</p>
 
@@ -87,10 +88,10 @@
         <p>Internet (opcional), vibração e notificações (opcional). O app não solicita contatos, localização precisa, câmera, microfone ou fotos.</p>
 
         <h2>8. Retenção e controle</h2>
-        <p>Os dados locais permanecem até você apagar o histórico, limpar os dados do app ou desinstalar. O histórico tem teto padrão de 2.000 itens não favoritados, configurável, e pode ser exportado em CSV. O backup JSON completo está em desenvolvimento. O cache de câmbio expira em 12 horas. Dados do SDK de anúncios seguem a retenção do Google.</p>
+        <p>Os dados locais permanecem até você apagar o histórico, limpar os dados do app ou desinstalar. O histórico tem teto padrão de 2.000 itens não favoritados, configurável, e pode ser exportado em CSV, TXT ou PDF. O backup JSON permite escolher categorias (histórico, favoritos e preferências), inclui checksum SHA-256 e pode ser importado por mesclar ou substituir. O cache de câmbio expira em 12 horas. Dados do SDK de anúncios seguem a retenção do Google.</p>
 
         <h2>9. Segurança</h2>
-        <p>Os dados ficam no armazenamento local do aparelho. O app não usa criptografia proprietária adicional; proteja o acesso ao dispositivo. Nenhum sistema é 100% seguro.</p>
+        <p>Os dados ficam no armazenamento local do aparelho. O app não usa criptografia proprietária adicional; proteja o acesso ao dispositivo. A importação de backup é limitada em tamanho e profundidade, e o CSV neutraliza fórmulas. Nenhum sistema é 100% seguro.</p>
 
         <h2>10. Compartilhamento e transferência internacional</h2>
         <p>Não vendemos dados. Compartilhamos apenas com os provedores necessários: Google (anúncios, quando ativados), provedores de câmbio e hospedagem, além de obrigações legais. Esses provedores podem processar dados fora do Brasil. Ao usar os recursos opcionais, você reconhece essa transferência; o tratamento segue as bases legais da LGPD.</p>
@@ -105,7 +106,7 @@
         <p>Podemos atualizar esta política para refletir mudanças no app ou na lei. A versão e a data no topo serão atualizadas; mudanças materiais serão comunicadas no app ou neste site.</p>
 
         <h2>14. Contato</h2>
-        <p>Plínio Mabesi · <a href="mailto:pliniomabesi@gmail.com">pliniomabesi@gmail.com</a> · <a href="https://apps.mabesi.dev/slycalc/">apps.mabesi.dev/slycalc</a></p>
+        <p>Mabesi Apps · <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a> · <a href="https://apps.mabesi.dev/slycalc/">apps.mabesi.dev/slycalc</a></p>
 
         <h2>15. Site</h2>
         <p>Este site é estático e não usa cookies de análise. O GitHub Pages pode registrar IP e user agent para entregar a página, conforme a política do GitHub.</p>
@@ -115,17 +116,18 @@
 
       <article class="legal-lang" data-legal-section="en" lang="en">
         <h1>Privacy Policy</h1>
-        <p class="legal-meta">Version 1.0 · Effective December 12, 2026</p>
+        <p class="legal-meta">Version 1.1 · Effective December 13, 2026</p>
         <p class="legal-summary"><strong>Summary.</strong> Slycalc calculates on your device. There is no account, no proprietary backend, no usage telemetry, and no data selling. History and preferences stay on the device. Online exchange rates and rewarded ads are optional and explicit. Donations happen on an external page.</p>
 
         <h2>1. Who we are</h2>
-        <p>Slycalc is an independent app developed by Plínio Mabesi. For the purposes of the Brazilian General Data Protection Law (LGPD), the controller is Plínio Mabesi, reachable at <a href="mailto:pliniomabesi@gmail.com">pliniomabesi@gmail.com</a>. This policy covers the Slycalc app for Android and iOS and this website.</p>
+        <p>Slycalc is an independent app developed by Mabesi Apps. For the purposes of the Brazilian General Data Protection Law (LGPD), the controller is Mabesi Apps, reachable at <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a>. This policy covers the Slycalc app for Android and iOS and this website.</p>
 
         <h2>2. Summary</h2>
         <ul>
           <li>Calculations, history, and preferences stay on the device.</li>
           <li>There is no sign-up, login, proprietary backend, usage telemetry, or data selling.</li>
           <li>Internet is optional; exchange rates and rewarded ads only work after an explicit action.</li>
+          <li>JSON backups and CSV, TXT, and PDF exports are generated on the device and shared only by you.</li>
           <li>You can clear the history and uninstall the app to remove local data.</li>
         </ul>
 
@@ -136,7 +138,7 @@
           <li><strong>Preferences:</strong> theme, language, currency, format, and app settings.</li>
           <li><strong>Local statistics:</strong> tool usage frequency for suggestions and ordering.</li>
           <li><strong>Caches:</strong> the last exchange rate for 12 hours and the public ads configuration.</li>
-          <li><strong>Temporary exports:</strong> a CSV file created in cache when you share the history.</li>
+          <li><strong>Temporary exports and backups:</strong> CSV, TXT, PDF, or JSON files created in cache when you share the history or create a backup.</li>
         </ul>
         <p>This data lives in SQLite and AsyncStorage on the device. It is not sent to a Slycalc server.</p>
 
@@ -158,10 +160,10 @@
         <p>Internet (optional), vibration, and notifications (optional). The app does not request contacts, precise location, camera, microphone, or photos.</p>
 
         <h2>8. Retention and control</h2>
-        <p>Local data remains until you clear the history, clear the app data, or uninstall. History has a default cap of 2,000 non-favorited items, configurable, and can be exported as CSV. Full JSON backup is in development. The exchange cache expires after 12 hours. Ad SDK data follows Google's retention.</p>
+        <p>Local data remains until you clear the history, clear the app data, or uninstall. History has a default cap of 2,000 non-favorited items, configurable, and can be exported as CSV, TXT, or PDF. JSON backup lets you choose categories (history, favorites, and preferences), includes a SHA-256 checksum, and can be imported by merging or replacing. The exchange cache expires after 12 hours. Ad SDK data follows Google's retention.</p>
 
         <h2>9. Security</h2>
-        <p>Data lives in local device storage. The app does not add proprietary encryption; protect access to your device. No system is 100% secure.</p>
+        <p>Data lives in local device storage. The app does not add proprietary encryption; protect access to your device. Backup import is limited in size and depth, and CSV neutralizes formulas. No system is 100% secure.</p>
 
         <h2>10. Sharing and international transfers</h2>
         <p>We do not sell data. We share only with the necessary providers: Google (ads, when enabled), exchange-rate and hosting providers, and legal obligations. These providers may process data outside Brazil. By using the optional features, you acknowledge that transfer; processing follows LGPD legal bases.</p>
@@ -176,7 +178,7 @@
         <p>We may update this policy to reflect app or legal changes. The version and date at the top will be updated; material changes will be communicated in the app or on this site.</p>
 
         <h2>14. Contact</h2>
-        <p>Plínio Mabesi · <a href="mailto:pliniomabesi@gmail.com">pliniomabesi@gmail.com</a> · <a href="https://apps.mabesi.dev/slycalc/">apps.mabesi.dev/slycalc</a></p>
+        <p>Mabesi Apps · <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a> · <a href="https://apps.mabesi.dev/slycalc/">apps.mabesi.dev/slycalc</a></p>
 
         <h2>15. Website</h2>
         <p>This site is static and does not use analytics cookies. GitHub Pages may log IP and user agent to deliver the page, under GitHub's policy.</p>
@@ -186,17 +188,18 @@
 
       <article class="legal-lang" data-legal-section="es" lang="es">
         <h1>Política de Privacidad</h1>
-        <p class="legal-meta">Versión 1.0 · Vigente el 12 de diciembre de 2026</p>
+        <p class="legal-meta">Versión 1.1 · Vigente el 13 de diciembre de 2026</p>
         <p class="legal-summary"><strong>Resumen.</strong> Slycalc calcula en el dispositivo. No hay cuenta, backend propio, telemetría de uso ni venta de datos. El historial y las preferencias quedan en el dispositivo. El cambio online y los anuncios recompensados son opcionales y explícitos. Las donaciones ocurren en una página externa.</p>
 
         <h2>1. Quiénes somos</h2>
-        <p>Slycalc es una aplicación independiente desarrollada por Plínio Mabesi. A los efectos de la Ley General de Protección de Datos de Brasil (LGPD), el responsable es Plínio Mabesi, contactable en <a href="mailto:pliniomabesi@gmail.com">pliniomabesi@gmail.com</a>. Esta política cubre la aplicación Slycalc para Android e iOS y este sitio.</p>
+        <p>Slycalc es una aplicación independiente desarrollada por Mabesi Apps. A los efectos de la Ley General de Protección de Datos de Brasil (LGPD), el responsable es Mabesi Apps, contactable en <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a>. Esta política cubre la aplicación Slycalc para Android e iOS y este sitio.</p>
 
         <h2>2. Resumen</h2>
         <ul>
           <li>El cálculo, el historial y las preferencias quedan en el dispositivo.</li>
           <li>No hay registro, inicio de sesión, backend propio, telemetría de uso ni venta de datos.</li>
           <li>Internet es opcional; el cambio y los anuncios recompensados solo funcionan tras una acción explícita.</li>
+          <li>Las copias JSON y las exportaciones en CSV, TXT y PDF se generan en el dispositivo y solo las compartes tú.</li>
           <li>Puedes borrar el historial y desinstalar la app para eliminar los datos locales.</li>
         </ul>
 
@@ -207,7 +210,7 @@
           <li><strong>Preferencias:</strong> tema, idioma, moneda, formato y ajustes de la app.</li>
           <li><strong>Estadísticas locales:</strong> frecuencia de uso de las herramientas para sugerencias y orden.</li>
           <li><strong>Cachés:</strong> última cotización de cambio durante 12 horas y configuración pública de anuncios.</li>
-          <li><strong>Exportaciones temporales:</strong> archivo CSV creado en caché al compartir el historial.</li>
+          <li><strong>Exportaciones y copias temporales:</strong> archivos CSV, TXT, PDF o JSON creados en caché al compartir el historial o crear una copia.</li>
         </ul>
         <p>Estos datos viven en SQLite y AsyncStorage en el dispositivo. No se envían a un servidor de Slycalc.</p>
 
@@ -229,10 +232,10 @@
         <p>Internet (opcional), vibración y notificaciones (opcional). La app no solicita contactos, ubicación precisa, cámara, micrófono ni fotos.</p>
 
         <h2>8. Conservación y control</h2>
-        <p>Los datos locales permanecen hasta que borres el historial, limpies los datos de la app o desinstales. El historial tiene un límite estándar de 2.000 elementos no favoritos, configurable, y puede exportarse en CSV. La copia JSON completa está en desarrollo. La caché de cambio caduca a las 12 horas. Los datos del SDK de anuncios siguen la retención de Google.</p>
+        <p>Los datos locales permanecen hasta que borres el historial, limpies los datos de la app o desinstales. El historial tiene un límite estándar de 2.000 elementos no favoritos, configurable, y puede exportarse en CSV, TXT o PDF. La copia JSON permite elegir categorías (historial, favoritos y preferencias), incluye checksum SHA-256 y puede importarse combinando o reemplazando. La caché de cambio caduca a las 12 horas. Los datos del SDK de anuncios siguen la retención de Google.</p>
 
         <h2>9. Seguridad</h2>
-        <p>Los datos están en el almacenamiento local del dispositivo. La app no añade cifrado propietario; protege el acceso a tu dispositivo. Ningún sistema es 100% seguro.</p>
+        <p>Los datos están en el almacenamiento local del dispositivo. La app no añade cifrado propietario; protege el acceso a tu dispositivo. La importación de copias está limitada en tamaño y profundidad, y el CSV neutraliza fórmulas. Ningún sistema es 100% seguro.</p>
 
         <h2>10. Compartición y transferencias internacionales</h2>
         <p>No vendemos datos. Compartimos solo con los proveedores necesarios: Google (anuncios, cuando están activos), proveedores de cambio y alojamiento, y obligaciones legales. Estos proveedores pueden procesar datos fuera de Brasil. Al usar las funciones opcionales, reconoces esa transferencia; el tratamiento sigue las bases legales de la LGPD.</p>
@@ -247,7 +250,7 @@
         <p>Podemos actualizar esta política para reflejar cambios en la app o en la ley. La versión y la fecha de arriba se actualizarán; los cambios materiales se comunicarán en la app o en este sitio.</p>
 
         <h2>14. Contacto</h2>
-        <p>Plínio Mabesi · <a href="mailto:pliniomabesi@gmail.com">pliniomabesi@gmail.com</a> · <a href="https://apps.mabesi.dev/slycalc/">apps.mabesi.dev/slycalc</a></p>
+        <p>Mabesi Apps · <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a> · <a href="https://apps.mabesi.dev/slycalc/">apps.mabesi.dev/slycalc</a></p>
 
         <h2>15. Sitio web</h2>
         <p>Este sitio es estático y no usa cookies de análisis. GitHub Pages puede registrar IP y user agent para entregar la página, según la política de GitHub.</p>
@@ -259,8 +262,8 @@
   </main>
 
   <footer class="legal-foot">
-    <span>© 2026 Plínio Mabesi · Slycalc</span>
-    <span><a href="./">apps.mabesi.dev/slycalc</a> · <a href="mailto:pliniomabesi@gmail.com">pliniomabesi@gmail.com</a></span>
+    <span>© 2026 Mabesi Apps · Slycalc</span>
+    <span><a href="./">apps.mabesi.dev/slycalc</a> · <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a></span>
   </footer>
 
   <script>
@@ -273,9 +276,9 @@
         es: 'Política de Privacidad — Slycalc'
       };
       const descriptions = {
-        pt: 'Política de privacidade do Slycalc: cálculo e histórico locais, sem conta, sem backend próprio, câmbio e anúncios opcionais.',
-        en: 'Slycalc privacy policy: local calculations and history, no account, no proprietary backend, optional exchange rates and ads.',
-        es: 'Política de privacidad de Slycalc: cálculo e historial locales, sin cuenta, sin backend propio, cambio y anuncios opcionales.'
+        pt: 'Política de privacidade do Slycalc: cálculo, histórico, backup e exportações locais, sem conta, sem backend próprio, câmbio e anúncios opcionais.',
+        en: 'Slycalc privacy policy: local calculations, history, backups, and exports; no account, no proprietary backend, optional exchange rates and ads.',
+        es: 'Política de privacidad de Slycalc: cálculo, historial, copias y exportaciones locales; sin cuenta, sin backend propio, cambio y anuncios opcionales.'
       };
       const backLabels = {
         pt: 'Voltar ao Slycalc',
@@ -284,6 +287,7 @@
       };
       const langs = { pt: 'pt-BR', en: 'en', es: 'es' };
       const back = document.getElementById('legal-back-label');
+      const backLink = document.querySelector('.legal-back');
       const meta = document.querySelector('meta[name="description"]');
 
       function show(lang, updateHash) {
@@ -298,11 +302,23 @@
         document.title = titles[lang];
         if (meta) meta.setAttribute('content', descriptions[lang]);
         if (back) back.textContent = backLabels[lang];
+        if (backLink) backLink.href = './?lang=' + lang;
         if (updateHash) history.replaceState(null, '', '#' + lang);
       }
 
       const fromHash = location.hash.replace('#', '');
-      show(['pt', 'en', 'es'].includes(fromHash) ? fromHash : 'pt', false);
+      let fromQuery = null;
+      try {
+        fromQuery = new URLSearchParams(location.search).get('lang');
+      } catch (error) {
+        fromQuery = null;
+      }
+      const initial = ['pt', 'en', 'es'].includes(fromHash)
+        ? fromHash
+        : ['pt', 'en', 'es'].includes(fromQuery)
+          ? fromQuery
+          : 'pt';
+      show(initial, false);
 
       buttons.forEach((button) => {
         button.addEventListener('click', () => show(button.dataset.legalLang, true));
