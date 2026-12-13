@@ -145,7 +145,7 @@ button {
   padding: 10px 14px;
   background: var(--amber);
   color: var(--on-amber);
-  font: 500 11px/1 var(--mono);
+  font: 500 12px/1 var(--mono);
   transition: top 0.2s;
 }
 
@@ -186,10 +186,18 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.brand img {
+.brand__mark {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.4));
+}
+
+.brand__wordmark {
   width: 150px;
   height: auto;
   filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.18));
@@ -253,7 +261,7 @@ button {
 .btn--small {
   min-height: 38px;
   padding: 0 14px;
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-family: var(--mono);
@@ -376,7 +384,7 @@ button {
   align-items: center;
   gap: 9px;
   margin: 0 0 18px;
-  font: 400 11px/1.4 var(--mono);
+  font: 400 12px/1.4 var(--mono);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -425,7 +433,7 @@ h1 .accent {
   padding: 7px 10px;
   border: 1px solid var(--line);
   background: rgba(14, 19, 34, 0.62);
-  font: 400 10.5px/1 var(--mono);
+  font: 400 11.5px/1 var(--mono);
   letter-spacing: 0.04em;
   color: var(--dim);
 }
@@ -449,7 +457,7 @@ h1 .accent {
 
 .hero__note {
   margin: 0;
-  font: 400 11px/1.5 var(--mono);
+  font: 400 12px/1.5 var(--mono);
   color: var(--dim);
 }
 
@@ -510,7 +518,7 @@ h1 .accent {
   padding: 8px 10px;
   border: 1px solid var(--line);
   background: rgba(6, 8, 16, 0.82);
-  font: 400 9.5px/1 var(--mono);
+  font: 400 11px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text);
@@ -568,7 +576,7 @@ h1 .accent {
 }
 
 .proof span {
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.4;
   color: var(--dim);
 }
@@ -597,14 +605,14 @@ h1 .accent {
 
 .section__num {
   padding-top: 8px;
-  font: 400 11px/1 var(--mono);
+  font: 400 12px/1 var(--mono);
   letter-spacing: 0.12em;
   color: var(--amber);
 }
 
 .kicker {
   margin: 0 0 12px;
-  font: 400 10px/1.4 var(--mono);
+  font: 400 11.5px/1.4 var(--mono);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -674,7 +682,7 @@ h2 {
   clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
   background: rgba(245, 158, 11, 0.12);
   box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.55);
-  font: 400 12px/1 var(--mono);
+  font: 400 12.5px/1 var(--mono);
   color: var(--amber-bright);
 }
 
@@ -686,7 +694,7 @@ h2 {
 
 .tool__tag {
   font-family: var(--alt);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--amber);
@@ -707,7 +715,7 @@ h2 {
 .tool p {
   min-height: 48px;
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--dim);
 }
@@ -716,7 +724,7 @@ h2 {
   margin: 22px 0 0;
   padding-left: 14px;
   border-left: 2px solid var(--cyan);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.6;
   color: var(--dim);
 }
@@ -744,7 +752,7 @@ h2 {
 }
 
 .principle__num {
-  font: 400 10px/1 var(--mono);
+  font: 400 11px/1 var(--mono);
   color: var(--amber);
 }
 
@@ -756,7 +764,7 @@ h2 {
 
 .principle p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--dim);
 }
@@ -784,7 +792,7 @@ h2 {
 .privacy-list li {
   position: relative;
   padding-left: 16px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--text);
 }
@@ -803,7 +811,7 @@ h2 {
 
 .privacy-small {
   margin: 0 0 16px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.6;
   color: var(--dim);
 }
@@ -819,7 +827,7 @@ h2 {
   gap: 7px;
   padding-bottom: 2px;
   border-bottom: 1px solid rgba(245, 158, 11, 0.5);
-  font: 400 11.5px/1.4 var(--mono);
+  font: 400 12.5px/1.4 var(--mono);
   color: var(--amber-bright);
   transition: color 0.2s, border-color 0.2s;
 }
@@ -874,13 +882,13 @@ h2 {
 }
 
 .shot figcaption strong {
-  font: 400 11px/1.3 var(--mono);
+  font: 400 12px/1.3 var(--mono);
   color: var(--amber-bright);
   letter-spacing: 0.04em;
 }
 
 .shot figcaption span {
-  font-size: 10.5px;
+  font-size: 11.5px;
   line-height: 1.4;
   color: var(--dim);
 }
@@ -913,7 +921,7 @@ h2 {
   display: block;
   margin-bottom: 8px;
   font-family: var(--alt);
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -929,7 +937,7 @@ h2 {
 
 .status-card p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--dim);
 }
@@ -1011,20 +1019,20 @@ h2 {
 .foot__brand p {
   max-width: 34ch;
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--dim);
 }
 
 .foot__note {
   margin-top: 10px !important;
-  font: 400 10px/1.5 var(--mono) !important;
+  font: 400 11px/1.5 var(--mono) !important;
   color: var(--dim) !important;
 }
 
 .foot__col h3 {
   margin: 0 0 12px;
-  font: 400 9.5px/1 var(--mono);
+  font: 400 11px/1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--amber);
@@ -1041,7 +1049,7 @@ h2 {
 
 .foot__col a,
 .foot__col span {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--dim);
 }
 
@@ -1056,7 +1064,7 @@ h2 {
   margin-top: 40px;
   padding-top: 16px;
   border-top: 1px solid var(--line-soft);
-  font: 400 10px/1.5 var(--mono);
+  font: 400 11px/1.5 var(--mono);
   color: var(--dim);
 }
 
@@ -1078,7 +1086,7 @@ h2 {
 }
 
 .legal-back {
-  font: 400 11px/1 var(--mono);
+  font: 400 12px/1 var(--mono);
   color: var(--dim);
 }
 
@@ -1098,7 +1106,7 @@ h2 {
   border: 0;
   background: transparent;
   color: var(--dim);
-  font: 400 10.5px/1 var(--mono);
+  font: 400 11.5px/1 var(--mono);
   letter-spacing: 0.06em;
   padding: 7px 8px;
   cursor: pointer;
@@ -1137,7 +1145,7 @@ h2 {
 
 .legal-meta {
   margin: 0 0 26px;
-  font: 400 10.5px/1.6 var(--mono);
+  font: 400 11.5px/1.6 var(--mono);
   color: var(--dim);
 }
 
@@ -1147,7 +1155,7 @@ h2 {
   border-left: 2px solid var(--amber);
   background: rgba(245, 158, 11, 0.08);
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -1166,7 +1174,7 @@ h2 {
 
 .legal-lang h3 {
   margin: 24px 0 6px;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--amber-bright);
   letter-spacing: 0.01em;
@@ -1174,7 +1182,7 @@ h2 {
 
 .legal-lang p,
 .legal-lang li {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--dim);
 }
@@ -1211,7 +1219,7 @@ h2 {
   margin-top: 26px;
   padding-top: 16px;
   border-top: 1px solid var(--line-soft);
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.6;
   color: var(--dim);
 }
@@ -1223,7 +1231,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font: 400 10.5px/1.5 var(--mono);
+  font: 400 11.5px/1.5 var(--mono);
   color: var(--dim);
 }
 
@@ -1412,7 +1420,12 @@ h2 {
     padding-right: 20px;
   }
 
-  .brand img {
+  .brand__mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand__wordmark {
     width: 122px;
   }
 
@@ -1483,7 +1496,7 @@ h2 {
   }
 
   .shot figcaption span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .privacy-card {
@@ -1534,7 +1547,12 @@ h2 {
 }
 
 @media (max-width: 380px) {
-  .brand img {
+  .brand__mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand__wordmark {
     width: 108px;
   }
 

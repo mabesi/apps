@@ -15,6 +15,8 @@ slycalc/
 ├── fonts/                  # Bahianita, Space Grotesk, Syne Mono, Audiowide
 └── img/
     ├── logo.webp
+    ├── icon.webp
+    ├── icon-180.png
     ├── fundo.webp
     ├── favicon.png
     ├── og.png
@@ -43,6 +45,10 @@ em runtime.
 As oito capturas vêm de `specs/printscreen/` do app, convertidas para WebP
 (540×1200). São exibidas em molduras de celular e abrem a imagem completa em
 outra aba.
+
+O topbar usa o icon atualizado do app (`icon.webp`), e o favicon/apple-touch
+vêm de `assets/images/favicon.png` e `icon.png`. Os arquivos de ícone usam
+`?v=2` para furar o cache do navegador.
 
 ## Privacidade
 
