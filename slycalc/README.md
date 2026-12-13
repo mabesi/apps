@@ -46,12 +46,13 @@ em runtime.
 
 A landing e a política têm versões em português, inglês e espanhol. O seletor
 PT/EN/ES fica no topbar no desktop e no menu mobile; a escolha é salva em
-`localStorage` (`mabesi-lang`) e a URL recebe `?lang=pt|en|es`. Ao abrir a
-página com `?lang=en` (ou `en-US`), o idioma é aplicado no primeiro carregamento
-e os links da política passam a apontar para `privacy_policy.html#en`.
+`localStorage` (`mabesi-lang`). O parâmetro `?lang=pt|en|es` é lido no primeiro
+carregamento e removido da URL em seguida. Ao abrir com `?lang=en` (ou `en-US`),
+o idioma é aplicado e os links da política passam a apontar para
+`privacy_policy.html#en`.
 
-A política também reconhece `?lang=` diretamente e o link de volta preserva o
-idioma. Textos, `alt`, `aria-label`, título, descrição, Open Graph, Twitter e
+A política também reconhece `?lang=` diretamente (o parâmetro é limpo após
+aplicar) e o link de volta preserva o idioma via `?lang=`, que a landing limpa. Textos, `alt`, `aria-label`, título, descrição, Open Graph, Twitter e
 JSON-LD são atualizados junto com o conteúdo.
 
 ## Galeria
@@ -78,7 +79,9 @@ vêm de `assets/images/favicon.png` e `icon.png`. Os arquivos de ícone usam
 `privacy_policy.html` contém as versões em português, inglês e espanhol no
 mesmo arquivo. O seletor PT/EN/ES alterna a seção visível, atualiza
 `document.documentElement.lang`, o título e o link de volta. A URL aceita
-`?lang=pt`, `?lang=en`, `?lang=es` ou os hashes `#pt`, `#en` e `#es`.
+`?lang=pt`, `?lang=en`, `?lang=es` ou os hashes `#pt`, `#en` e `#es`. O parâmetro
+`?lang=` é aplicado e removido da URL; os hashes continuam disponíveis para
+links diretos.
 
 A versão 1.1 (13/12/2026) usa o contato **Mabesi Apps**
 (`mabesiapps@gmail.com`) e descreve o backup JSON com categorias e checksum

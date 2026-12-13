@@ -320,6 +320,17 @@
           : 'pt';
       show(initial, false);
 
+      if (fromQuery) {
+        try {
+          const url = new URL(location.href);
+          url.searchParams.delete('lang');
+          if (['pt', 'en', 'es'].includes(fromQuery) && !url.hash) url.hash = initial;
+          history.replaceState(null, '', url.pathname + url.search + url.hash);
+        } catch (error) {
+          /* sem History API: mantém o parâmetro */
+        }
+      }
+
       buttons.forEach((button) => {
         button.addEventListener('click', () => show(button.dataset.legalLang, true));
       });

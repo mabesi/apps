@@ -457,16 +457,6 @@
     }
   }
 
-  function updateUrl(lang) {
-    try {
-      const url = new URL(location.href);
-      url.searchParams.set("lang", lang);
-      history.replaceState(null, "", url.pathname + url.search + url.hash);
-    } catch (error) {
-      /* History API indisponível */
-    }
-  }
-
   function clearUrlLang() {
     try {
       const url = new URL(location.href);
@@ -586,7 +576,6 @@
     syncButtons();
 
     if (opts.persist) store(current);
-    if (opts.updateUrl) updateUrl(current);
 
     listeners.forEach((listener) => listener(current));
   }
@@ -594,7 +583,8 @@
   function init() {
     document.querySelectorAll(".lang-option").forEach((button) => {
       button.addEventListener("click", () => {
-        apply(button.dataset.lang, { persist: true, updateUrl: true });
+        apply(button.dataset.lang, { persist: true });
+        clearUrlLang();
       });
     });
 
@@ -609,10 +599,7 @@
       raw = null;
     }
 
-    if (raw) {
-      if (!urlLang) clearUrlLang();
-      else if (raw !== urlLang) updateUrl(urlLang);
-    }
+    if (raw) clearUrlLang();
   }
 
   window.SlycalcI18n = {
