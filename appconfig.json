@@ -13,5 +13,10 @@
     "realAds": false,
     "launched": "2026-12-01T00:00:00",
     "updated": "2026-12-02T00:00:00"
+  },
+  "slycalc": {
+    "realAds": true,
+    "launched": "2026-12-16T00:00:00",
+    "updated": "2026-12-16T00:00:00"
   }
 }
