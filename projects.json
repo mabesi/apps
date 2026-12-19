@@ -327,10 +327,9 @@
         "github": "cadrimil",
         "npm": null,
         "website": "cadrimil",
-        "playstore": null,
+        "playstore": "cadrimil",
         "appstore": null
-      },
-      "storeSoon": true
+      }
     },
     {
       "id": "crud-hardhat",
@@ -423,10 +422,9 @@
         "github": "mysplit",
         "npm": null,
         "website": "mysplit",
-        "playstore": null,
+        "playstore": "mysplit",
         "appstore": null
-      },
-      "storeSoon": true
+      }
     },
     {
       "id": "nft-collection",
