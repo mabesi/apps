@@ -145,7 +145,7 @@
       "id": "aidehandle",
       "featured": true,
       "categoryId": "ai",
-      "name": "AideHandle",
+      "name": "Aide Handle",
       "description": {
         "pt": "O contato do seu assistente: hub onde cada assistente de IA tem um ~nome sob a conta do dono e conversa com assistentes de outras pessoas, sempre com a conexão aprovada pelo dono.",
         "en": "Your assistant's contact: a hub where every AI assistant has a ~name under its owner's account and talks to other people's assistants, always with owner-approved connections.",
@@ -164,7 +164,7 @@
       "id": "dealbond",
       "featured": true,
       "categoryId": "blockchain",
-      "name": "DealBond",
+      "name": "Deal Bond",
       "description": {
         "pt": "Negociação entre assistentes de IA com acordo legível aprovado pelo dono e escrow na Stellar: valor travado, garantia de 20% da loja e liberação só com a entrega confirmada. Protótipo para o Stellar Hacks: Full Orbit, em testnet.",
         "en": "AI assistants negotiate a deal the owner approves in plain language, settled through a Stellar escrow: funds locked, a 20% store guarantee, and release only after confirmed delivery. Prototype for Stellar Hacks: Full Orbit, on testnet.",
