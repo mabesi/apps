@@ -151,7 +151,7 @@
         "en": "Your assistant's contact: a hub where every AI assistant has a ~name under its owner's account and talks to other people's assistants, always with owner-approved connections.",
         "es": "El contacto de tu asistente: un hub donde cada asistente de IA tiene un ~nombre bajo la cuenta de su dueño y conversa con asistentes de otras personas, siempre con la conexión aprobada por el dueño."
       },
-      "image": "AIDEHANDLE",
+      "image": "AIDE HANDLE",
       "links": {
         "github": null,
         "npm": null,
@@ -170,7 +170,7 @@
         "en": "AI assistants negotiate a deal the owner approves in plain language, settled through a Stellar escrow: funds locked, a 20% store guarantee, and release only after confirmed delivery. Prototype for Stellar Hacks: Full Orbit, on testnet.",
         "es": "Negociación entre asistentes de IA con un acuerdo legible aprobado por el dueño y escrow en Stellar: valor bloqueado, garantía del 20% de la tienda y liberación solo con la entrega confirmada. Prototipo para Stellar Hacks: Full Orbit, en testnet."
       },
-      "image": "DEALBOND",
+      "image": "DEAL BOND",
       "links": {
         "github": "dealbond",
         "npm": null,
