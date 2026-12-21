@@ -15,6 +15,7 @@
 
         :root {
             --primary-orange: #fba74f;
+            --lang-accent: #fba74f;
             --secondary-orange: #e09646;
             --dark-bg: #0F172A;
             --card-bg: #1E293B;
@@ -102,24 +103,10 @@
 
         .language-switcher {
             display: flex;
-            gap: 1rem;
+            gap: 0.35rem;
             justify-content: center;
+            align-items: center;
             margin-bottom: 2rem;
-        }
-
-        .lang-flag {
-            font-size: 2rem;
-            cursor: pointer;
-            opacity: 0.5;
-            transition: all 0.3s ease;
-            filter: grayscale(100%);
-        }
-
-        .lang-flag:hover,
-        .lang-flag.active {
-            opacity: 1;
-            filter: grayscale(0%);
-            transform: scale(1.2);
         }
 
         .hero p {
@@ -325,7 +312,7 @@
 
         .stories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
             gap: 2rem;
             margin-bottom: 4rem;
         }
@@ -668,6 +655,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../css/lang-flags.css?v=1" />
 </head>
 
 <body>
@@ -676,9 +664,9 @@
             <div class="logo-container">
                 <img src="img/logo.png" alt="MySplit Logo">
                 <div class="language-switcher">
-                    <span class="lang-flag" data-lang="pt" title="Português">🇧🇷</span>
-                    <span class="lang-flag" data-lang="en" title="English">🇺🇸</span>
-                    <span class="lang-flag" data-lang="es" title="Español">🇪🇸</span>
+                    <button class="langflag" type="button" data-lang="pt" aria-label="Português" aria-pressed="true"></button>
+                    <button class="langflag" type="button" data-lang="en" aria-label="English" aria-pressed="false"></button>
+                    <button class="langflag" type="button" data-lang="es" aria-label="Español" aria-pressed="false"></button>
                 </div>
                 <p class="hero-subtitle">Split bills with friends. No awkward conversations. Just fair shares.</p>
             </div>
@@ -1038,6 +1026,7 @@
 </body>
 
 </html>
+    <script src="../js/flags.js?v=1"></script>
 <script>
     // Translations
     const translations = {
@@ -1277,6 +1266,7 @@
     // Apply translations
     function applyTranslations(lang) {
         currentLang = lang;
+        document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[lang] || 'pt-BR';
         const t = translations[lang];
 
         // Update text content
@@ -1378,25 +1368,31 @@
         }
 
         // Update active flag
-        document.querySelectorAll('.lang-flag').forEach(flag => {
-            flag.classList.remove('active');
-            if (flag.dataset.lang === lang) {
-                flag.classList.add('active');
-            }
+        document.querySelectorAll('.langflag').forEach(flag => {
+            flag.setAttribute('aria-pressed', String(flag.dataset.lang === lang));
         });
 
         // Save preference
         localStorage.setItem('mysplit-lang', lang);
+        localStorage.setItem('mabesi-lang', lang);
     }
 
     // Language switcher event listeners
     document.addEventListener('DOMContentLoaded', () => {
-        // Load saved language or default to pt
-        const savedLang = localStorage.getItem('mysplit-lang') || 'pt';
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = params.get('lang');
+        const urlLang = ['pt', 'en', 'es'].includes(fromUrl) ? fromUrl : null;
+        const savedLang = urlLang || localStorage.getItem('mabesi-lang') || localStorage.getItem('mysplit-lang') || 'pt';
         applyTranslations(savedLang);
 
+        if (fromUrl !== null) {
+            params.delete('lang');
+            const query = params.toString();
+            history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        }
+
         // Add click listeners to flags
-        document.querySelectorAll('.lang-flag').forEach(flag => {
+        document.querySelectorAll('.langflag').forEach(flag => {
             flag.addEventListener('click', () => {
                 applyTranslations(flag.dataset.lang);
             });

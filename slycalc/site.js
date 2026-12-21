@@ -30,7 +30,7 @@
     });
 
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-    nav.querySelectorAll(".lang-option").forEach((button) => {
+    nav.querySelectorAll(".langflag").forEach((button) => {
       button.addEventListener("click", closeMenu);
     });
 

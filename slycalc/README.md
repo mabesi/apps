@@ -45,7 +45,8 @@ em runtime.
 ## Idiomas
 
 A landing e a política têm versões em português, inglês e espanhol. O seletor
-PT/EN/ES fica no topbar no desktop e no menu mobile; a escolha é salva em
+usa apenas bandeiras SVG (PT/EN/ES), no mesmo estilo das páginas padrão; fica no
+topbar no desktop e no menu mobile. A escolha é salva em
 `localStorage` (`mabesi-lang`). O parâmetro `?lang=pt|en|es` é lido no primeiro
 carregamento e removido da URL em seguida. Ao abrir com `?lang=en` (ou `en-US`),
 o idioma é aplicado e os links da política passam a apontar para

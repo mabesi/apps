@@ -1,0 +1,43 @@
+.langs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.langflag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.5;
+  filter: grayscale(100%);
+  transition: opacity 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.langflag svg {
+  width: 22px;
+  height: 16px;
+  display: block;
+  border-radius: 3px;
+}
+
+.langflag:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+.langflag[aria-pressed="true"] {
+  opacity: 1;
+  filter: grayscale(0%);
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.55);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--lang-accent, #94A3B8) 55%, transparent);
+}
+
+.langflag:focus-visible {
+  outline: 2px solid var(--lang-accent, #94A3B8);
+  outline-offset: 2px;
+}

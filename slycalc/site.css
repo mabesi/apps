@@ -50,6 +50,7 @@
   --magenta: #E879F9;
   --yellow: #FDE047;
   --focus: rgba(251, 191, 36, 0.72);
+  --lang-accent: #FBBF24;
   --display: 'Bahianita', 'Space Grotesk', sans-serif;
   --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --mono: 'Syne Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -241,44 +242,8 @@ button {
 }
 
 .langs {
-  display: inline-flex;
-  flex-shrink: 0;
-  gap: 2px;
   margin-left: 22px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  background: rgba(14, 19, 34, 0.55);
-}
-
-.lang-option {
-  min-width: 38px;
-  min-height: 30px;
-  padding: 0 6px;
-  border: 0;
-  background: transparent;
-  color: var(--dim);
-  font: 400 13px/1 var(--mono);
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-.lang-option:hover {
-  color: var(--text);
-}
-
-.lang-option[aria-pressed="true"] {
-  background: var(--amber);
-  color: var(--on-amber);
-}
-
-.lang-option[aria-pressed="true"]:hover {
-  color: var(--on-amber);
-}
-
-.lang-option:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: -2px;
+  flex-shrink: 0;
 }
 
 .nav__langs {
@@ -1451,33 +1416,6 @@ h2 {
   color: var(--cyan);
 }
 
-.legal-langs {
-  display: flex;
-  gap: 4px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  background: rgba(14, 19, 34, 0.6);
-}
-
-.legal-langs button {
-  border: 0;
-  background: transparent;
-  color: var(--dim);
-  font: 400 13px/1 var(--mono);
-  letter-spacing: 0.06em;
-  padding: 7px 8px;
-  cursor: pointer;
-}
-
-.legal-langs button[aria-pressed="true"] {
-  background: var(--amber);
-  color: var(--on-amber);
-}
-
-.legal-langs button:hover {
-  color: var(--text);
-}
-
 .legal-wrap {
   max-width: 980px;
   margin: 0 auto;
@@ -1671,17 +1609,8 @@ h2 {
     padding: 14px 0 4px;
   }
 
-  .nav__langs .lang-option {
-    flex: 1;
-    min-height: 40px;
-    border: 1px solid var(--line);
-    background: rgba(14, 19, 34, 0.55);
-  }
-
-  .nav__langs .lang-option[aria-pressed="true"] {
-    border-color: var(--amber);
-    background: var(--amber);
-    color: var(--on-amber);
+  .nav__langs .langflag {
+    padding: 0.55rem;
   }
 
   .topbar__in {
@@ -1802,7 +1731,7 @@ h2 {
     padding-right: 20px;
   }
 
-  .langs {
+  .topbar__in > .langs {
     display: none;
   }
 

@@ -36,6 +36,7 @@
   --secondary: #3d6b58;
   --secondary-container: #dcebe3;
   --accent: #d97706;
+  --lang-accent: var(--accent);
   --accent-container: #fef3c7;
   --on-accent-container: #92400e;
   --danger: #ba1a1a;
@@ -638,7 +639,7 @@ p {
 }
 
 .ing-head span {
-  color: var(--p-primary);
+  color: #973e1f;
   font-size: 8px;
   font-weight: 700;
 }

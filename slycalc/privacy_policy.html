@@ -14,7 +14,8 @@
   <link rel="preload" href="fonts/bahianita-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/syne-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=7">
+  <link rel="stylesheet" href="site.css?v=8">
+  <link rel="stylesheet" href="../css/lang-flags.css?v=1">
 </head>
 
 <body>
@@ -30,10 +31,10 @@
       </a>
       <div class="legal-top__right">
         <a class="legal-back" href="./">← <span id="legal-back-label">Voltar ao Slycalc</span></a>
-        <div class="legal-langs" role="group" aria-label="PT / EN / ES">
-          <button type="button" data-legal-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
-          <button type="button" data-legal-lang="en" aria-pressed="false" aria-label="English">EN</button>
-          <button type="button" data-legal-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+        <div class="langs legal-langs" role="group" aria-label="Idioma / Language">
+          <button class="langflag" type="button" data-legal-lang="pt" data-lang="pt" aria-pressed="true" aria-label="Português"></button>
+          <button class="langflag" type="button" data-legal-lang="en" data-lang="en" aria-pressed="false" aria-label="English"></button>
+          <button class="langflag" type="button" data-legal-lang="es" data-lang="es" aria-pressed="false" aria-label="Español"></button>
         </div>
       </div>
     </div>
@@ -266,6 +267,7 @@
     <span><a href="./">apps.mabesi.dev/slycalc</a> · <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a></span>
   </footer>
 
+  <script src="../js/flags.js?v=1"></script>
   <script>
     (() => {
       const buttons = Array.from(document.querySelectorAll('[data-legal-lang]'));
@@ -303,6 +305,11 @@
         if (meta) meta.setAttribute('content', descriptions[lang]);
         if (back) back.textContent = backLabels[lang];
         if (backLink) backLink.href = './?lang=' + lang;
+        try {
+          localStorage.setItem('mabesi-lang', lang);
+        } catch (error) {
+          /* storage indisponível */
+        }
         if (updateHash) history.replaceState(null, '', '#' + lang);
       }
 

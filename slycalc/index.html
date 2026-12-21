@@ -14,7 +14,8 @@
   <link rel="preload" href="fonts/bahianita-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/syne-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=7">
+  <link rel="stylesheet" href="site.css?v=8">
+  <link rel="stylesheet" href="../css/lang-flags.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Slycalc">
   <meta property="og:title" content="Slycalc — calculadora inteligente para o dia a dia">
@@ -60,9 +61,9 @@
       </a>
 
       <div class="langs" role="group" aria-label="Idioma / Language" data-i18n-skip>
-        <button class="lang-option" type="button" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
-        <button class="lang-option" type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
-        <button class="lang-option" type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+        <button class="langflag" type="button" data-lang="pt" aria-pressed="true" aria-label="Português"></button>
+        <button class="langflag" type="button" data-lang="en" aria-pressed="false" aria-label="English"></button>
+        <button class="langflag" type="button" data-lang="es" aria-pressed="false" aria-label="Español"></button>
       </div>
 
       <nav class="nav" id="nav" aria-label="Seções da página">
@@ -73,9 +74,9 @@
         <a href="#temas" data-nav="temas">Temas</a>
         <a href="#status" data-nav="status">Status</a>
         <div class="nav__langs" role="group" aria-label="Idioma / Language" data-i18n-skip>
-          <button class="lang-option" type="button" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
-          <button class="lang-option" type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
-          <button class="lang-option" type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+          <button class="langflag" type="button" data-lang="pt" aria-pressed="true" aria-label="Português"></button>
+          <button class="langflag" type="button" data-lang="en" aria-pressed="false" aria-label="English"></button>
+          <button class="langflag" type="button" data-lang="es" aria-pressed="false" aria-label="Español"></button>
         </div>
       </nav>
 
@@ -538,8 +539,9 @@
     <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fechar imagem ampliada">×</button>
   </div>
 
-  <script src="i18n.js?v=2"></script>
-  <script src="site.js?v=6"></script>
+  <script src="../js/flags.js?v=1"></script>
+  <script src="i18n.js?v=3"></script>
+  <script src="site.js?v=7"></script>
 </body>
 
 </html>

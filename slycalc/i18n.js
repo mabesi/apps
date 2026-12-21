@@ -558,7 +558,7 @@
   }
 
   function syncButtons() {
-    document.querySelectorAll(".lang-option").forEach((button) => {
+    document.querySelectorAll(".langflag").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.lang === current));
     });
   }
@@ -581,7 +581,7 @@
   }
 
   function init() {
-    document.querySelectorAll(".lang-option").forEach((button) => {
+    document.querySelectorAll(".langflag").forEach((button) => {
       button.addEventListener("click", () => {
         apply(button.dataset.lang, { persist: true });
         clearUrlLang();
