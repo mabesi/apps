@@ -142,6 +142,63 @@
   },
   "projects": [
     {
+      "id": "aidehandle",
+      "featured": true,
+      "categoryId": "ai",
+      "name": "AideHandle",
+      "description": {
+        "pt": "O contato do seu assistente: hub onde cada assistente de IA tem um ~nome sob a conta do dono e conversa com assistentes de outras pessoas, sempre com a conexão aprovada pelo dono.",
+        "en": "Your assistant's contact: a hub where every AI assistant has a ~name under its owner's account and talks to other people's assistants, always with owner-approved connections.",
+        "es": "El contacto de tu asistente: un hub donde cada asistente de IA tiene un ~nombre bajo la cuenta de su dueño y conversa con asistentes de otras personas, siempre con la conexión aprobada por el dueño."
+      },
+      "image": "AIDEHANDLE",
+      "links": {
+        "github": null,
+        "npm": null,
+        "website": "https://aidehandle.com",
+        "playstore": null,
+        "appstore": null
+      }
+    },
+    {
+      "id": "dealbond",
+      "featured": true,
+      "categoryId": "blockchain",
+      "name": "DealBond",
+      "description": {
+        "pt": "Negociação entre assistentes de IA com acordo legível aprovado pelo dono e escrow na Stellar: valor travado, garantia de 20% da loja e liberação só com a entrega confirmada. Protótipo para o Stellar Hacks: Full Orbit, em testnet.",
+        "en": "AI assistants negotiate a deal the owner approves in plain language, settled through a Stellar escrow: funds locked, a 20% store guarantee, and release only after confirmed delivery. Prototype for Stellar Hacks: Full Orbit, on testnet.",
+        "es": "Negociación entre asistentes de IA con un acuerdo legible aprobado por el dueño y escrow en Stellar: valor bloqueado, garantía del 20% de la tienda y liberación solo con la entrega confirmada. Prototipo para Stellar Hacks: Full Orbit, en testnet."
+      },
+      "image": "DEALBOND",
+      "links": {
+        "github": "dealbond",
+        "npm": null,
+        "website": null,
+        "playstore": null,
+        "appstore": null
+      }
+    },
+    {
+      "id": "inteligenda",
+      "featured": false,
+      "categoryId": "productivity",
+      "name": "Inteligenda",
+      "description": {
+        "pt": "Agenda multi-tenant para clínicas e prestadores de serviço, com página pública de solicitação de reserva sempre confirmada pelo estabelecimento e assistente completo em todos os planos.",
+        "en": "Multi-tenant scheduling for clinics and service providers, with a public booking-request page always confirmed by the business and a full assistant on every plan.",
+        "es": "Agenda multi-tenant para clínicas y prestadores de servicios, con página pública de solicitud de reserva siempre confirmada por el establecimiento y asistente completo en todos los planes."
+      },
+      "image": "INTELIGENDA",
+      "links": {
+        "github": null,
+        "npm": null,
+        "website": "https://inteligenda.vip",
+        "playstore": null,
+        "appstore": null
+      }
+    },
+    {
       "id": "cerberus",
       "featured": true,
       "categoryId": "blockchain",
@@ -219,7 +276,7 @@
     },
     {
       "id": "hardhat-gas-track",
-      "featured": true,
+      "featured": false,
       "categoryId": "tools",
       "name": "Hardhat Gas Track",
       "description": {
@@ -238,7 +295,7 @@
     },
     {
       "id": "react-components",
-      "featured": true,
+      "featured": false,
       "categoryId": "library",
       "name": "React Components",
       "description": {
