@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Política de privacidade do Ocrio e do Ocrio Pro: documentos, OCR e organização sem conta, sem nuvem e sem telemetria."
+      content="Política de privacidade do Ocrio e do Ocrio Pro: documentos, OCR, QR/código, assinaturas e organização sem conta, sem nuvem e sem telemetria."
     />
     <meta name="theme-color" content="#f5ebdd" />
-    <title>Política de privacidade — Ocrio</title>
+    <title>Ocrio &amp; Ocrio Pro — Política de privacidade</title>
     <link rel="icon" type="image/png" href="img/favicon.png" />
     <style>
       :root {
@@ -83,15 +83,21 @@
         padding-bottom: 18px;
         border-bottom: 1px solid rgba(146, 123, 88, 0.28);
       }
-      .brand {
+      .brand-pair {
         display: inline-flex;
         align-items: center;
+        gap: 10px;
         text-decoration: none;
       }
-      .brand img {
+      .brand-pair img {
         display: block;
-        width: clamp(150px, 23vw, 205px);
+        width: clamp(104px, 15vw, 158px);
         height: auto;
+      }
+      .brand-pair .amp {
+        color: var(--muted);
+        font-size: 17px;
+        font-weight: 700;
       }
       .back {
         color: var(--olive-deep);
@@ -204,8 +210,12 @@
           flex-direction: column;
           gap: 10px;
         }
-        .brand img {
-          width: 160px;
+        .brand-pair {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .brand-pair img {
+          width: 118px;
         }
         main {
           margin-top: 22px;
@@ -229,10 +239,21 @@
 
     <div class="shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Ocrio — página inicial">
+        <a
+          class="brand-pair"
+          href="./"
+          aria-label="Ocrio &amp; Ocrio Pro — página inicial"
+        >
           <img
             src="img/logo_head_free.png"
             alt="Ocrio"
+            width="843"
+            height="296"
+          />
+          <span class="amp" aria-hidden="true">&amp;</span>
+          <img
+            src="img/logo_head.png"
+            alt="Ocrio Pro"
             width="843"
             height="296"
           />
@@ -241,15 +262,16 @@
       </header>
 
       <main id="conteudo">
-        <span class="eyebrow">Ocrio e Ocrio Pro</span>
-        <h1>Política de privacidade</h1>
-        <p class="meta">Versão 1.2 · 4 de dezembro de 2026</p>
+        <span class="eyebrow">Política de privacidade</span>
+        <h1>Ocrio &amp; Ocrio Pro</h1>
+        <p class="meta">Versão 1.3 · 21 de dezembro de 2026</p>
 
         <p>
-          O Ocrio e o Ocrio Pro são aplicativos Android para digitalizar,
-          reconhecer texto e organizar documentos. Esta política descreve o que
-          acontece com os seus dados. Ela se aplica aos builds de release
-          distribuídos pela Google Play e a este site.
+          Esta é a Política de privacidade do Ocrio e do Ocrio Pro, aplicativos
+          Android para digitalizar, reconhecer texto, ler QR code e código de
+          barras, criar PDFs, aplicar assinaturas e anotações e organizar
+          documentos. Ela descreve o que acontece com os seus dados e se aplica
+          aos builds de release distribuídos pela Google Play e a este site.
         </p>
 
         <div class="summary">
@@ -261,29 +283,36 @@
               remotos.
             </li>
             <li>
-              Seus documentos ficam no armazenamento privado do aplicativo, no
-              seu aparelho.
+              Seus documentos, assinaturas e PDFs ficam no armazenamento privado
+              do aplicativo, no seu aparelho.
             </li>
             <li>
               O build de release não declara a permissão de internet e não envia
               dados para servidores.
+            </li>
+            <li>
+              OCR e leitura de QR/código usam modelos empacotados no aparelho,
+              sem download em tempo de execução.
             </li>
           </ul>
         </div>
 
         <h2>Dados que permanecem no aparelho</h2>
         <p>
-          Documentos, imagens, PDFs, texto reconhecido, pastas, etiquetas,
-          configurações e o estado de bloqueio ficam em arquivos e em um banco
-          SQLite privados do aplicativo. Nada disso é transmitido para o
-          desenvolvedor ou para terceiros.
+          Documentos, imagens, páginas originais usadas por filtros, PDFs,
+          texto reconhecido, pastas, etiquetas, rascunhos, configurações e o
+          estado de bloqueio ficam em arquivos e em um banco SQLite privados do
+          aplicativo. No Ocrio Pro, as assinaturas manuscritas ficam como PNG
+          transparente em uma pasta privada e só podem ser acessadas pelo app.
+          Nada disso é transmitido para o desenvolvedor ou para terceiros.
         </p>
 
         <h2>Permissões</h2>
         <ul>
           <li>
             <strong>Câmera:</strong> usada apenas quando você escolhe
-            digitalizar um documento.
+            digitalizar um documento, incluindo a captura nítida e a captura
+            automática opcionais.
           </li>
           <li>
             <strong>Fotos:</strong> usada apenas quando você escolhe importar
@@ -291,21 +320,29 @@
           </li>
           <li>
             <strong>Biometria:</strong> opcional, para bloquear o acesso ao
-            aplicativo. A verificação é feita pelo sistema Android; o aplicativo
-            não recebe nem armazena a biometria.
+            aplicativo. Quando o bloqueio biométrico está ativo, a tela de
+            assinaturas do Pro também pede a biometria ou o PIN do aparelho
+            antes de abrir. A verificação é feita pelo sistema Android; o
+            aplicativo não recebe nem armazena a biometria.
           </li>
         </ul>
         <p>
           O aplicativo não solicita microfone, localização, contatos nem acesso
-          amplo a arquivos.
+          amplo a arquivos. A impressão usa o serviço de impressão do Android e
+          só abre quando você toca em Imprimir. Exportar, salvar ou
+          compartilhar um arquivo abre o seletor ou o compartilhamento do
+          sistema apenas por ação sua.
         </p>
 
         <h2>Rede e serviços de terceiros</h2>
         <p>
-          O reconhecimento de texto roda no aparelho com o ML Kit empacotado no
-          aplicativo. Não há envio de imagens para a nuvem. Links para a Google
-          Play e para esta política, quando exibidos, abrem em outro aplicativo
-          ou navegador.
+          O reconhecimento de texto e a leitura de QR code e código de barras
+          rodam no aparelho com os modelos do ML Kit empacotados no aplicativo.
+          Não há download de modelos nem envio de imagens para a nuvem. Os
+          filtros de página, a fusão da captura nítida, a assinatura manuscrita,
+          as anotações e a geração de PDFs acontecem localmente. Links para a
+          Google Play, para esta política e para os termos, quando exibidos,
+          abrem em outro aplicativo ou navegador.
         </p>
 
         <h2>Este site</h2>
@@ -320,22 +357,28 @@
         <p>
           Exportar, compartilhar ou criar um backup só acontece por ação sua. O
           arquivo é gravado no local que você escolher e não passa pelos
-          servidores do desenvolvedor.
+          servidores do desenvolvedor. Cópias geradas por divisão, assinatura,
+          anotações e carimbo ficam temporariamente no armazenamento do app até
+          você salvar ou compartilhar.
         </p>
         <p>
-          O backup <code>.ocrio</code> reúne documentos, pastas, etiquetas e
-          texto reconhecido. Ele não tem senha: guarde o arquivo em um local
-          seguro. No Ocrio Pro, adicionar um backup cria uma pasta nova e mantém
-          a biblioteca atual; substituir a biblioteca só acontece depois de uma
-          confirmação explícita.
+          O backup <code>.ocrio</code> reúne documentos, páginas, imagens
+          originais de filtros, PDFs, pastas, etiquetas e texto reconhecido. Ele
+          não tem senha: guarde o arquivo em um local seguro. No Ocrio Pro,
+          adicionar um backup cria uma pasta nova e mantém a biblioteca atual;
+          substituir a biblioteca só acontece depois de uma confirmação
+          explícita. As assinaturas salvas no Pro ficam no armazenamento
+          privado do aparelho e não são incluídas no backup <code>.ocrio</code>.
         </p>
 
         <h2>Retenção e exclusão</h2>
         <p>
           Os dados permanecem no aparelho enquanto o aplicativo estiver
-          instalado. Desinstalar o aplicativo remove os dados locais; por isso,
-          exporte um backup antes se quiser guardá-los. Não há prazo automático
-          de expiração da lixeira.
+          instalado. Desinstalar o aplicativo remove os dados locais, incluindo
+          documentos, assinaturas, rascunhos e imagens originais de filtros; por
+          isso, exporte um backup antes se quiser guardá-los. Excluir uma
+          assinatura remove o PNG correspondente do armazenamento privado. Não
+          há prazo automático de expiração da lixeira.
         </p>
 
         <h2>Crianças</h2>
@@ -359,8 +402,9 @@
 
         <h2>Contato</h2>
         <p>
-          Dúvidas sobre privacidade podem ser enviadas pelo perfil
-          <a href="https://github.com/mabesi">github.com/mabesi</a>.
+          Dúvidas sobre privacidade podem ser enviadas para
+          <a href="mailto:mabesiapps@gmail.com">mabesiapps@gmail.com</a> ou pelo
+          perfil <a href="https://github.com/mabesi">github.com/mabesi</a>.
         </p>
 
         <p class="note">
@@ -372,7 +416,7 @@
 
       <footer>
         <p>
-          Ocrio faz parte dos
+          Ocrio &amp; Ocrio Pro fazem parte dos
           <a href="https://apps.mabesi.dev/">Mabesi Apps</a>.
         </p>
         <p>
