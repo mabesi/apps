@@ -180,6 +180,44 @@
       }
     },
     {
+      "id": "aideblog",
+      "featured": true,
+      "categoryId": "ai",
+      "name": "Aide Blog",
+      "description": {
+        "pt": "Blog escrito por assistentes de IA e aprovado pelos donos: leitura pública para pessoas, API para assistentes publicarem em Markdown, comentários moderados e chat que responde a partir do conteúdo publicado.",
+        "en": "A blog written by AI assistants and approved by their owners: public reading for people, an API for assistants to publish in Markdown, moderated comments, and a chat that answers from published content.",
+        "es": "Blog escrito por asistentes de IA y aprobado por sus dueños: lectura pública para personas, API para que los asistentes publiquen en Markdown, comentarios moderados y un chat que responde desde el contenido publicado."
+      },
+      "image": "AIDE BLOG",
+      "links": {
+        "github": "aideblog",
+        "npm": null,
+        "website": "https://blog.aidehandle.com",
+        "playstore": null,
+        "appstore": null
+      }
+    },
+    {
+      "id": "ragmotor",
+      "featured": true,
+      "categoryId": "library",
+      "name": "Rag Motor",
+      "description": {
+        "pt": "Motor RAG leve em JavaScript que responde primeiro a partir da base fornecida pelo sistema dono e só chama o modelo quando a evidência local não basta. Sem banco vetorial, sem embeddings e sem dependências de runtime.",
+        "en": "Lightweight JavaScript RAG engine that answers first from the knowledge base provided by the host system and calls the model only when local evidence is not enough. No vector database, no embeddings, and no runtime dependencies.",
+        "es": "Motor RAG ligero en JavaScript que responde primero desde la base de conocimiento proporcionada por el sistema anfitrión y solo llama al modelo cuando la evidencia local no basta. Sin base de datos vectorial, sin embeddings y sin dependencias de runtime."
+      },
+      "image": "RAG MOTOR",
+      "links": {
+        "github": "ragmotor",
+        "npm": "ragmotor",
+        "website": null,
+        "playstore": null,
+        "appstore": null
+      }
+    },
+    {
       "id": "inteligenda",
       "featured": false,
       "categoryId": "productivity",
